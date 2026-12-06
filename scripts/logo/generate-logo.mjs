@@ -6,8 +6,8 @@
 // Writes three files:
 //   public/logo.svg     transparent, black ink: navbar (inverted in dark mode),
 //                       Open Graph images
-//   public/logo-short.svg  BNHOK on one line (the navbar)
-//   src/app/icon.svg    the same, but white ink when the browser is dark: favicon
+//   public/logo-short.svg  BNHKO on one line (the navbar)
+//   src/app/icon.svg    BNHKO on a square canvas, but white ink when the browser is dark: favicon
 //
 // Options:
 //   --latin-font <file>   font for "Brasil Nihon Kiin": Futura (a .ttc is fine,
@@ -187,8 +187,8 @@ ${parts.join("\n")}
 // dark browser.
 const iconStyle = `<style>@media (prefers-color-scheme: dark) { .ink { fill: #fff } }</style>\n`
 
-// Short logo: BNHOK on one line, the "O" a stone. Same style, own bounding box.
-function shortSvg() {
+// Short logo: BNHKO on one line, the "O" a stone. Same style, own bounding box.
+function shortSvg({ square = false, style = "" } = {}) {
   const size = latinSize
   const tracking = TRACKING * size
   const radius = CAP_HEIGHT / 2 + 1
@@ -203,7 +203,7 @@ function shortSvg() {
   }
   let x = 0
   let first = true
-  for (const char of "BNHOK") {
+  for (const char of "BNHKO") {
     const advance = latin.getAdvanceWidth(char, size)
     if (first) {
       x -= latin.charToGlyph(char).getPath(0, 0, size).getBoundingBox().x1
@@ -222,11 +222,18 @@ function shortSvg() {
     }
     x += advance + tracking
   }
-  const w = b.x2 - b.x1 + padding * 2
-  const h = b.y2 - b.y1 + padding * 2
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${round(b.x1 - padding)} ${round(b.y1 - padding)} ${round(w)} ${round(h)}" width="${round(w)}" height="${round(h)}" role="img" aria-labelledby="logo-title">
-<title id="logo-title">BNHOK</title>
-<g class="ink" fill="${fill}">
+  let w = b.x2 - b.x1 + padding * 2
+  let h = b.y2 - b.y1 + padding * 2
+  let vx0 = b.x1 - padding
+  let vy0 = b.y1 - padding
+  if (square) {
+    // Favicons are square: center the wide wordmark on a square canvas.
+    vy0 -= (w - h) / 2
+    h = w
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${round(vx0)} ${round(vy0)} ${round(w)} ${round(h)}" width="${round(w)}" height="${round(h)}" role="img" aria-labelledby="logo-title">
+<title id="logo-title">BNHKO</title>
+${style}<g class="ink" fill="${fill}">
 ${out.join("\n")}
 </g>
 </svg>
@@ -236,6 +243,6 @@ ${out.join("\n")}
 const logoFile = resolve(root, "public/logo.svg")
 const iconFile = resolve(root, "src/app/icon.svg")
 writeFileSync(logoFile, svg(""))
-writeFileSync(iconFile, svg(iconStyle))
+writeFileSync(iconFile, shortSvg({ square: true, style: iconStyle }))
 writeFileSync(resolve(root, "public/logo-short.svg"), shortSvg())
 console.log(`Wrote ${logoFile} and ${iconFile} (${latinName}, ${vw.toFixed(0)} x ${vh.toFixed(0)})`)

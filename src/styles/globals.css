@@ -83,3 +83,27 @@ html {
 .fc-event {
   cursor: pointer;
 }
+
+/* Tailwind's reset leaves buttons with the default arrow; every control that
+   can be clicked gets the pointer, in one place. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+select:not(:disabled),
+summary,
+label:has(input[type="checkbox"], input[type="radio"]),
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"]:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Native selects: the browser draws the arrow flush with the edge; draw our
+   own with room on the right, matching the language dropdown. */
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m19.5 8.25-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}

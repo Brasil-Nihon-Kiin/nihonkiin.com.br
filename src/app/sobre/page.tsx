@@ -1,6 +1,6 @@
 import Image from "next/image"
 
-import { ContactSection } from "@components"
+import { ContactSection } from "@components/ContactSection"
 
 export default function AboutPage() {
   return (
@@ -38,7 +38,7 @@ export default function AboutPage() {
       <figure className="flex flex-col gap-2">
         <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-neutral-100">
           <Image
-            src="/Foto-Histórica-Brasil-Nihon-Kiin-small.jpg"
+            src="/foto-historica-brasil-nihon-kiin-small.jpg"
             alt="Foto Histórica"
             fill
             sizes="(max-width: 768px) 100vw, 42rem"

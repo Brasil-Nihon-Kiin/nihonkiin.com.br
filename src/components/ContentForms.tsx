@@ -35,6 +35,7 @@ export type ArticleFormValues = {
   author?: string
   coverImageUrl?: string | null
   content?: string
+  draft?: boolean
 }
 
 // Uploads one image and returns its URL.
@@ -146,6 +147,10 @@ export function ArticleForm({ initial = {} }: { initial?: ArticleFormValues }) {
             area.setRangeText(`\n\n![](${url})\n\n`, area.selectionStart, area.selectionEnd, "end")
           }}
         />
+      </label>
+      <label className="flex items-center gap-2 text-sm text-black">
+        <input type="checkbox" name="draft" defaultChecked={initial.draft ?? false} />
+        Rascunho (só administradores veem)
       </label>
       {state.errorCode && <p className={errorTextClasses}>{ARTICLE_ERRORS[state.errorCode]}</p>}
       <button type="submit" disabled={pending} className={`self-start ${primaryButtonClasses}`}>

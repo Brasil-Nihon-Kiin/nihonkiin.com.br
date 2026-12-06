@@ -38,6 +38,7 @@ export type ArticleInput = {
   content: string
   author: string
   coverImageUrl: string | null
+  draft: boolean
 }
 
 export type ParsedArticle = { ok: true; value: ArticleInput } | { ok: false }
@@ -68,6 +69,7 @@ export function parseArticleForm(data: FormData): ParsedArticle {
       content,
       author: field("author") || DEFAULT_AUTHOR,
       coverImageUrl: coverImageUrl || null,
+      draft: data.get("draft") === "on",
     },
   }
 }

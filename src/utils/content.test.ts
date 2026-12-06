@@ -31,8 +31,14 @@ describe("parseArticleForm", () => {
         content: "Primeiro.\n\nSegundo.",
         author: "Brasil Nihon Kiin",
         coverImageUrl: null,
+        draft: false,
       },
     })
+  })
+
+  it("reads the draft checkbox", () => {
+    const draft = parseArticleForm(form({ ...base, draft: "on" }))
+    expect(draft.ok && draft.value.draft).toBe(true)
   })
 
   it("keeps an explicit slug, normalised", () => {

@@ -92,7 +92,7 @@ export function ArticleMarkdown({
   boards?: boolean;
 }) {
   return (
-    <div className={className}>
+    <div className={`text-justify hyphens-auto ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkBreaks]}
         components={createComponents(boards)}

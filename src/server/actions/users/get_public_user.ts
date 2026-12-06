@@ -1,11 +1,13 @@
-import { eq } from "drizzle-orm"
+import { eq, or } from "drizzle-orm"
 
 import { db, usersTable } from "@db"
 
-export async function get_public_user(id: string) {
+// `key` is a username or, for users without one, the id.
+export async function get_public_user(key: string) {
   const [user] = await db
     .select({
       id: usersTable.id,
+      username: usersTable.username,
       name: usersTable.name,
       nick: usersTable.nick,
       rating: usersTable.rating,
@@ -14,7 +16,7 @@ export async function get_public_user(id: string) {
       ogsLink: usersTable.ogsLink,
     })
     .from(usersTable)
-    .where(eq(usersTable.id, id))
+    .where(or(eq(usersTable.username, key.toLowerCase()), eq(usersTable.id, key)))
 
   return user ?? null
 }

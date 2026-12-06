@@ -8,11 +8,13 @@ import {
   countryName,
   ratingToRank,
   standings,
+  userPath,
   type LeagueGame,
 } from "@utils"
 
 export type RosterUser = {
   id: string
+  username: string | null
   name: string
   nick: string
   rating: number
@@ -80,7 +82,7 @@ export function LeagueTable({
               )}
               <td className="px-3 py-2 text-left font-semibold">
                 <Link
-                  href={`/usuarios/${row.id}`}
+                  href={userPath(row)}
                   className="inline-flex items-center gap-1.5 text-nowrap hover:underline"
                 >
                   {row.name}

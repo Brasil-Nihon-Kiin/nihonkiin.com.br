@@ -110,7 +110,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
                     key={link.href}
                     href={link.href}
                     className={`text-base font-medium transition-colors ${
-                      active ? "text-black" : "text-black/55 hover:text-black"
+                      active ? "text-black underline underline-offset-8" : "text-black hover:underline hover:underline-offset-8"
                     }`}
                   >
                     {t(link.labelKey)}

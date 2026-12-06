@@ -107,3 +107,23 @@ select {
   background-position: right 0.75rem center;
   background-size: 1rem;
 }
+
+/* Calendar: rounded outer edge (the harness clips the grid, whose own outer
+   border is pushed out of sight) and a checkerboard of two day colors. */
+.fc .fc-view-harness {
+  border: 1px solid var(--fc-border-color);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.fc .fc-scrollgrid {
+  margin: -1px;
+  width: calc(100% + 2px);
+}
+.fc .fc-daygrid-body tr:nth-child(odd) td:nth-child(odd):not(.fc-day-today),
+.fc .fc-daygrid-body tr:nth-child(even) td:nth-child(even):not(.fc-day-today) {
+  background-color: var(--calendar-alt-bg, rgba(0, 0, 0, 0.035));
+}
+.dark .fc .fc-daygrid-body tr:nth-child(odd) td:nth-child(odd):not(.fc-day-today),
+.dark .fc .fc-daygrid-body tr:nth-child(even) td:nth-child(even):not(.fc-day-today) {
+  background-color: rgba(255, 255, 255, 0.045);
+}

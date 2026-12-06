@@ -7,7 +7,7 @@ import { db, usersTable } from "@db"
 import { CountryFlag } from "@components/CountryFlag"
 import { getCurrentAdmin } from "@server/auth/session"
 import { cardClasses } from "@styles"
-import { ratingToRank } from "@utils"
+import { ratingToRank, userPath } from "@utils"
 
 export const metadata: Metadata = { title: "Classificação | Brasil Nihon Kiin" }
 export const dynamic = "force-dynamic"
@@ -19,6 +19,7 @@ export default async function StandingsPage() {
   const users = await db
     .select({
       id: usersTable.id,
+      username: usersTable.username,
       name: usersTable.name,
       nick: usersTable.nick,
       country: usersTable.country,
@@ -49,7 +50,7 @@ export default async function StandingsPage() {
               <tr key={user.id} className="border-b border-black/5 last:border-0">
                 <td className="px-4 py-2 text-black/50">{index + 1}</td>
                 <td className="px-4 py-2">
-                  <Link href={`/usuarios/${user.id}`} className="inline-flex items-center gap-2 font-medium text-black hover:underline">
+                  <Link href={userPath(user)} className="inline-flex items-center gap-2 font-medium text-black hover:underline">
                     <CountryFlag countryCode={user.country} className="h-3 w-4.5 rounded-xs" />
                     {user.name}
                   </Link>

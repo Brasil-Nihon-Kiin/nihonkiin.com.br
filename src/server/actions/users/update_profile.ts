@@ -81,6 +81,6 @@ export async function update_profile(
   }
 
   revalidatePath("/conta");
-  revalidatePath(`/usuarios/${user.id}`);
+  revalidatePath("/usuario/[username]", "page");
   return { saved: true };
 }

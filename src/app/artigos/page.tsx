@@ -3,12 +3,15 @@ import Link from "next/link"
 
 import { articlesTable, db } from "@db"
 
+import { getContentEditor } from "@actions/content/auth"
+import { AddButton } from "@components"
 import { cardClasses } from "@styles"
 
 const dateFormatter = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" })
 const viewsFormatter = new Intl.NumberFormat("pt-BR")
 
 export default async function ArticlesPage() {
+  const editor = await getContentEditor()
   const articles = await db
     .select()
     .from(articlesTable)
@@ -16,13 +19,16 @@ export default async function ArticlesPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-black">
-          Artigos
-        </h1>
-        <p className="text-sm text-black/55">
-          Notícias e novidades da Brasil Nihon Kiin
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-black">
+            Artigos
+          </h1>
+          <p className="text-sm text-black/55">
+            Notícias e novidades da Brasil Nihon Kiin
+          </p>
+        </div>
+        {editor && <AddButton href="/artigos/novo" label="Novo artigo" />}
       </div>
 
       {articles.length === 0 ? (

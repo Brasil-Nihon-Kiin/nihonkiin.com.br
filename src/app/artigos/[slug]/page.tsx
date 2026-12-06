@@ -3,7 +3,9 @@ import { notFound } from "next/navigation"
 
 import { articlesTable, db } from "@db"
 
+import { getContentEditor } from "@actions/content/auth"
 import { ArticleViewTracker } from "@components"
+import Link from "next/link"
 
 const dateFormatter = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" })
 const viewsFormatter = new Intl.NumberFormat("pt-BR")
@@ -22,9 +24,20 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   if (!article) notFound()
 
+  const editor = await getContentEditor()
+
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <ArticleViewTracker slug={article.slug} />
+
+      {editor && (
+        <Link
+          href={`/artigos/${article.slug}/editar`}
+          className="self-start text-sm font-medium text-black/70 underline hover:text-black"
+        >
+          Editar artigo
+        </Link>
+      )}
 
       <div className="flex flex-col gap-4">
         <h1 className="text-4xl font-extrabold tracking-tight text-black">

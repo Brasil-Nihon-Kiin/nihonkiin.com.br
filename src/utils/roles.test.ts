@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { canManageRoles, canModerate } from "./roles"
+import { canEditContent, canManageRoles, canModerate } from "./roles"
 
 describe("canModerate", () => {
   it("allows moderators and admins", () => {
@@ -21,5 +21,13 @@ describe("canManageRoles", () => {
     expect(canManageRoles({ moderator: false, admin: true })).toBe(true)
     expect(canManageRoles({ moderator: true, admin: false })).toBe(false)
     expect(canManageRoles(null)).toBe(false)
+  })
+})
+
+describe("canEditContent", () => {
+  it("is admins only: moderators run the league, not the site content", () => {
+    expect(canEditContent({ admin: true, moderator: false })).toBe(true)
+    expect(canEditContent({ admin: false, moderator: true })).toBe(false)
+    expect(canEditContent(null)).toBe(false)
   })
 })

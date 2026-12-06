@@ -3,7 +3,8 @@ import Link from "next/link"
 
 import { articlesTable, db, eventsTable } from "@db"
 
-import { EventCalendar } from "@components"
+import { getContentEditor } from "@actions/content/auth"
+import { AddButton, EventCalendar } from "@components"
 import { cardClasses } from "@styles"
 
 const eventDateFormatter = new Intl.DateTimeFormat("pt-BR", {
@@ -12,6 +13,7 @@ const eventDateFormatter = new Intl.DateTimeFormat("pt-BR", {
 })
 
 export default async function CalendarPage() {
+  const editor = await getContentEditor()
   const rows = await db
     .select({
       id: eventsTable.id,
@@ -40,13 +42,16 @@ export default async function CalendarPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-black">
-          Calendário
-        </h1>
-        <p className="text-sm text-black/55">
-          Próximos eventos e encontros da Brasil Nihon Kiin
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-black">
+            Calendário
+          </h1>
+          <p className="text-sm text-black/55">
+            Próximos eventos e encontros da Brasil Nihon Kiin
+          </p>
+        </div>
+        {editor && <AddButton href="/calendario/novo" label="Novo evento" />}
       </div>
 
       <div className={`p-4 ${cardClasses}`}>
@@ -72,7 +77,7 @@ export default async function CalendarPage() {
             )
             const cardClassName = `flex flex-col gap-1 p-4 ${cardClasses}`
             return (
-              <li key={event.id}>
+              <li key={event.id} className="flex flex-col gap-1">
                 {event.articleSlug ? (
                   <Link
                     href={`/artigos/${event.articleSlug}`}
@@ -82,6 +87,14 @@ export default async function CalendarPage() {
                   </Link>
                 ) : (
                   <div className={cardClassName}>{content}</div>
+                )}
+                {editor && (
+                  <Link
+                    href={`/calendario/${event.id}/editar`}
+                    className="self-end text-sm text-black/60 underline hover:text-black"
+                  >
+                    Editar evento
+                  </Link>
                 )}
               </li>
             )

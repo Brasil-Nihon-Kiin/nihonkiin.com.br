@@ -9,3 +9,8 @@ export function canModerate(user: Roles | null | undefined): boolean {
 export function canManageRoles(user: Roles | null | undefined): boolean {
   return Boolean(user?.admin)
 }
+
+// Articles and calendar events are edited by admins only.
+export function canEditContent(user: Roles | null | undefined): boolean {
+  return Boolean(user?.admin)
+}

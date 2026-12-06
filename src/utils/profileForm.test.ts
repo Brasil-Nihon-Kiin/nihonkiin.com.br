@@ -12,11 +12,11 @@ describe("parseProfileForm", () => {
   it("trims fields and turns blanks into null", () => {
     expect(
       parseProfileForm(
-        form({ nick: "  fanaro ", country: "br", ogsLink: "", description: " " }),
+        form({ country: "br", ogsLink: "", description: " " }),
       ),
     ).toEqual({
       ok: true,
-      value: { nick: "fanaro", country: "BR", ogsLink: null, description: null },
+      value: { country: "BR", ogsLink: null, description: null },
     })
   })
 
@@ -40,7 +40,6 @@ describe("parseProfileForm", () => {
   })
 
   it("rejects overly long fields", () => {
-    expect(parseProfileForm(form({ nick: "x".repeat(41) })).ok).toBe(false)
     expect(parseProfileForm(form({ description: "x".repeat(1001) })).ok).toBe(false)
   })
 })

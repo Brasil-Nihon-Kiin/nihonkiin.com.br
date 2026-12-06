@@ -13,13 +13,12 @@ import {
 import { countries } from "@utils"
 
 type ProfileFormProps = {
-  nick: string
   country: string | null
   ogsLink: string | null
   description: string | null
 }
 
-export function ProfileForm({ nick, country, ogsLink, description }: ProfileFormProps) {
+export function ProfileForm({ country, ogsLink, description }: ProfileFormProps) {
   const [state, action, pending] = useActionState<UpdateProfileState, FormData>(
     update_profile,
     {},
@@ -29,12 +28,17 @@ export function ProfileForm({ nick, country, ogsLink, description }: ProfileForm
     <form action={action} className={`flex flex-col gap-4 p-5 ${cardClasses}`}>
       <h2 className="text-xl font-bold tracking-tight text-black">Perfil</h2>
       <label className="flex flex-col gap-1.5">
-        <span className={labelClasses}>Apelido na OGS</span>
-        <input name="nick" defaultValue={nick} maxLength={40} className={inputClasses} />
-      </label>
-      <label className="flex flex-col gap-1.5">
         <span className={labelClasses}>Link do perfil na OGS</span>
-        <input name="ogsLink" type="url" defaultValue={ogsLink ?? ""} className={inputClasses} />
+        <input
+          name="ogsLink"
+          type="url"
+          placeholder="https://online-go.com/player/123456/seu-nome"
+          defaultValue={ogsLink ?? ""}
+          className={inputClasses}
+        />
+        <span className="text-xs text-black/50">
+          Seu apelido na liga vem deste link.
+        </span>
       </label>
       <label className="flex flex-col gap-1.5">
         <span className={labelClasses}>País</span>

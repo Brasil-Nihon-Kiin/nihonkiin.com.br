@@ -9,6 +9,7 @@ import { useCart } from "@providers"
 
 const NAV_LINKS = [
   { href: "/produtos", label: "Produtos" },
+  { href: "/liga", label: "Liga" },
   { href: "/calendario", label: "Calendário" },
   { href: "/artigos", label: "Artigos" },
   { href: "/sobre", label: "Sobre" },

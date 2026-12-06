@@ -2,8 +2,9 @@ import { desc, eq } from "drizzle-orm"
 import { redirect } from "next/navigation"
 
 import { db, orderItemsTable, ordersTable, productsTable } from "@db"
-import { auth } from "@server/auth/config"
-import { SignOutButton } from "@components"
+import { getCurrentUser } from "@server/auth/session"
+import { ProfileForm, SignOutButton } from "@components"
+import Link from "next/link"
 import { cardClasses } from "@styles"
 
 const priceFormatter = new Intl.NumberFormat("pt-BR", {
@@ -27,13 +28,13 @@ const ORDER_STATUS: Record<string, { label: string; classes: string }> = {
 }
 
 export default async function AccountPage() {
-  const session = await auth()
-  if (!session?.user?.id) redirect("/entrar")
+  const user = await getCurrentUser()
+  if (!user) redirect("/entrar")
 
   const orders = await db
     .select()
     .from(ordersTable)
-    .where(eq(ordersTable.userId, session.user.id))
+    .where(eq(ordersTable.userId, user.id))
     .orderBy(desc(ordersTable.createdAt))
 
   const ordersWithItems = await Promise.all(
@@ -57,12 +58,25 @@ export default async function AccountPage() {
       <div className={`flex items-center justify-between p-5 ${cardClasses}`}>
         <div>
           <p className="text-lg font-semibold text-black">
-            {session.user.name ?? "Minha conta"}
+            {user.name}
           </p>
-          <p className="text-sm text-black/55">{session.user.email}</p>
+          <p className="text-sm text-black/55">{user.email}</p>
+          <Link
+            href={`/usuarios/${user.id}`}
+            className="text-sm text-black/70 underline hover:text-black"
+          >
+            Ver meu perfil público
+          </Link>
         </div>
         <SignOutButton />
       </div>
+
+      <ProfileForm
+        nick={user.nick}
+        country={user.country}
+        ogsLink={user.ogsLink}
+        description={user.description}
+      />
 
       <div className="flex flex-col gap-4">
         <h1 className="text-xl font-bold tracking-tight text-black">

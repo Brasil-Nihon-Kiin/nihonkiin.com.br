@@ -20,7 +20,8 @@
     "lint": "eslint",
     "db:seed": "tsx src/server/db/seed.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:moderator": "tsx src/server/db/make-moderator.ts"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.0",

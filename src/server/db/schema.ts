@@ -177,6 +177,8 @@ export const usersTable = pgTable("user", {
   description: text(),
   // Profile picture: an id in `images` (see /api/avatar). Null = initials.
   avatarId: text(),
+  // A small copy of it for tables (see avatarThumb); null for older pictures.
+  avatarThumbId: text(),
   // Public handle (lowercase, unique), shown on comments. See @utils/username.
   username: text().unique(),
   // Preferred site language ("pt" | "es" | "en"); falls back to the cookie.

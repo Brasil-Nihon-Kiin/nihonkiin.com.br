@@ -29,3 +29,23 @@ export async function compressAvatar(
     return null
   }
 }
+
+// Twice the size it is shown at in tables (24 px), so it stays sharp on
+// high-density screens.
+export const AVATAR_THUMB_SIZE = 64
+
+// A tiny square copy of the picture, for lists and tables.
+export async function avatarThumb(
+  input: Buffer,
+): Promise<{ data: Buffer; contentType: "image/webp" } | null> {
+  try {
+    const data = await sharp(input)
+      .rotate()
+      .resize(AVATAR_THUMB_SIZE, AVATAR_THUMB_SIZE, { fit: "cover" })
+      .webp({ quality: 75 })
+      .toBuffer()
+    return { data, contentType: "image/webp" }
+  } catch {
+    return null
+  }
+}

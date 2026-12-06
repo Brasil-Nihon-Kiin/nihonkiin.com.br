@@ -48,12 +48,12 @@ export default async function LandingPage() {
     <main className="flex flex-col gap-16">
       <section className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
         <div className="flex flex-1 flex-col gap-4">
-          <p className="text-sm font-medium tracking-widest text-black/50 uppercase">
-            {t("home.tagline")}
-          </p>
           <h1 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
             Brasil Nihon Kiin
           </h1>
+          <p className="text-sm font-medium tracking-widest text-black/50 uppercase">
+            {t("home.tagline")}
+          </p>
           <p className="text-black/70">{t("home.about1")}</p>
           <p className="text-black/70">{t("home.about2")}</p>
           <div className="flex flex-wrap gap-3 pt-2">

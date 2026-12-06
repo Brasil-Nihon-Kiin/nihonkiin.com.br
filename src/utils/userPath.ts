@@ -14,3 +14,10 @@ export function parseRating(raw: string): ParsedRating {
   const value = Number(text)
   return value <= RATING_MAX ? { ok: true, value } : { ok: false }
 }
+
+// The small copy of a user's picture for tables; older pictures have none, so
+// the full one is used. Null when the user has no picture.
+export function avatarThumbSrc(user: { avatarId: string | null; avatarThumbId: string | null }): string | null {
+  const id = user.avatarThumbId ?? user.avatarId
+  return id ? `/api/images/${id}` : null
+}

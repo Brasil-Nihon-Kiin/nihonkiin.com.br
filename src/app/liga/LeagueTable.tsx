@@ -2,12 +2,14 @@
 
 import Link from "next/link"
 
+import { Avatar } from "@components/Avatar"
 import { CountryFlag } from "@components/CountryFlag"
 import {
   cellResult,
   countryName,
   ratingToRank,
   standings,
+  avatarThumbSrc,
   userPath,
   type LeagueGame,
 } from "@utils"
@@ -18,6 +20,8 @@ export type RosterUser = {
   name: string
   rating: number
   country: string | null
+  avatarId: string | null
+  avatarThumbId: string | null
 }
 
 type LeagueTableProps = {
@@ -82,6 +86,11 @@ export function LeagueTable({
                   href={userPath(row)}
                   className="inline-flex items-center gap-1.5 text-nowrap hover:underline"
                 >
+                  <Avatar
+                    name={row.name}
+                    src={avatarThumbSrc(row)}
+                    className="h-6 w-6 text-xs"
+                  />
                   {row.name}
                   <CountryFlag
                     countryCode={row.country}

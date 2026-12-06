@@ -1,7 +1,7 @@
 import sharp from "sharp"
 import { describe, expect, it } from "vitest"
 
-import { AVATAR_MAX_BYTES, compressAvatar } from "./avatar"
+import { AVATAR_MAX_BYTES, AVATAR_THUMB_SIZE, avatarThumb, compressAvatar } from "./avatar"
 
 // Noise doesn't compress, so it is the worst case for the size limit.
 async function noisePhoto(size: number, format: "png" | "jpeg") {
@@ -35,5 +35,21 @@ describe("compressAvatar", () => {
 
   it("rejects what is not an image", async () => {
     expect(await compressAvatar(Buffer.from("hello world"))).toBeNull()
+  })
+})
+
+describe("avatarThumb", () => {
+  it("makes a small square copy for table rows", async () => {
+    const big = await noisePhoto(1200, "png")
+    const out = await avatarThumb(big)
+    const meta = await sharp(out!.data).metadata()
+    expect(meta.width).toBe(AVATAR_THUMB_SIZE)
+    expect(meta.height).toBe(AVATAR_THUMB_SIZE)
+    expect(out!.contentType).toBe("image/webp")
+    expect(out!.data.length).toBeLessThan(20 * 1024)
+  })
+
+  it("returns null for non-images", async () => {
+    expect(await avatarThumb(Buffer.from("nope"))).toBeNull()
   })
 })

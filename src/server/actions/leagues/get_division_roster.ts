@@ -10,6 +10,8 @@ export async function get_division_roster(divisionId: number) {
       name: usersTable.name,
       rating: usersTable.rating,
       country: usersTable.country,
+      avatarId: usersTable.avatarId,
+      avatarThumbId: usersTable.avatarThumbId,
     })
     .from(leagueUsersTable)
     .innerJoin(usersTable, eq(leagueUsersTable.userId, usersTable.id))

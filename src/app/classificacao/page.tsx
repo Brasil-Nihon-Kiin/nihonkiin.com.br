@@ -3,9 +3,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { db, usersTable } from "@db"
+import { Avatar } from "@components/Avatar"
 import { CountryFlag } from "@components/CountryFlag"
 import { cardClasses } from "@styles"
-import { ratingToRank, userPath } from "@utils"
+import { avatarThumbSrc, ratingToRank, userPath } from "@utils"
 
 export const metadata: Metadata = { title: "Classificação | Brasil Nihon Kiin" }
 export const dynamic = "force-dynamic"
@@ -20,6 +21,8 @@ export default async function StandingsPage() {
       state: usersTable.state,
       city: usersTable.city,
       country: usersTable.country,
+      avatarId: usersTable.avatarId,
+      avatarThumbId: usersTable.avatarThumbId,
       rating: usersTable.rating,
     })
     .from(usersTable)
@@ -48,8 +51,9 @@ export default async function StandingsPage() {
                 <td className="px-4 py-2 text-black/50">{index + 1}</td>
                 <td className="px-4 py-2">
                   <Link href={userPath(user)} className="inline-flex items-center gap-2 font-medium text-black hover:underline">
-                    <CountryFlag countryCode={user.country} className="h-3 w-4.5 rounded-xs" />
+                    <Avatar name={user.name} src={avatarThumbSrc(user)} className="h-6 w-6 text-xs" />
                     {user.name}
+                    <CountryFlag countryCode={user.country} className="h-3 w-4.5 rounded-xs" />
                   </Link>
                 </td>
                 <td className="px-4 py-2 text-black/70">{user.state}</td>

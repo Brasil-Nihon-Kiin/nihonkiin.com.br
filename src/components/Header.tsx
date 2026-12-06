@@ -99,7 +99,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
                 alt=""
                 width={252}
                 height={65}
-                className="h-4 w-auto dark:invert"
+                className="h-5 w-auto dark:invert"
               />
             </Link>
             <nav className="hidden items-baseline gap-5 md:flex">

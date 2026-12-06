@@ -94,7 +94,7 @@ export default async function CalendarPage() {
                 {event.articleSlug ? (
                   <Link
                     href={`/artigos/${event.articleSlug}`}
-                    className={`${cardClassName} transition hover:cursor-pointer`}
+                    className={`${cardClassName} transition-colors hover:bg-black/5`}
                   >
                     {content}
                   </Link>

@@ -116,7 +116,7 @@ export default async function LandingPage() {
                   {event.articleSlug ? (
                     <Link
                       href={`/artigos/${event.articleSlug}`}
-                      className={`${cardClassName} transition hover:cursor-pointer`}
+                      className={`${cardClassName} transition-colors hover:bg-black/5`}
                     >
                       {content}
                     </Link>
@@ -151,7 +151,7 @@ export default async function LandingPage() {
               <li key={article.slug}>
                 <Link
                   href={`/artigos/${article.slug}`}
-                  className={`flex h-full w-full flex-col gap-1 p-4 transition hover:cursor-pointer ${cardClasses}`}
+                  className={`flex h-full w-full flex-col gap-1 p-4 transition-colors hover:bg-black/5 ${cardClasses}`}
                 >
                   <p className="text-xs text-black/50">
                     {articleDateFormatter.format(article.publishedAt)}

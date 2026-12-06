@@ -50,7 +50,7 @@ export default async function ArticlesPage() {
             <li key={article.slug}>
               <Link
                 href={`/artigos/${article.slug}`}
-                className={`flex w-full flex-col gap-2 p-5 transition hover:cursor-pointer ${cardClasses}`}
+                className={`flex w-full flex-col gap-2 p-5 transition-colors hover:bg-black/5 ${cardClasses}`}
               >
                 <h2 className="line-clamp-2 text-lg font-semibold text-black">
                   {article.title}

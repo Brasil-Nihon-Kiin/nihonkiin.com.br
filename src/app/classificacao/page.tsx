@@ -41,8 +41,7 @@ export default async function StandingsPage() {
               <th className="px-4 py-2 font-medium">Usuário</th>
               <th className="px-4 py-2 font-medium">Estado</th>
               <th className="px-4 py-2 font-medium">Cidade</th>
-              <th className="px-4 py-2 font-medium">Nível</th>
-              <th className="px-4 py-2 text-right font-medium">Rating</th>
+              <th className="px-4 py-2 font-medium">Classificação</th>
             </tr>
           </thead>
           <tbody>
@@ -58,8 +57,14 @@ export default async function StandingsPage() {
                 </td>
                 <td className="px-4 py-2 text-black/70">{user.state}</td>
                 <td className="px-4 py-2 text-black/70">{user.city}</td>
-                <td className="px-4 py-2">{ratingToRank(user.rating)}</td>
-                <td className="px-4 py-2 text-right tabular-nums">{user.rating}</td>
+                <td className="px-4 py-2 text-black/60">
+                  <span className="flex items-baseline gap-2 tabular-nums">
+                    <span className="min-w-[3ch] text-right font-semibold text-black">
+                      {ratingToRank(user.rating)}
+                    </span>
+                    <span className="min-w-[4ch] text-left text-black/50">{user.rating}</span>
+                  </span>
+                </td>
               </tr>
             ))}
           </tbody>

@@ -53,7 +53,7 @@ export function LeagueTable({
           <tr className="divide-x divide-black/10 bg-neutral-100">
             {isModerator && <th className={`${headCell} w-10`} />}
             <th className={`${headCell} w-44 text-left`}>Nome</th>
-            <th className={`${headCell} w-24`}>Rating</th>
+            <th className={`${headCell} w-28`}>Classificação</th>
             <th className={`${headCell} w-20`}>Pontos</th>
             {roster.map((user) => (
               <th key={user.id} title={user.name} className={`${headCell} w-12`}>

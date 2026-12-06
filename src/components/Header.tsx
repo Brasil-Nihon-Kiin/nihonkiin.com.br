@@ -26,16 +26,17 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
   const { totalQuantity } = useCart()
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const headerRef = useRef<HTMLElement>(null)
+  const menuRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!mobileOpen) return
 
     function handleClickOutside(event: MouseEvent) {
-      if (
-        headerRef.current &&
-        !headerRef.current.contains(event.target as Node)
-      ) {
+      // Anything outside the dropdown closes it, including the other buttons
+      // in the top row; the menu button itself toggles it.
+      const target = event.target as Node
+      if (!menuRef.current?.contains(target) && !menuButtonRef.current?.contains(target)) {
         setMobileOpen(false)
       }
     }
@@ -43,9 +44,17 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
       if (event.key === "Escape") setMobileOpen(false)
     }
 
+    // Embedded iframes (the map) swallow mouse events, but focusing one blurs
+    // the window.
+    function handleBlur() {
+      if (document.activeElement instanceof HTMLIFrameElement) setMobileOpen(false)
+    }
+
     document.addEventListener("mousedown", handleClickOutside)
     document.addEventListener("keydown", handleEscape)
+    window.addEventListener("blur", handleBlur)
     return () => {
+      window.removeEventListener("blur", handleBlur)
       document.removeEventListener("mousedown", handleClickOutside)
       document.removeEventListener("keydown", handleEscape)
     }
@@ -53,12 +62,12 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
 
   return (
     <header
-      ref={headerRef}
       className="relative border-b border-black/10 bg-neutral-50 px-4 py-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between">
         <div className="flex items-center gap-3">
           <button
+            ref={menuButtonRef}
             onClick={() => setMobileOpen((value) => !value)}
             aria-label={mobileOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={mobileOpen}
@@ -154,7 +163,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
       </div>
 
       {mobileOpen && (
-        <nav className="absolute inset-x-0 top-full z-30 border-b border-black/10 bg-neutral-50 px-4 py-3 lg:hidden">
+        <nav ref={menuRef} className="absolute inset-x-0 top-full z-30 border-y border-black/10 bg-neutral-50 px-4 py-3 lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href

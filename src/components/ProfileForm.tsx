@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react"
 
 import { check_username, type UsernameCheck } from "@actions/users/check_username"
 import { update_profile, type UpdateProfileState } from "@actions/users/update_profile"
+import { CountryPicker } from "./CountryPicker"
 import {
   cardClasses,
   errorTextClasses,
@@ -11,7 +12,7 @@ import {
   labelClasses,
   primaryButtonClasses,
 } from "@styles"
-import { countries, parseUsername, USERNAME_MAX, type UsernameFailure } from "@utils"
+import { parseUsername, USERNAME_MAX, type UsernameFailure } from "@utils"
 
 type ProfileFormProps = {
   username: string | null
@@ -87,6 +88,9 @@ export function ProfileForm({ username, country, ogsLink, description }: Profile
     update_profile,
     {},
   )
+  // Controlled, so the text survives the form reset after saving.
+  const [ogs, setOgs] = useState(ogsLink ?? "")
+  const [about, setAbout] = useState(description ?? "")
 
   return (
     <form action={action} className={`flex flex-col gap-4 p-5 ${cardClasses}`}>
@@ -98,33 +102,28 @@ export function ProfileForm({ username, country, ogsLink, description }: Profile
           name="ogsLink"
           type="url"
           placeholder="https://online-go.com/player/123456/seu-nome"
-          defaultValue={ogsLink ?? ""}
+          value={ogs}
+          onChange={(event) => setOgs(event.target.value)}
           className={inputClasses}
         />
-        <span className="text-xs text-black/50">
-          Seu apelido na liga vem deste link.
-        </span>
       </label>
-      <label className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-1.5">
         <span className={labelClasses}>País</span>
-        <select name="country" defaultValue={country ?? ""} className={inputClasses}>
-          <option value="">—</option>
-          {countries.map((item) => (
-            <option key={item.code} value={item.code}>
-              {item.name}
-            </option>
-          ))}
-        </select>
-      </label>
+        <CountryPicker initial={country} />
+      </div>
       <label className="flex flex-col gap-1.5">
         <span className={labelClasses}>Sobre você</span>
         <textarea
           name="description"
-          defaultValue={description ?? ""}
+          value={about}
+          onChange={(event) => setAbout(event.target.value)}
           maxLength={1000}
-          rows={4}
+          rows={5}
           className={inputClasses}
         />
+        <span className="text-xs text-black/50">
+          Aceita Markdown: **negrito**, *itálico*, [texto](link), listas.
+        </span>
       </label>
       <button type="submit" disabled={pending} className={`self-start ${primaryButtonClasses}`}>
         {pending ? "Salvando..." : "Salvar"}

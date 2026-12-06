@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation"
 import { get_public_user } from "@actions"
 import { db, usersTable } from "@db"
 import { CountryFlag } from "@components/CountryFlag"
+import { ArticleMarkdown } from "@components/ArticleMarkdown"
 import { RatingEditor } from "@components/RatingEditor"
 import { getCurrentAdmin } from "@server/auth/session"
 import { cardClasses } from "@styles"
@@ -66,7 +67,7 @@ export default async function UserPage({ params }: Props) {
             )}
           </p>
         )}
-        {user.description && <p className="whitespace-pre-line">{user.description}</p>}
+        {user.description && <ArticleMarkdown content={user.description} boards={false} />}
         {admin && (
           <div className="border-t border-black/10 pt-4">
             <RatingEditor key={user.rating} userId={user.id} rating={user.rating} />

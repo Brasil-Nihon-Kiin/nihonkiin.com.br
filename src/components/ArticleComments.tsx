@@ -203,7 +203,7 @@ function Comment({
           )}
         </div>
       </div>
-      <ArticleMarkdown content={comment.content} className="text-sm text-black/80" />
+      <ArticleMarkdown content={comment.content} className="text-sm text-black/80" boards={false} />
       <div className="flex items-center justify-between">
         {canReply ? (
           <button type="button" onClick={onReplyClick} className={linkButton}>

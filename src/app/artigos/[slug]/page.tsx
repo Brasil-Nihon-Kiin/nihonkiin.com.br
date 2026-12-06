@@ -5,7 +5,9 @@ import { articlesTable, db } from "@db"
 
 import { getT } from "@i18n/server"
 import { getContentEditor } from "@actions/content/auth"
-import { ArticleMarkdown, ArticleViewTracker } from "@components"
+import { getArticleComments } from "@actions/comments/get_article_comments"
+import { getCurrentUser } from "@server/auth/session"
+import { ArticleComments, ArticleMarkdown, ArticleViewTracker } from "@components"
 import Link from "next/link"
 
 type ArticlePageProps = {
@@ -23,6 +25,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound()
 
   const editor = await getContentEditor()
+  const viewer = await getCurrentUser()
+  const comments = await getArticleComments(article.id, viewer?.id)
   const { t, intlLocale } = await getT()
   const dateFormatter = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long" })
   const viewsFormatter = new Intl.NumberFormat(intlLocale)
@@ -60,6 +64,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       )}
 
       <ArticleMarkdown content={article.content} className="text-black/80" />
+
+      <ArticleComments
+        articleId={article.id}
+        initialComments={comments}
+        viewer={viewer ? { id: viewer.id, hasUsername: Boolean(viewer.username) } : null}
+      />
     </main>
   )
 }

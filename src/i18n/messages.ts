@@ -57,6 +57,25 @@ const pt = {
   "login.submitting": "Entrando...",
   "login.error": "E-mail ou senha inválidos",
   "login.forgot": "Esqueci minha senha",
+
+  "comments.title": "Comentários",
+  "comments.signIn": "Entre na sua conta para comentar.",
+  "comments.needUsername": "Defina um nome de usuário na sua conta para comentar.",
+  "comments.none": "Ainda não há comentários.",
+  "comments.placeholder": "Escreva um comentário...",
+  "comments.replyPlaceholder": "Escreva uma resposta...",
+  "comments.submit": "Comentar",
+  "comments.submitReply": "Responder",
+  "comments.sending": "Enviando...",
+  "comments.reply": "Responder",
+  "comments.edit": "Editar",
+  "comments.edited": "editado",
+  "comments.cancel": "Cancelar",
+  "comments.save": "Salvar",
+  "comments.saving": "Salvando...",
+  "comments.errorEmpty": "O comentário não pode estar vazio.",
+  "comments.errorTooLong": "O comentário é longo demais (máximo de 2000 caracteres).",
+  "comments.errorGeneric": "Não foi possível enviar o comentário.",
 }
 
 export type MessageKey = keyof typeof pt
@@ -117,6 +136,25 @@ const es: Messages = {
   "login.submitting": "Entrando...",
   "login.error": "Correo o contraseña inválidos",
   "login.forgot": "Olvidé mi contraseña",
+
+  "comments.title": "Comentarios",
+  "comments.signIn": "Inicia sesión para comentar.",
+  "comments.needUsername": "Define un nombre de usuario en tu cuenta para comentar.",
+  "comments.none": "Aún no hay comentarios.",
+  "comments.placeholder": "Escribe un comentario...",
+  "comments.replyPlaceholder": "Escribe una respuesta...",
+  "comments.submit": "Comentar",
+  "comments.submitReply": "Responder",
+  "comments.sending": "Enviando...",
+  "comments.reply": "Responder",
+  "comments.edit": "Editar",
+  "comments.edited": "editado",
+  "comments.cancel": "Cancelar",
+  "comments.save": "Guardar",
+  "comments.saving": "Guardando...",
+  "comments.errorEmpty": "El comentario no puede estar vacío.",
+  "comments.errorTooLong": "El comentario es demasiado largo (máximo 2000 caracteres).",
+  "comments.errorGeneric": "No se pudo enviar el comentario.",
 }
 
 const en: Messages = {
@@ -174,6 +212,25 @@ const en: Messages = {
   "login.submitting": "Signing in...",
   "login.error": "Invalid e-mail or password",
   "login.forgot": "Forgot my password",
+
+  "comments.title": "Comments",
+  "comments.signIn": "Sign in to comment.",
+  "comments.needUsername": "Set a username on your account to comment.",
+  "comments.none": "No comments yet.",
+  "comments.placeholder": "Write a comment...",
+  "comments.replyPlaceholder": "Write a reply...",
+  "comments.submit": "Comment",
+  "comments.submitReply": "Reply",
+  "comments.sending": "Sending...",
+  "comments.reply": "Reply",
+  "comments.edit": "Edit",
+  "comments.edited": "edited",
+  "comments.cancel": "Cancel",
+  "comments.save": "Save",
+  "comments.saving": "Saving...",
+  "comments.errorEmpty": "The comment can't be empty.",
+  "comments.errorTooLong": "The comment is too long (2000 characters max).",
+  "comments.errorGeneric": "The comment could not be sent.",
 }
 
 const ALL: Record<Locale, Messages> = { pt, es, en }

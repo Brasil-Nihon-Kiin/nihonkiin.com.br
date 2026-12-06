@@ -7,9 +7,8 @@ import {
   get_leagues,
   get_users,
 } from "@actions"
-import { notFound } from "next/navigation"
 
-import { getCurrentAdmin, getCurrentModerator } from "@server/auth/session"
+import { getCurrentModerator } from "@server/auth/session"
 
 import { LeagueView } from "./LeagueView"
 
@@ -18,10 +17,7 @@ export const metadata: Metadata = { title: "Liga | Brasil Nihon Kiin" }
 // The league changes whenever a moderator adds a game; never serve it stale.
 export const dynamic = "force-dynamic"
 
-// The league is admin-only for now, until it is ready to open to everyone.
 export default async function LeaguePage() {
-  if (!(await getCurrentAdmin())) notFound()
-
   const [moderator, leagues] = await Promise.all([
     getCurrentModerator(),
     get_leagues(),

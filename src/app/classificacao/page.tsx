@@ -1,21 +1,17 @@
 import { desc, eq } from "drizzle-orm"
 import type { Metadata } from "next"
 import Link from "next/link"
-import { notFound } from "next/navigation"
 
 import { db, usersTable } from "@db"
 import { CountryFlag } from "@components/CountryFlag"
-import { getCurrentAdmin } from "@server/auth/session"
 import { cardClasses } from "@styles"
 import { ratingToRank, userPath } from "@utils"
 
 export const metadata: Metadata = { title: "Classificação | Brasil Nihon Kiin" }
 export const dynamic = "force-dynamic"
 
-// Players ranked by rating. Admin-only for now.
+// Players ranked by rating.
 export default async function StandingsPage() {
-  if (!(await getCurrentAdmin())) notFound()
-
   const users = await db
     .select({
       id: usersTable.id,

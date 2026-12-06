@@ -11,9 +11,10 @@ import { STORE_VISIBLE } from "../config"
 import { useCart } from "@providers"
 
 const ALL_NAV_LINKS: { href: string; labelKey: MessageKey; adminOnly?: boolean }[] = [
-  ...(STORE_VISIBLE ? [{ href: "/produtos", labelKey: "nav.products" as const }] : []),
-  { href: "/liga", labelKey: "nav.league", adminOnly: true },
-  { href: "/classificacao", labelKey: "nav.standings", adminOnly: true },
+  // The store is only open to admins until it is ready.
+  { href: "/produtos", labelKey: "nav.products", adminOnly: !STORE_VISIBLE },
+  { href: "/liga", labelKey: "nav.league" },
+  { href: "/classificacao", labelKey: "nav.standings" },
   { href: "/sugestoes", labelKey: "nav.suggestions", adminOnly: true },
   { href: "/calendario", labelKey: "nav.calendar" },
   { href: "/artigos", labelKey: "nav.articles" },
@@ -122,7 +123,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
           </div>
         </div>
         <div className="flex items-center gap-1">
-          {STORE_VISIBLE && totalQuantity > 0 && (
+          {(STORE_VISIBLE || isAdmin) && totalQuantity > 0 && (
             <Link
               href="/carrinho"
               aria-label="Carrinho"

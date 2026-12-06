@@ -11,7 +11,7 @@ import type { MessageKey } from "@i18n/messages"
 
 // `username` links the person to their profile (and shows their picture).
 const TEAM: { name: string; role: MessageKey; username?: string }[] = [
-  { name: "Felipe Herman van Riemsdijk", role: "team.president" },
+  { name: "Felipe van Riemsdijk", role: "team.president" },
   { name: "Philippe Fanaro", role: "team.developer", username: "philippe.fanaro" },
   { name: "Helcio Pacheco", role: "team.developer" },
 ]
@@ -28,9 +28,9 @@ export async function TeamSection() {
 
   return (
     <section className={`@container ${cardClasses}`}>
-      <h2 className="p-5 pb-3 text-xl font-bold tracking-tight text-black">{t("team.title")}</h2>
+      <h2 className="p-5 pb-5 text-xl font-bold tracking-tight text-black">{t("team.title")}</h2>
       {/* A column on narrow cards, a row of centered people on wide ones. */}
-      <ul className="flex flex-col divide-y divide-black/10 border-t border-black/10 @xl:flex-row @xl:divide-x @xl:divide-y-0">
+      <ul className="flex flex-col pb-3 @xl:flex-row">
         {TEAM.map((person) => {
           const profile = profiles.find((entry) => entry.username === person.username)
           const content = (

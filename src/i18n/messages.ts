@@ -3,7 +3,7 @@ import type { Locale } from "@utils"
 // Portuguese is the source of truth; the other languages must have every key
 // (TypeScript enforces it).
 const pt = {
-  "nav.products": "Produtos",
+  "nav.products": "Loja",
   "nav.league": "Liga",
   "nav.standings": "Classificação",
   "nav.calendar": "Calendário",
@@ -62,7 +62,7 @@ const pt = {
   "contact.suggestionsError": "Confira o e-mail e a mensagem e tente de novo.",
   "contact.social": "Ou pelas redes:",
   "team.title": "Quem faz o projeto acontecer",
-  "team.president": "Presidente da Brasil Nihon Kiin",
+  "team.president": "Presidente da BNHK",
   "team.developer": "Desenvolvedor",
 
   "login.title": "Entrar",
@@ -103,7 +103,7 @@ export type MessageKey = keyof typeof pt
 type Messages = Record<MessageKey, string>
 
 const es: Messages = {
-  "nav.products": "Productos",
+  "nav.products": "Tienda",
   "nav.league": "Liga",
   "nav.standings": "Clasificación",
   "nav.calendar": "Calendario",
@@ -162,7 +162,7 @@ const es: Messages = {
   "contact.suggestionsError": "Revisa el correo y el mensaje e inténtalo de nuevo.",
   "contact.social": "O por las redes:",
   "team.title": "Quién hace posible el proyecto",
-  "team.president": "Presidente de Brasil Nihon Kiin",
+  "team.president": "Presidente de BNHK",
   "team.developer": "Desarrollador",
 
   "login.title": "Entrar",
@@ -200,7 +200,7 @@ const es: Messages = {
 }
 
 const en: Messages = {
-  "nav.products": "Products",
+  "nav.products": "Store",
   "nav.league": "League",
   "nav.standings": "Standings",
   "nav.calendar": "Calendar",
@@ -259,7 +259,7 @@ const en: Messages = {
   "contact.suggestionsError": "Check the e-mail and the message and try again.",
   "contact.social": "Or through social media:",
   "team.title": "Who makes the project happen",
-  "team.president": "President of Brasil Nihon Kiin",
+  "team.president": "President of BNHK",
   "team.developer": "Developer",
 
   "login.title": "Sign in",

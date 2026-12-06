@@ -5,6 +5,8 @@ import { notFound } from "next/navigation"
 import { db, productsTable } from "@db"
 
 import { AddToCartButton, ShippingEstimate } from "@components"
+import { getCurrentAdmin } from "@server/auth/session"
+import { STORE_VISIBLE } from "../../../config"
 
 const priceFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -16,6 +18,7 @@ type ProductPageProps = {
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
+  if (!STORE_VISIBLE && !(await getCurrentAdmin())) notFound()
   const { slug } = await params
 
   const [product] = await db

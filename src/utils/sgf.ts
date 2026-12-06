@@ -19,9 +19,19 @@ const INFO_PROPS = ["PB", "PW", "BR", "WR", "BT", "WT", "GN", "EV", "RO", "PC", 
 // date, result...). Only inline SGF can be checked; for a link we can't tell,
 // so the info bar is kept.
 export function sgfHasInfo(raw: string): boolean {
+  return rootHasAny(raw, INFO_PROPS)
+}
+
+// Whether there is anything for the panel under the players: komi, date,
+// event, result or a comment on the root node.
+export function sgfHasDetails(raw: string): boolean {
+  return rootHasAny(raw, ["KM", "DT", "EV", "RE", "C"])
+}
+
+function rootHasAny(raw: string, props: string[]): boolean {
   const text = raw.trim()
   if (!text.startsWith("(")) return true
   // The root node is everything up to the first move (the second ";").
   const root = text.slice(text.indexOf(";") + 1).split(";")[0]
-  return INFO_PROPS.some((prop) => new RegExp(`(?:^|[\\]\\s])${prop}\\[[^\\]]*[^\\]\\s]`).test(root))
+  return props.some((prop) => new RegExp(`(?:^|[\\]\\s])${prop}\\[[^\\]]*[^\\]\\s]`).test(root))
 }

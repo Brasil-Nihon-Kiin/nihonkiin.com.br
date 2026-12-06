@@ -14,9 +14,11 @@ import {
 export function GoBoardPlayer({
   sgf,
   info = true,
+  details = true,
 }: {
   sgf: string;
   info?: boolean;
+  details?: boolean;
 }) {
   const { resolvedTheme } = useTheme();
   const colorScheme = resolvedTheme === "dark" ? "dark" : "light";
@@ -24,7 +26,7 @@ export function GoBoardPlayer({
     <div className="not-prose my-4 flex justify-center">
       <GobanWrapper colorScheme={colorScheme}>
         <GoBoardContainer>
-          {info && <GoMetadataContainer />}
+          {info && <GoMetadataContainer details={details} />}
           <GoBoard
             sgf={sgf}
             width="min(100%, 480px)"

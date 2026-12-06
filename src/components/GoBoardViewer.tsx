@@ -16,9 +16,11 @@ const Board = dynamic(
 export function GoBoardViewer({
   sgf,
   info = true,
+  details = true,
 }: {
   sgf: string;
   info?: boolean;
+  details?: boolean;
 }) {
-  return <Board sgf={sgf} info={info} />;
+  return <Board sgf={sgf} info={info} details={details} />;
 }

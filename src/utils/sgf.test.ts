@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { sgfHasInfo, sgfSource } from "./sgf"
+import { sgfHasDetails, sgfHasInfo, sgfSource } from "./sgf"
 
 describe("sgfSource", () => {
   it("turns SGF text into a data URL the viewer can fetch", () => {
@@ -37,5 +37,22 @@ describe("sgfHasInfo", () => {
 
   it("ignores empty values and info that appears in later moves' comments", () => {
     expect(sgfHasInfo("(;GM[1]PB[]PW[]GN[];B[pd]C[PB[x]])")).toBe(false)
+  })
+})
+
+describe("sgfHasDetails", () => {
+  it("is true with komi, date, event, result or a root comment", () => {
+    for (const sgf of ["(;KM[6.5];B[pd])", "(;DT[2026-01-01];B[pd])", "(;EV[Cup];B[pd])", "(;RE[W+3];B[pd])", "(;C[hello];B[pd])"]) {
+      expect(sgfHasDetails(sgf)).toBe(true)
+    }
+  })
+
+  it("is false with only players, or empty values", () => {
+    expect(sgfHasDetails("(;PB[Lee]PW[Gu];B[pd])")).toBe(false)
+    expect(sgfHasDetails("(;KM[]DT[];B[pd])")).toBe(false)
+  })
+
+  it("keeps the panel for links we can't read", () => {
+    expect(sgfHasDetails("https://example.com/a.sgf")).toBe(true)
   })
 })

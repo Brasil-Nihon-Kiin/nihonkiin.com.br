@@ -21,7 +21,9 @@
     "db:seed": "tsx src/server/db/seed.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:moderator": "tsx src/server/db/make-moderator.ts"
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:roles": "tsx src/server/db/roles.ts"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.0",

@@ -156,6 +156,8 @@ export const usersTable = pgTable("user", {
   email: text().notNull().unique(),
   // scrypt hash, formatted as "salt:hash" (see @server/auth/password).
   passwordHash: text().notNull(),
+  // Admins can do everything a moderator can, and manage roles.
+  admin: boolean().notNull().default(false),
   // Moderators manage leagues (divisions, rosters, games).
   moderator: boolean().notNull().default(false),
   // Go server nickname and profile, shown on the league table.

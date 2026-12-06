@@ -19,6 +19,13 @@ Directives for Claude Code in this repository (Brasil Nihon Kiin: Next.js, Drizz
 - Push the current branch after committing. Never force-push, never rewrite pushed history, never push to `master`, and don't merge pull requests.
 - Never commit secrets (`.env*`, tokens). Never skip hooks.
 
+## Migrations
+
+- Claude takes care of database migrations: generate with `npm run db:generate -- --name <short_name>` after any `schema.ts` change, review the SQL, apply with `npm run db:migrate`, and commit the `drizzle/` folder together with the schema change.
+- Never use `drizzle-kit push` and never edit an applied migration; fix forward with a new one.
+- Migrations only add or loosen things unless the user explicitly approves a destructive change (dropping tables or columns, narrowing types).
+- The database is shared with the store in production: before applying, say what will run. Roles are granted with `npm run db:roles`, never by hand-written SQL.
+
 ## Audits every 20 commits
 
 - Count commits on the working branch since the last audit: `git rev-list --count <last-audit-commit>..HEAD`. Find the last audit with `git log --grep='^audit:' -1`.
@@ -34,6 +41,7 @@ Directives for Claude Code in this repository (Brasil Nihon Kiin: Next.js, Drizz
 ## Project conventions
 
 - The UI is in Portuguese (pt-BR). Routes are in Portuguese too (`/liga`, `/entrar`, `/conta`).
+- Roles: `admin` can do everything a `moderator` can, plus manage roles (see `canModerate` / `canManageRoles` in `src/utils/roles.ts`).
 - People who sign in are **users** (`usersTable`). A *player* will later be a specific kind of user, not a separate table.
 - Path aliases (`@db`, `@server`, `@utils`, `@components`, `@styles`) are in `tsconfig.json`.
 - A dark theme is planned: avoid adding hard-coded colors beyond the existing neutral palette so it can be themed later.

@@ -143,7 +143,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
                   d="M2.25 3h1.386c.51 0 .955.343 1.087.836l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.937-4.55 2.36-6.836a1.125 1.125 0 0 0-1.106-1.332H5.106M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
                 />
               </svg>
-              <span className="absolute top-0.5 right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[10px] font-medium text-white ring-2 ring-neutral-50">
+              <span className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-0.5 text-[9px] font-medium text-white ring-2 ring-neutral-50">
                 {totalQuantity}
               </span>
             </Link>

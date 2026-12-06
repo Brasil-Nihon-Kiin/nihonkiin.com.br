@@ -57,7 +57,7 @@ async function uploadImage(file: File): Promise<string> {
   return (await response.json()).url
 }
 
-function ImagePicker({ label, onUploaded }: { label: string; onUploaded: (url: string) => void }) {
+export function ImagePicker({ label, onUploaded }: { label: string; onUploaded: (url: string) => void }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 

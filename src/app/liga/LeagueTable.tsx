@@ -16,9 +16,7 @@ export type RosterUser = {
   id: string
   username: string | null
   name: string
-  nick: string
   rating: number
-  ogsLink: string | null
   country: string | null
 }
 
@@ -52,7 +50,6 @@ export function LeagueTable({
             {isModerator && <th className={`${headCell} w-10`} />}
             <th className={`${headCell} w-44 text-left`}>Nome</th>
             <th className={`${headCell} w-24`}>Rating</th>
-            <th className={`${headCell} w-32 text-left`}>OGS</th>
             <th className={`${headCell} w-20`}>Pontos</th>
             {roster.map((user) => (
               <th key={user.id} title={user.name} className={`${headCell} w-12`}>
@@ -74,7 +71,7 @@ export function LeagueTable({
                     title="Remover da divisão"
                     aria-label={`Remover ${row.name} da divisão`}
                     onClick={() => onRemoveUser(row.id)}
-                    className="mx-auto flex size-5 cursor-pointer items-center justify-center rounded-full border border-red-300 text-red-600 transition hover:bg-red-100"
+                    className="mx-auto flex size-5 cursor-pointer items-center justify-center rounded-lg border border-red-300 text-red-600 transition hover:bg-red-100"
                   >
                     −
                   </button>
@@ -102,15 +99,6 @@ export function LeagueTable({
                     {row.rating}
                   </span>
                 </span>
-              </td>
-              <td className="px-3 py-2 text-left text-green-700">
-                {row.ogsLink ? (
-                  <Link href={row.ogsLink} target="_blank" rel="noreferrer noopener">
-                    {row.nick}
-                  </Link>
-                ) : (
-                  row.nick
-                )}
               </td>
               <td className="px-3 py-2 font-semibold text-black tabular-nums">
                 {table[row.id].wins}

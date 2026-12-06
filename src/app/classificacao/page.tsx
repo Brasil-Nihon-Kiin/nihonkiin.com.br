@@ -21,7 +21,8 @@ export default async function StandingsPage() {
       id: usersTable.id,
       username: usersTable.username,
       name: usersTable.name,
-      nick: usersTable.nick,
+      state: usersTable.state,
+      city: usersTable.city,
       country: usersTable.country,
       rating: usersTable.rating,
     })
@@ -29,11 +30,8 @@ export default async function StandingsPage() {
     .orderBy(desc(usersTable.rating), usersTable.name)
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-black">Classificação</h1>
-        <p className="text-sm text-black/55">Usuários por rating</p>
-      </div>
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-6">
+      <h1 className="text-2xl font-bold tracking-tight text-black">Classificação</h1>
 
       <div className={`overflow-hidden ${cardClasses}`}>
         <table className="w-full text-sm">
@@ -41,6 +39,8 @@ export default async function StandingsPage() {
             <tr className="border-b border-black/10 text-left text-black/55">
               <th className="px-4 py-2 font-medium">#</th>
               <th className="px-4 py-2 font-medium">Usuário</th>
+              <th className="px-4 py-2 font-medium">Estado</th>
+              <th className="px-4 py-2 font-medium">Cidade</th>
               <th className="px-4 py-2 font-medium">Nível</th>
               <th className="px-4 py-2 text-right font-medium">Rating</th>
             </tr>
@@ -54,8 +54,9 @@ export default async function StandingsPage() {
                     <CountryFlag countryCode={user.country} className="h-3 w-4.5 rounded-xs" />
                     {user.name}
                   </Link>
-                  {user.nick && <span className="ml-2 text-black/50">{user.nick}</span>}
                 </td>
+                <td className="px-4 py-2 text-black/70">{user.state}</td>
+                <td className="px-4 py-2 text-black/70">{user.city}</td>
                 <td className="px-4 py-2">{ratingToRank(user.rating)}</td>
                 <td className="px-4 py-2 text-right tabular-nums">{user.rating}</td>
               </tr>

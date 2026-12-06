@@ -8,9 +8,7 @@ export async function get_division_roster(divisionId: number) {
       id: usersTable.id,
       username: usersTable.username,
       name: usersTable.name,
-      nick: usersTable.nick,
       rating: usersTable.rating,
-      ogsLink: usersTable.ogsLink,
       country: usersTable.country,
     })
     .from(leagueUsersTable)

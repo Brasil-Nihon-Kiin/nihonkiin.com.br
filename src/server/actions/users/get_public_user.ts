@@ -13,7 +13,8 @@ export async function get_public_user(key: string) {
       rating: usersTable.rating,
       country: usersTable.country,
       description: usersTable.description,
-      ogsLink: usersTable.ogsLink,
+      state: usersTable.state,
+      city: usersTable.city,
     })
     .from(usersTable)
     .where(or(eq(usersTable.username, key.toLowerCase()), eq(usersTable.id, key)))

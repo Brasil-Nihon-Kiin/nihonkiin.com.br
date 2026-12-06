@@ -1,6 +1,7 @@
 import { count, gt } from "drizzle-orm"
 import { redirect } from "next/navigation"
 
+import { get_playing_accounts } from "@actions"
 import { db, usersTable } from "@db"
 import { canManageRoles, ratingToRank, userPath } from "@utils"
 import { getCurrentUser } from "@server/auth/session"
@@ -50,7 +51,9 @@ export default async function AccountPage() {
       <ProfileForm
         username={user.username}
         country={user.country}
-        ogsLink={user.ogsLink}
+        state={user.state}
+        city={user.city}
+        accounts={await get_playing_accounts(user.id)}
         description={user.description}
       />
 

@@ -1,7 +1,7 @@
 import { count, gt } from "drizzle-orm"
 import { notFound, redirect } from "next/navigation"
 
-import { get_public_user } from "@actions"
+import { get_playing_accounts, get_public_user } from "@actions"
 import { db, usersTable } from "@db"
 import { CountryFlag } from "@components/CountryFlag"
 import { ArticleMarkdown } from "@components/ArticleMarkdown"
@@ -20,6 +20,8 @@ export default async function UserPage({ params }: Props) {
   if (!user) notFound()
   // One address per user: the username when there is one.
   if (userPath(user) !== `/usuario/${key}`) redirect(userPath(user))
+
+  const accounts = await get_playing_accounts(user.id)
 
   // Ratings are only shown to admins for now.
   const admin = await getCurrentAdmin()
@@ -50,22 +52,17 @@ export default async function UserPage({ params }: Props) {
             <span className="tabular-nums">#{position}</span>
           </p>
         )}
-        {user.nick && (
-          <p className="text-sm">
-            OGS:{" "}
-            {user.ogsLink ? (
-              <a
-                href={user.ogsLink}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="text-green-700 underline"
-              >
-                {user.nick}
-              </a>
-            ) : (
-              user.nick
-            )}
-          </p>
+        {(user.city || user.state) && (
+          <p className="text-sm text-black/60">{[user.city, user.state].filter(Boolean).join(", ")}</p>
+        )}
+        {accounts.length > 0 && (
+          <ul className="flex flex-col gap-0.5 text-sm">
+            {accounts.map((entry, index) => (
+              <li key={index}>
+                <span className="text-black/55">{entry.server}:</span> {entry.account}
+              </li>
+            ))}
+          </ul>
         )}
         {user.description && <ArticleMarkdown content={user.description} boards={false} />}
         {admin && (

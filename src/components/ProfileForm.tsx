@@ -17,7 +17,9 @@ import { parseUsername, USERNAME_MAX, type UsernameFailure } from "@utils"
 type ProfileFormProps = {
   username: string | null
   country: string | null
-  ogsLink: string | null
+  state: string | null
+  city: string | null
+  accounts: { server: string; account: string }[]
   description: string | null
 }
 
@@ -83,33 +85,83 @@ function UsernameField({ initial }: { initial: string | null }) {
   )
 }
 
-export function ProfileForm({ username, country, ogsLink, description }: ProfileFormProps) {
+export function ProfileForm({ username, country, state: stateInitial, city: cityInitial, accounts: accountsInitial, description }: ProfileFormProps) {
   const [state, action, pending] = useActionState<UpdateProfileState, FormData>(
     update_profile,
     {},
   )
   // Controlled, so the text survives the form reset after saving.
-  const [ogs, setOgs] = useState(ogsLink ?? "")
+  const [region, setRegion] = useState(stateInitial ?? "")
+  const [city, setCity] = useState(cityInitial ?? "")
+  const [accounts, setAccounts] = useState(accountsInitial)
   const [about, setAbout] = useState(description ?? "")
 
   return (
     <form action={action} className={`flex flex-col gap-4 p-5 ${cardClasses}`}>
       <h2 className="text-xl font-bold tracking-tight text-black">Perfil</h2>
       <UsernameField initial={username} />
-      <label className="flex flex-col gap-1.5">
-        <span className={labelClasses}>Link do perfil na OGS</span>
-        <input
-          name="ogsLink"
-          type="url"
-          placeholder="https://online-go.com/player/123456/seu-nome"
-          value={ogs}
-          onChange={(event) => setOgs(event.target.value)}
-          className={inputClasses}
-        />
-      </label>
+      <div className="flex flex-col gap-1.5">
+        <span className={labelClasses}>Contas de jogo</span>
+        {accounts.map((entry, index) => (
+          <div key={index} className="flex gap-2">
+            <input
+              name="accountServer"
+              aria-label="Servidor"
+              placeholder="Servidor (OGS, KGS...)"
+              maxLength={40}
+              value={entry.server}
+              onChange={(event) =>
+                setAccounts(accounts.map((row, i) => (i === index ? { ...row, server: event.target.value } : row)))
+              }
+              className={`w-2/5 ${inputClasses}`}
+            />
+            <input
+              name="accountName"
+              aria-label="Conta"
+              placeholder="Nome da conta"
+              maxLength={60}
+              value={entry.account}
+              onChange={(event) =>
+                setAccounts(accounts.map((row, i) => (i === index ? { ...row, account: event.target.value } : row)))
+              }
+              className={inputClasses}
+            />
+            <button
+              type="button"
+              aria-label="Remover conta"
+              title="Remover conta"
+              onClick={() => setAccounts(accounts.filter((_, i) => i !== index))}
+              className="flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-lg border border-black/15 text-black/60 transition-colors hover:bg-black/5"
+            >
+              −
+            </button>
+          </div>
+        ))}
+        {accounts.length < 20 && (
+          <button
+            type="button"
+            aria-label="Adicionar conta"
+            title="Adicionar conta"
+            onClick={() => setAccounts([...accounts, { server: "", account: "" }])}
+            className="flex h-9.5 w-9.5 items-center justify-center rounded-lg border border-black/15 text-lg text-black/70 transition-colors hover:bg-black/5"
+          >
+            +
+          </button>
+        )}
+      </div>
       <div className="flex flex-col gap-1.5">
         <span className={labelClasses}>País</span>
         <CountryPicker initial={country} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-1.5">
+          <span className={labelClasses}>Estado</span>
+          <input name="state" maxLength={80} value={region} onChange={(event) => setRegion(event.target.value)} className={inputClasses} />
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className={labelClasses}>Cidade</span>
+          <input name="city" maxLength={80} value={city} onChange={(event) => setCity(event.target.value)} className={inputClasses} />
+        </label>
       </div>
       <label className="flex flex-col gap-1.5">
         <span className={labelClasses}>Sobre você</span>

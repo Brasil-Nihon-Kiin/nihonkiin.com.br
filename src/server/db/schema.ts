@@ -172,6 +172,8 @@ export const usersTable = pgTable("user", {
   ogsLink: text(),
   // ISO 3166-1 alpha-2 code, e.g. "BR".
   country: text(),
+  state: text(),
+  city: text(),
   description: text(),
   // Public handle (lowercase, unique), shown on comments. See @utils/username.
   username: text().unique(),
@@ -179,6 +181,17 @@ export const usersTable = pgTable("user", {
   locale: text(),
   // Go rating; 2000+ is dan, see ratingToRank in @utils/league.
   rating: integer().notNull().default(0),
+  createdAt: timestamp().notNull().defaultNow(),
+})
+
+// Accounts a user plays on, on any Go server: one row per account.
+export const playingAccountsTable = pgTable("playing_accounts", {
+  id: serial().primaryKey(),
+  userId: text()
+    .notNull()
+    .references(() => usersTable.id, { onDelete: "cascade" }),
+  server: text().notNull(),
+  account: text().notNull(),
   createdAt: timestamp().notNull().defaultNow(),
 })
 
@@ -258,6 +271,8 @@ export const eventsTable = pgTable("events", {
 export const leaguesTable = pgTable("leagues", {
   id: serial().primaryKey(),
   title: text().notNull(),
+  // Markdown, shown under the title; null falls back to the default text.
+  description: text(),
   startDate: date(),
 })
 

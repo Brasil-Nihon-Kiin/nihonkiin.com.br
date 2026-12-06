@@ -43,9 +43,18 @@ export default function ContactPage() {
         </div>
       </div>
 
+      <iframe
+        title="Mapa da Brasil Nihon Kiin"
+        src="https://www.google.com/maps?q=Rua+Fabr%C3%ADcio+Vampr%C3%A9,+116,+Vila+Mariana,+S%C3%A3o+Paulo&hl=pt-BR&z=16&output=embed"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+        className={`h-80 w-full ${cardClasses}`}
+      />
+
       <div className="flex flex-col gap-2">
         <h2 className="text-xl font-bold tracking-tight text-black">
-          Feedback
+          Sugestões
         </h2>
         <p className="text-black/70">
           Sugestões, dúvidas ou críticas? Fale com a gente pelas redes sociais:

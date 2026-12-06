@@ -5,7 +5,7 @@ import { articlesTable, db } from "@db"
 
 import { getT } from "@i18n/server"
 import { getContentEditor } from "@actions/content/auth"
-import { ArticleViewTracker } from "@components"
+import { ArticleMarkdown, ArticleViewTracker } from "@components"
 import Link from "next/link"
 
 type ArticlePageProps = {
@@ -54,11 +54,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 text-black/80">
-        {article.content.split("\n\n").map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
-      </div>
+      {article.coverImageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={article.coverImageUrl} alt="" className="h-auto w-full rounded-xl" />
+      )}
+
+      <ArticleMarkdown content={article.content} className="text-black/80" />
     </main>
   )
 }

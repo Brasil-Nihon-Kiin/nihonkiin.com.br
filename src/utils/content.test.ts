@@ -49,6 +49,14 @@ describe("parseArticleForm", () => {
     expect(parseArticleForm(form({ ...base, slug: "novo" })).ok).toBe(false)
   })
 
+  it("accepts a cover uploaded to this site, but no other relative path", () => {
+    expect(
+      parseArticleForm(form({ ...base, coverImageUrl: "/api/images/3f2a-9b" })),
+    ).toMatchObject({ ok: true, value: { coverImageUrl: "/api/images/3f2a-9b" } })
+    expect(parseArticleForm(form({ ...base, coverImageUrl: "/etc/passwd" })).ok).toBe(false)
+    expect(parseArticleForm(form({ ...base, coverImageUrl: "//evil.com/x.png" })).ok).toBe(false)
+  })
+
   it("only accepts http(s) cover images", () => {
     expect(parseArticleForm(form({ ...base, coverImageUrl: "javascript:alert(1)" })).ok).toBe(false)
     expect(

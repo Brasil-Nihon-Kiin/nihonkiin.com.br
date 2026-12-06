@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useRef, useState } from "react"
 
 import {
   save_article,
@@ -37,11 +37,66 @@ export type ArticleFormValues = {
   content?: string
 }
 
+// Uploads one image and returns its URL.
+async function uploadImage(file: File): Promise<string> {
+  const body = new FormData()
+  body.set("file", file)
+  const response = await fetch("/api/images", { method: "POST", body })
+  if (!response.ok) {
+    const { error } = await response.json().catch(() => ({ error: "" }))
+    throw new Error(
+      error === "bad_type"
+        ? "Use uma imagem PNG, JPEG, GIF ou WebP."
+        : error === "bad_size"
+          ? "A imagem precisa ter até 4 MB."
+          : "Não foi possível enviar a imagem.",
+    )
+  }
+  return (await response.json()).url
+}
+
+function ImagePicker({ label, onUploaded }: { label: string; onUploaded: (url: string) => void }) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  return (
+    <div className="flex flex-col gap-1">
+      <label className="inline-flex cursor-pointer self-start rounded-lg border border-black/15 bg-white px-3 py-1.5 text-sm font-medium text-black transition hover:bg-black/5">
+        {busy ? "Enviando..." : label}
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/gif,image/webp"
+          disabled={busy}
+          className="sr-only"
+          onChange={async (event) => {
+            const input = event.currentTarget
+            const file = input.files?.[0]
+            if (!file) return
+            setBusy(true)
+            setError(null)
+            try {
+              onUploaded(await uploadImage(file))
+            } catch (caught) {
+              setError(caught instanceof Error ? caught.message : "Erro ao enviar.")
+            } finally {
+              setBusy(false)
+              input.value = ""
+            }
+          }}
+        />
+      </label>
+      {error && <span className="text-sm text-red-700">{error}</span>}
+    </div>
+  )
+}
+
 export function ArticleForm({ initial = {} }: { initial?: ArticleFormValues }) {
   const [state, action, pending] = useActionState<SaveArticleState, FormData>(
     save_article,
     {},
   )
+  const contentRef = useRef<HTMLTextAreaElement>(null)
+  const coverRef = useRef<HTMLInputElement>(null)
 
   return (
     <form action={action} className="flex flex-col gap-4">
@@ -69,12 +124,28 @@ export function ArticleForm({ initial = {} }: { initial?: ArticleFormValues }) {
       </label>
       <label className="flex flex-col gap-1.5">
         <span className={labelClasses}>Link da imagem de capa (opcional)</span>
-        <input name="coverImageUrl" type="url" defaultValue={initial.coverImageUrl ?? ""} className={inputClasses} />
+        <input ref={coverRef} name="coverImageUrl" defaultValue={initial.coverImageUrl ?? ""} className={inputClasses} />
+        <ImagePicker
+          label="Enviar imagem de capa"
+          onUploaded={(url) => {
+            if (coverRef.current) coverRef.current.value = url
+          }}
+        />
       </label>
       <label className="flex flex-col gap-1.5">
         <span className={labelClasses}>Texto</span>
-        <textarea name="content" required rows={14} defaultValue={initial.content} className={inputClasses} />
-        <span className="text-xs text-black/50">Uma linha em branco separa os parágrafos.</span>
+        <textarea ref={contentRef} name="content" required rows={14} defaultValue={initial.content} className={inputClasses} />
+        <span className="text-xs text-black/50">
+          Markdown: linha em branco separa parágrafos; **negrito**, *itálico*, ## título, [texto](link).
+        </span>
+        <ImagePicker
+          label="Inserir imagem no texto"
+          onUploaded={(url) => {
+            const area = contentRef.current
+            if (!area) return
+            area.setRangeText(`\n\n![](${url})\n\n`, area.selectionStart, area.selectionEnd, "end")
+          }}
+        />
       </label>
       {state.errorCode && <p className={errorTextClasses}>{ARTICLE_ERRORS[state.errorCode]}</p>}
       <button type="submit" disabled={pending} className={`self-start ${primaryButtonClasses}`}>

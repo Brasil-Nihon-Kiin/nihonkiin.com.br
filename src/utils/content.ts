@@ -55,7 +55,9 @@ export function parseArticleForm(data: FormData): ParsedArticle {
   if (!content || content.length > MAX_CONTENT) return { ok: false }
   if (excerpt.length > MAX_EXCERPT) return { ok: false }
   if (!slug || RESERVED_SLUGS.has(slug)) return { ok: false }
-  if (coverImageUrl && !isHttpUrl(coverImageUrl)) return { ok: false }
+  if (coverImageUrl && !isHttpUrl(coverImageUrl) && !/^\/api\/images\/[\w-]+$/.test(coverImageUrl)) {
+    return { ok: false }
+  }
 
   return {
     ok: true,

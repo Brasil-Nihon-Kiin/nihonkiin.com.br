@@ -120,7 +120,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
             </nav>
           </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1">
           {STORE_VISIBLE && totalQuantity > 0 && (
             <Link
               href="/carrinho"

@@ -9,7 +9,7 @@ export function UserMenu() {
   const t = useT()
   const { data: session, status } = useSession()
 
-  if (status === "loading") return <div className="h-8 w-8" />
+  if (status === "loading") return <div className="h-9 w-9" />
 
   if (!session) {
     return (
@@ -29,7 +29,7 @@ export function UserMenu() {
     <Link
       href="/conta"
       aria-label={t("header.account")}
-      className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-base font-medium text-white transition hover:opacity-90"
+      className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-base font-medium text-white transition hover:opacity-90"
     >
       {initial}
     </Link>

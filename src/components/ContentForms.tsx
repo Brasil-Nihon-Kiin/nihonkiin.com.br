@@ -139,6 +139,20 @@ export function ArticleForm({ initial = {} }: { initial?: ArticleFormValues }) {
         <span className="text-xs text-black/50">
           Markdown: linha em branco separa parágrafos; **negrito**, *itálico*, ## título, [texto](link).
         </span>
+        <button
+          type="button"
+          className="self-start text-sm text-black underline"
+          onClick={() => {
+            const area = contentRef.current
+            if (!area) return
+            area.setRangeText("\n\n```sgf\n(;GM[1]SZ[19]PB[Preto]PW[Branco];B[pd];W[dd];B[pp];W[dp])\n```\n\n", area.selectionStart, area.selectionEnd, "end")
+          }}
+        >
+          Inserir tabuleiro de Go (SGF)
+        </button>
+        <span className="text-xs text-black/50">
+          Cole o SGF inteiro entre as linhas ```sgf e ```, ou um link https para um arquivo .sgf.
+        </span>
         <ImagePicker
           label="Inserir imagem no texto"
           onUploaded={(url) => {

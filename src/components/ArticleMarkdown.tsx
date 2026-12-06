@@ -1,12 +1,34 @@
 import ReactMarkdown, { type Components } from "react-markdown"
 import remarkBreaks from "remark-breaks"
 
+import { sgfSource } from "@utils"
+
+import { GoBoardViewer } from "./GoBoardViewer"
+
 // Images may come from our own uploads or from https sites; nothing else.
 function isAllowedImage(src: string): boolean {
   return src.startsWith("/api/images/") || src.startsWith("https://")
 }
 
+// A fenced ```sgf block shows the Go viewer. Pass through anything else.
+function codeLanguage(node: unknown): string | undefined {
+  const child = (node as { props?: { className?: string } } | undefined)?.props
+  return child?.className?.match(/language-(\w+)/)?.[1]
+}
+
 const components: Components = {
+  pre: ({ children }) => {
+    if (codeLanguage(children) === "sgf") {
+      const props = (children as { props: { children?: unknown } }).props
+      const source = sgfSource(String(props.children ?? ""))
+      return source ? (
+        <GoBoardViewer sgf={source} />
+      ) : (
+        <p className="mb-4 text-sm text-red-700">SGF inválido.</p>
+      )
+    }
+    return <pre className="mb-4 overflow-x-auto rounded-lg bg-black/5 p-3 text-sm">{children}</pre>
+  },
   a: ({ href, children }) => (
     <a
       href={href}

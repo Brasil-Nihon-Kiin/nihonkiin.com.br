@@ -1,12 +1,15 @@
 import {
   boolean,
+  date,
   integer,
   jsonb,
   pgEnum,
   pgTable,
+  real,
   serial,
   text,
   timestamp,
+  uniqueIndex,
 } from "drizzle-orm/pg-core"
 
 export const orderStatusEnum = pgEnum("order_status", [
@@ -153,6 +156,16 @@ export const usersTable = pgTable("user", {
   email: text().notNull().unique(),
   // scrypt hash, formatted as "salt:hash" (see @server/auth/password).
   passwordHash: text().notNull(),
+  // Moderators manage leagues (divisions, rosters, games).
+  moderator: boolean().notNull().default(false),
+  // Go server nickname and profile, shown on the league table.
+  nick: text().notNull().default(""),
+  ogsLink: text(),
+  // ISO 3166-1 alpha-2 code, e.g. "BR".
+  country: text(),
+  description: text(),
+  // Go rating; 2000+ is dan, see ratingToRank in @utils/league.
+  rating: integer().notNull().default(0),
   createdAt: timestamp().notNull().defaultNow(),
 })
 
@@ -179,4 +192,65 @@ export const eventsTable = pgTable("events", {
   // Optional: an event can point readers to a related article for more detail.
   articleId: integer().references(() => articlesTable.id),
   createdAt: timestamp().notNull().defaultNow(),
+})
+
+export const leaguesTable = pgTable("leagues", {
+  id: serial().primaryKey(),
+  title: text().notNull(),
+  startDate: date(),
+})
+
+export const divisionsTable = pgTable("divisions", {
+  id: serial().primaryKey(),
+  leagueId: integer()
+    .notNull()
+    .references(() => leaguesTable.id),
+  title: text().notNull(),
+})
+
+export const leagueUsersTable = pgTable(
+  "league_users",
+  {
+    id: serial().primaryKey(),
+    divisionId: integer()
+      .notNull()
+      .references(() => divisionsTable.id),
+    userId: text()
+      .notNull()
+      .references(() => usersTable.id),
+  },
+  (table) => [
+    uniqueIndex("division_user_idx").on(table.divisionId, table.userId),
+  ],
+)
+
+export const gamesTable = pgTable("games", {
+  id: serial().primaryKey(),
+  date: date()
+    .notNull()
+    .$defaultFn(() => new Date().toLocaleDateString("en-CA")),
+  divisionId: integer()
+    .notNull()
+    .references(() => divisionsTable.id),
+  blackId: text()
+    .notNull()
+    .references(() => usersTable.id),
+  whiteId: text()
+    .notNull()
+    .references(() => usersTable.id),
+  // Ratings before the game, and how much each changed because of it.
+  ratingBlack: integer().notNull(),
+  ratingDiffBlack: integer().notNull(),
+  ratingWhite: integer().notNull(),
+  ratingDiffWhite: integer().notNull(),
+  handicapStones: integer(),
+  handicapPoints: real(),
+  komi: real(),
+  // SGF-style result, e.g. "B+3.5" or "W+R".
+  result: text().notNull().default(""),
+  ogsLink: text(),
+  aiSenseiLink: text(),
+  youtubeLink: text(),
+  twitchLink: text(),
+  reviewed: boolean().notNull().default(false),
 })

@@ -1,10 +1,15 @@
 import { cookies, headers } from "next/headers"
 
-import { LOCALE_COOKIE, resolveLocale, type Locale } from "@utils"
+import { getCurrentUser } from "@server/auth/session"
+import { isLocale, LOCALE_COOKIE, resolveLocale, type Locale } from "@utils"
 
 import { getMessages, INTL_LOCALE, type MessageKey } from "./messages"
 
+// A signed-in user's saved language wins; then the cookie; then the browser.
 export async function getLocale(): Promise<Locale> {
+  const user = await getCurrentUser()
+  if (isLocale(user?.locale)) return user.locale
+
   const [cookieStore, headerStore] = await Promise.all([cookies(), headers()])
   return resolveLocale(
     cookieStore.get(LOCALE_COOKIE)?.value,

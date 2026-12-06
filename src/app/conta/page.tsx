@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation"
 
 import { getCurrentUser } from "@server/auth/session"
-import { ProfileForm, SignOutButton } from "@components"
+import { ProfileForm, SettingsForm, SignOutButton } from "@components"
 import Link from "next/link"
 import { cardClasses } from "@styles"
 
@@ -28,10 +28,13 @@ export default async function AccountPage() {
       </div>
 
       <ProfileForm
+        username={user.username}
         country={user.country}
         ogsLink={user.ogsLink}
         description={user.description}
       />
+
+      <SettingsForm />
     </main>
   )
 }

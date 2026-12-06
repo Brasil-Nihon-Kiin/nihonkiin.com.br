@@ -12,3 +12,16 @@ export function sgfSource(raw: string): string | null {
   if (/^https:\/\/\S+$/.test(text)) return text
   return null
 }
+
+const INFO_PROPS = ["PB", "PW", "BR", "WR", "BT", "WT", "GN", "EV", "RO", "PC", "DT", "RE", "KM", "HA", "TM", "GC", "SO", "ON"]
+
+// Whether the game's root node carries any info worth showing (players, name,
+// date, result...). Only inline SGF can be checked; for a link we can't tell,
+// so the info bar is kept.
+export function sgfHasInfo(raw: string): boolean {
+  const text = raw.trim()
+  if (!text.startsWith("(")) return true
+  // The root node is everything up to the first move (the second ";").
+  const root = text.slice(text.indexOf(";") + 1).split(";")[0]
+  return INFO_PROPS.some((prop) => new RegExp(`(?:^|[\\]\\s])${prop}\\[[^\\]]*[^\\]\\s]`).test(root))
+}

@@ -1,7 +1,7 @@
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkBreaks from "remark-breaks";
 
-import { sgfSource } from "@utils";
+import { sgfHasInfo, sgfSource } from "@utils";
 
 import { GoBoardViewer } from "./GoBoardViewer";
 
@@ -21,9 +21,10 @@ function createComponents(boards: boolean): Components {
     pre: ({ children }) => {
       if (boards && codeLanguage(children) === "sgf") {
         const props = (children as { props: { children?: unknown } }).props;
-        const source = sgfSource(String(props.children ?? ""));
+        const raw = String(props.children ?? "");
+        const source = sgfSource(raw);
         return source ? (
-          <GoBoardViewer sgf={source} />
+          <GoBoardViewer sgf={source} info={sgfHasInfo(raw)} />
         ) : (
           <p className="mb-4 text-sm text-red-700">SGF inválido.</p>
         );

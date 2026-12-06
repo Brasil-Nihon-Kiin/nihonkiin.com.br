@@ -1,13 +1,24 @@
-"use client"
+"use client";
 
-import dynamic from "next/dynamic"
+import dynamic from "next/dynamic";
 
 // The viewer is made of Web Components, which only exist in the browser.
-const Board = dynamic(() => import("./GoBoardPlayer").then((m) => m.GoBoardPlayer), {
-  ssr: false,
-  loading: () => <div className="my-4 aspect-square w-full max-w-md animate-pulse rounded-xl bg-black/5" />,
-})
+const Board = dynamic(
+  () => import("./GoBoardPlayer").then((m) => m.GoBoardPlayer),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="my-4 aspect-square w-full max-w-md animate-pulse rounded-xl bg-black/5" />
+    ),
+  },
+);
 
-export function GoBoardViewer({ sgf }: { sgf: string }) {
-  return <Board sgf={sgf} />
+export function GoBoardViewer({
+  sgf,
+  info = true,
+}: {
+  sgf: string;
+  info?: boolean;
+}) {
+  return <Board sgf={sgf} info={info} />;
 }

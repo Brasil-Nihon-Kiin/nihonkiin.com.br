@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { sgfSource } from "./sgf"
+import { sgfHasInfo, sgfSource } from "./sgf"
 
 describe("sgfSource", () => {
   it("turns SGF text into a data URL the viewer can fetch", () => {
@@ -21,5 +21,21 @@ describe("sgfSource", () => {
 
   it("refuses absurdly large inputs", () => {
     expect(sgfSource("(;" + "B[aa];".repeat(40000) + ")")).toBeNull()
+  })
+})
+
+describe("sgfHasInfo", () => {
+  it("is true when the game has players, a name, a date or a result", () => {
+    expect(sgfHasInfo("(;GM[1]SZ[19]PB[Lee]PW[Gu];B[pd])")).toBe(true)
+    expect(sgfHasInfo("(;GM[1]GN[Final];B[pd])")).toBe(true)
+    expect(sgfHasInfo("(;SZ[19]RE[B+R];B[pd])")).toBe(true)
+  })
+
+  it("is false when the root only has board setup", () => {
+    expect(sgfHasInfo("(;GM[1]FF[4]SZ[19];B[pd];W[dd])")).toBe(false)
+  })
+
+  it("ignores empty values and info that appears in later moves' comments", () => {
+    expect(sgfHasInfo("(;GM[1]PB[]PW[]GN[];B[pd]C[PB[x]])")).toBe(false)
   })
 })

@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation"
 
 import { get_playing_accounts, get_public_user } from "@actions"
 import { db, usersTable } from "@db"
+import { Avatar } from "@components/Avatar"
 import { CountryFlag } from "@components/CountryFlag"
 import { ArticleMarkdown } from "@components/ArticleMarkdown"
 import { PlayerToggle } from "@components/PlayerToggle"
@@ -38,7 +39,12 @@ export default async function UserPage({ params }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <div className={`flex flex-col gap-3 p-6 ${cardClasses}`}>
-        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+        <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight">
+          <Avatar
+            name={user.name}
+            src={user.avatarId ? `/api/images/${user.avatarId}` : null}
+            className="h-14 w-14 text-xl"
+          />
           {user.name}
           <CountryFlag
             countryCode={user.country}

@@ -1,0 +1,39 @@
+import sharp from "sharp"
+import { describe, expect, it } from "vitest"
+
+import { AVATAR_MAX_BYTES, compressAvatar } from "./avatar"
+
+// Noise doesn't compress, so it is the worst case for the size limit.
+async function noisePhoto(size: number, format: "png" | "jpeg") {
+  const raw = Buffer.alloc(size * size * 3)
+  for (let i = 0; i < raw.length; i++) raw[i] = (i * 2654435761) >>> 24
+  return sharp(raw, { raw: { width: size, height: size, channels: 3 } })
+    .toFormat(format)
+    .toBuffer()
+}
+
+describe("compressAvatar", () => {
+  it("shrinks a big photo under the limit", async () => {
+    const input = await noisePhoto(2000, "png")
+    expect(input.length).toBeGreaterThan(AVATAR_MAX_BYTES)
+
+    const out = await compressAvatar(input)
+    expect(out).not.toBeNull()
+    expect(out!.data.length).toBeLessThanOrEqual(AVATAR_MAX_BYTES)
+    expect(out!.contentType).toBe("image/webp")
+  })
+
+  it("makes it square and no bigger than 512px", async () => {
+    const wide = await sharp({ create: { width: 1600, height: 900, channels: 3, background: "#369" } })
+      .jpeg()
+      .toBuffer()
+    const out = await compressAvatar(wide)
+    const meta = await sharp(out!.data).metadata()
+    expect(meta.width).toBe(meta.height)
+    expect(meta.width).toBeLessThanOrEqual(512)
+  })
+
+  it("rejects what is not an image", async () => {
+    expect(await compressAvatar(Buffer.from("hello world"))).toBeNull()
+  })
+})

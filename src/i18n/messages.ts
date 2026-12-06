@@ -61,7 +61,7 @@ const pt = {
   "contact.suggestionsThanks": "Obrigado! Recebemos a sua mensagem.",
   "contact.suggestionsError": "Confira o e-mail e a mensagem e tente de novo.",
   "contact.social": "Ou pelas redes:",
-  "team.title": "Quem faz o projeto",
+  "team.title": "Quem faz o projeto acontecer",
   "team.president": "Presidente da Brasil Nihon Kiin",
   "team.developer": "Desenvolvedor",
 
@@ -161,7 +161,7 @@ const es: Messages = {
   "contact.suggestionsThanks": "¡Gracias! Recibimos tu mensaje.",
   "contact.suggestionsError": "Revisa el correo y el mensaje e inténtalo de nuevo.",
   "contact.social": "O por las redes:",
-  "team.title": "El equipo del proyecto",
+  "team.title": "Quién hace posible el proyecto",
   "team.president": "Presidente de Brasil Nihon Kiin",
   "team.developer": "Desarrollador",
 
@@ -258,7 +258,7 @@ const en: Messages = {
   "contact.suggestionsThanks": "Thank you! We got your message.",
   "contact.suggestionsError": "Check the e-mail and the message and try again.",
   "contact.social": "Or through social media:",
-  "team.title": "The team behind the project",
+  "team.title": "Who makes the project happen",
   "team.president": "President of Brasil Nihon Kiin",
   "team.developer": "Developer",
 

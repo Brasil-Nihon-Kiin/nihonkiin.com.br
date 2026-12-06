@@ -5,7 +5,7 @@ import { get_playing_accounts } from "@actions"
 import { db, usersTable } from "@db"
 import { canManageRoles, ratingToRank, userPath } from "@utils"
 import { getCurrentUser } from "@server/auth/session"
-import { ProfileForm, SettingsForm, SignOutButton } from "@components"
+import { AvatarUpload, ProfileForm, SettingsForm, SignOutButton } from "@components"
 import Link from "next/link"
 import { cardClasses } from "@styles"
 
@@ -47,6 +47,8 @@ export default async function AccountPage() {
         </div>
         <SignOutButton />
       </div>
+
+      <AvatarUpload name={user.name} src={user.avatarId ? `/api/images/${user.avatarId}` : null} />
 
       <ProfileForm
         username={user.username}

@@ -16,6 +16,7 @@ export async function get_public_user(key: string) {
       description: usersTable.description,
       state: usersTable.state,
       city: usersTable.city,
+      avatarId: usersTable.avatarId,
     })
     .from(usersTable)
     .where(or(eq(usersTable.username, key.toLowerCase()), eq(usersTable.id, key)))

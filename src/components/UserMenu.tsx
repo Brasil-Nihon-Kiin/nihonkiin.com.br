@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react"
 import Link from "next/link"
 
 import { useT } from "@i18n/client"
+import { Avatar } from "./Avatar"
 
 export function UserMenu() {
   const t = useT()
@@ -36,7 +37,6 @@ export function UserMenu() {
   }
 
   const displayName = session.user?.name ?? session.user?.email ?? t("header.account")
-  const initial = displayName.charAt(0).toUpperCase()
 
   return (
     <Link
@@ -44,9 +44,7 @@ export function UserMenu() {
       aria-label={t("header.account")}
       className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-black/5"
     >
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-black text-[11px] font-medium text-white">
-        {initial}
-      </span>
+      <Avatar name={displayName} src={session.user?.image} className="h-7 w-7 text-sm" />
     </Link>
   )
 }

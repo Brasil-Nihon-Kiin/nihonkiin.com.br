@@ -45,10 +45,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (user) token.id = user.id
       return token
     },
-    session({ session, token }) {
+    async session({ session, token }) {
       // The JWT module augmentation in next-auth.d.ts doesn't reliably flow
       // through @auth/core's own internal callback types in this beta.
       session.user.id = token.id as string
+      // The picture can change without signing in again, so read it fresh.
+      const [row] = await db
+        .select({ avatarId: usersTable.avatarId })
+        .from(usersTable)
+        .where(eq(usersTable.id, session.user.id))
+        .limit(1)
+      session.user.image = row?.avatarId ? `/api/images/${row.avatarId}` : null
       return session
     },
   },

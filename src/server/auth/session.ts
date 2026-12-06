@@ -3,7 +3,7 @@ import { cache } from "react"
 import { eq } from "drizzle-orm"
 
 import { db, usersTable } from "@db"
-import { canModerate } from "@utils/roles"
+import { canManageRoles, canModerate } from "@utils/roles"
 
 import { auth } from "./config"
 
@@ -27,4 +27,9 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
 export async function getCurrentModerator(): Promise<User | null> {
   const user = await getCurrentUser()
   return canModerate(user) ? user : null
+}
+
+export async function getCurrentAdmin(): Promise<User | null> {
+  const user = await getCurrentUser()
+  return canManageRoles(user) ? user : null
 }

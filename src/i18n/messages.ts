@@ -5,6 +5,7 @@ import type { Locale } from "@utils"
 const pt = {
   "nav.products": "Produtos",
   "nav.league": "Liga",
+  "nav.standings": "Classificação",
   "nav.calendar": "Calendário",
   "nav.articles": "Artigos",
   "nav.about": "Sobre",
@@ -64,6 +65,7 @@ type Messages = Record<MessageKey, string>
 const es: Messages = {
   "nav.products": "Productos",
   "nav.league": "Liga",
+  "nav.standings": "Clasificación",
   "nav.calendar": "Calendario",
   "nav.articles": "Artículos",
   "nav.about": "Acerca de",
@@ -120,6 +122,7 @@ const es: Messages = {
 const en: Messages = {
   "nav.products": "Products",
   "nav.league": "League",
+  "nav.standings": "Standings",
   "nav.calendar": "Calendar",
   "nav.articles": "Articles",
   "nav.about": "About",

@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes"
 import { LocaleProvider } from "@i18n/client"
 import { INTL_LOCALE } from "@i18n/messages"
 import { getLocale } from "@i18n/server"
+import { getCurrentAdmin } from "@server/auth/session"
 import { WithReactChildren } from "@types"
 
 import { Footer, Header } from "@components"
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 }
 
 export default async function RootLayout({ children }: WithReactChildren) {
-  const locale = await getLocale()
+  const [locale, admin] = await Promise.all([getLocale(), getCurrentAdmin()])
   return (
     <html
       lang={INTL_LOCALE[locale]}
@@ -29,7 +30,7 @@ export default async function RootLayout({ children }: WithReactChildren) {
           <SessionProvider>
             <LocaleProvider locale={locale}>
             <CartProvider>
-              <Header />
+              <Header isAdmin={Boolean(admin)} />
               <div className="mx-auto w-full max-w-3xl px-8 pt-8 pb-16 sm:px-6 lg:px-8">
                 {children}
               </div>

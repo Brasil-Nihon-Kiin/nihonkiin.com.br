@@ -10,16 +10,17 @@ import type { MessageKey } from "@i18n/messages"
 import { STORE_VISIBLE } from "../config"
 import { useCart } from "@providers"
 
-const NAV_LINKS: { href: string; labelKey: MessageKey }[] = [
+const ALL_NAV_LINKS: { href: string; labelKey: MessageKey; adminOnly?: boolean }[] = [
   ...(STORE_VISIBLE ? [{ href: "/produtos", labelKey: "nav.products" as const }] : []),
-  { href: "/liga", labelKey: "nav.league" },
+  { href: "/liga", labelKey: "nav.league", adminOnly: true },
+  { href: "/classificacao", labelKey: "nav.standings", adminOnly: true },
   { href: "/calendario", labelKey: "nav.calendar" },
   { href: "/artigos", labelKey: "nav.articles" },
   { href: "/sobre", labelKey: "nav.about" },
-  { href: "/contato", labelKey: "nav.contact" },
 ]
 
-export function Header() {
+export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
+  const NAV_LINKS = ALL_NAV_LINKS.filter((link) => !link.adminOnly || isAdmin)
   const t = useT()
   const { totalQuantity } = useCart()
   const pathname = usePathname()

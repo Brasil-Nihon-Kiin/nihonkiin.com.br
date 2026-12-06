@@ -5,26 +5,18 @@ import { getT } from "@i18n/server"
 import { cardClasses } from "@styles"
 
 const SOCIAL_LINKS = [
-  {
-    href: "https://www.facebook.com/BrasilNihonKiin",
-    label: "Facebook",
-    icon: faFacebook,
-  },
-  {
-    href: "https://www.instagram.com/nihon_kiin/",
-    label: "Instagram",
-    icon: faInstagram,
-  },
+  { href: "https://www.facebook.com/BrasilNihonKiin", label: "Facebook", icon: faFacebook },
+  { href: "https://www.instagram.com/nihon_kiin/", label: "Instagram", icon: faInstagram },
 ]
 
-export default async function ContactPage() {
+// Shown at the top of the About page.
+export async function ContactSection() {
   const { t, locale } = await getT()
+
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <section className="flex flex-col gap-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-black">
-          {t("contact.title")}
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight text-black">{t("contact.title")}</h1>
         <p className="text-sm text-black/55">{t("contact.subtitle")}</p>
       </div>
 
@@ -45,22 +37,20 @@ export default async function ContactPage() {
         </div>
       </div>
 
+      {/* Google's embed has no dark style, so in the dark theme the map is
+          inverted (and hue-rotated back so water stays blue). */}
       <iframe
         title={t("contact.mapTitle")}
         src={`https://www.google.com/maps?q=Rua+Fabr%C3%ADcio+Vampr%C3%A9,+116,+Vila+Mariana,+S%C3%A3o+Paulo&hl=${locale}&z=16&output=embed`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
-        className={`h-80 w-full ${cardClasses}`}
+        className={`h-80 w-full dark:[filter:invert(90%)_hue-rotate(180deg)] ${cardClasses}`}
       />
 
       <div className="flex flex-col gap-2">
-        <h2 className="text-xl font-bold tracking-tight text-black">
-          {t("contact.suggestions")}
-        </h2>
-        <p className="text-black/70">
-          {t("contact.suggestionsText")}
-        </p>
+        <h2 className="text-xl font-bold tracking-tight text-black">{t("contact.suggestions")}</h2>
+        <p className="text-black/70">{t("contact.suggestionsText")}</p>
         <div className="flex gap-5">
           {SOCIAL_LINKS.map((link) => (
             <a
@@ -76,6 +66,6 @@ export default async function ContactPage() {
           ))}
         </div>
       </div>
-    </main>
+    </section>
   )
 }

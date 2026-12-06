@@ -1,11 +1,17 @@
 import Image from "next/image"
 
+import { ContactSection } from "@components"
+
 export default function AboutPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <h1 className="text-2xl font-bold text-black">
+      <ContactSection />
+
+      <hr className="my-6 border-black/10" />
+
+      <h2 className="text-2xl font-bold text-black">
         A História da Brasil Nihon Kiin
-      </h1>
+      </h2>
 
       <p className="text-black/70">
         O Brasil Nippon Ki-in foi fundado em 19 de janeiro de 1989 pelo 9º dan

@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { get_game } from "@actions"
+import { getCurrentAdmin } from "@server/auth/session"
 import { cardClasses } from "@styles"
 
 type Props = { params: Promise<{ id: string }> }
@@ -18,6 +19,8 @@ function ExternalLink({ href, label }: { href: string | null; label: string }) {
 }
 
 export default async function GamePage({ params }: Props) {
+  if (!(await getCurrentAdmin())) notFound()
+
   const { id } = await params
   if (!/^\d+$/.test(id)) notFound()
 

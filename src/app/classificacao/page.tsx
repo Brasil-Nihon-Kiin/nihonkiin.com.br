@@ -1,0 +1,67 @@
+import { desc } from "drizzle-orm"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+
+import { db, usersTable } from "@db"
+import { CountryFlag } from "@components/CountryFlag"
+import { getCurrentAdmin } from "@server/auth/session"
+import { cardClasses } from "@styles"
+import { ratingToRank } from "@utils"
+
+export const metadata: Metadata = { title: "Classificação | Brasil Nihon Kiin" }
+export const dynamic = "force-dynamic"
+
+// Everyone ranked by rating. Admin-only for now.
+export default async function StandingsPage() {
+  if (!(await getCurrentAdmin())) notFound()
+
+  const users = await db
+    .select({
+      id: usersTable.id,
+      name: usersTable.name,
+      nick: usersTable.nick,
+      country: usersTable.country,
+      rating: usersTable.rating,
+    })
+    .from(usersTable)
+    .orderBy(desc(usersTable.rating), usersTable.name)
+
+  return (
+    <main className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-black">Classificação</h1>
+        <p className="text-sm text-black/55">Usuários por rating</p>
+      </div>
+
+      <div className={`overflow-hidden ${cardClasses}`}>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-black/10 text-left text-black/55">
+              <th className="px-4 py-2 font-medium">#</th>
+              <th className="px-4 py-2 font-medium">Usuário</th>
+              <th className="px-4 py-2 font-medium">Nível</th>
+              <th className="px-4 py-2 text-right font-medium">Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            {users.map((user, index) => (
+              <tr key={user.id} className="border-b border-black/5 last:border-0">
+                <td className="px-4 py-2 text-black/50">{index + 1}</td>
+                <td className="px-4 py-2">
+                  <Link href={`/usuarios/${user.id}`} className="inline-flex items-center gap-2 font-medium text-black hover:underline">
+                    <CountryFlag countryCode={user.country} className="h-3 w-4.5 rounded-xs" />
+                    {user.name}
+                  </Link>
+                  {user.nick && <span className="ml-2 text-black/50">{user.nick}</span>}
+                </td>
+                <td className="px-4 py-2">{ratingToRank(user.rating)}</td>
+                <td className="px-4 py-2 text-right tabular-nums">{user.rating}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  )
+}

@@ -15,7 +15,6 @@ const ALL_NAV_LINKS: { href: string; labelKey: MessageKey; adminOnly?: boolean }
   { href: "/produtos", labelKey: "nav.products", adminOnly: !STORE_VISIBLE },
   { href: "/liga", labelKey: "nav.league" },
   { href: "/classificacao", labelKey: "nav.standings" },
-  { href: "/sugestoes", labelKey: "nav.suggestions", adminOnly: true },
   { href: "/calendario", labelKey: "nav.calendar" },
   { href: "/artigos", labelKey: "nav.articles" },
   { href: "/sobre", labelKey: "nav.about" },
@@ -88,7 +87,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
               )}
             </svg>
           </button>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-10">
             <Link
               href="/"
               aria-label="Brasil Nihon Kiin"

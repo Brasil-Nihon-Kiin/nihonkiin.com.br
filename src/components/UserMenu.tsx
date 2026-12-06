@@ -23,16 +23,14 @@ export function UserMenu() {
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
-          fill="none"
+          fill="currentColor"
           stroke="currentColor"
           strokeWidth={2}
-          strokeLinecap="round"
           strokeLinejoin="round"
           className="h-5 w-5"
         >
-          {/* An arrow going into a doorway. */}
-          <path d="M15 3h3.75A2.25 2.25 0 0 1 21 5.25v13.5A2.25 2.25 0 0 1 18.75 21H15" />
-          <path d="M10.5 7.5 15 12l-4.5 4.5M15 12H3" />
+          <circle cx="12" cy="8" r="3.75" />
+          <path d="M4.5 20.25a7.5 7.5 0 0 1 15 0Z" />
         </svg>
       </Link>
     )

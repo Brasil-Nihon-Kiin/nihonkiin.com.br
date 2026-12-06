@@ -9,7 +9,6 @@ const pt = {
   "nav.calendar": "Calendário",
   "nav.articles": "Artigos",
   "nav.about": "Sobre",
-  "nav.suggestions": "Sugestões",
   "nav.contact": "Contato",
 
   "header.openMenu": "Abrir menu",
@@ -109,7 +108,6 @@ const es: Messages = {
   "nav.calendar": "Calendario",
   "nav.articles": "Artículos",
   "nav.about": "Acerca de",
-  "nav.suggestions": "Sugerencias",
   "nav.contact": "Contacto",
 
   "header.openMenu": "Abrir menú",
@@ -206,7 +204,6 @@ const en: Messages = {
   "nav.calendar": "Calendar",
   "nav.articles": "Articles",
   "nav.about": "About",
-  "nav.suggestions": "Suggestions",
   "nav.contact": "Contact",
 
   "header.openMenu": "Open menu",

@@ -1,4 +1,4 @@
-import { faFacebook, faInstagram } from "@fortawesome/free-brands-svg-icons"
+import { faFacebook, faGithub, faInstagram } from "@fortawesome/free-brands-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 const SOCIAL_LINKS = [
@@ -11,6 +11,11 @@ const SOCIAL_LINKS = [
     href: "https://www.instagram.com/nihon_kiin/",
     label: "Instagram",
     icon: faInstagram,
+  },
+  {
+    href: "https://github.com/Brasil-Nihon-Kiin/nihonkiin.com.br",
+    label: "GitHub",
+    icon: faGithub,
   },
 ]
 

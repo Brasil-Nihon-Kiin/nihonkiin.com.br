@@ -68,6 +68,12 @@ export default function LoginPage() {
             required
           />
         </label>
+        <Link
+          href="/esqueci-minha-senha"
+          className="self-end text-sm text-black/70 underline hover:text-black"
+        >
+          Esqueci minha senha
+        </Link>
         <button type="submit" disabled={loading} className={primaryButtonClasses}>
           {loading ? "Entrando..." : "Entrar"}
         </button>

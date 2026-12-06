@@ -23,7 +23,8 @@
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:roles": "tsx src/server/db/roles.ts"
+    "db:roles": "tsx src/server/db/roles.ts",
+    "db:reset-link": "tsx src/server/db/reset-link.ts"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.0",

@@ -256,3 +256,15 @@ export const gamesTable = pgTable("games", {
   twitchLink: text(),
   reviewed: boolean().notNull().default(false),
 })
+
+export const passwordResetTokensTable = pgTable("password_reset_tokens", {
+  id: serial().primaryKey(),
+  userId: text()
+    .notNull()
+    .references(() => usersTable.id, { onDelete: "cascade" }),
+  // sha256 of the token that was e-mailed; the token itself is never stored.
+  tokenHash: text().notNull().unique(),
+  expiresAt: timestamp().notNull(),
+  usedAt: timestamp(),
+  createdAt: timestamp().notNull().defaultNow(),
+})

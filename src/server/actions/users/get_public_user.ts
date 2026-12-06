@@ -11,6 +11,7 @@ export async function get_public_user(key: string) {
       name: usersTable.name,
       nick: usersTable.nick,
       rating: usersTable.rating,
+      player: usersTable.player,
       country: usersTable.country,
       description: usersTable.description,
       state: usersTable.state,

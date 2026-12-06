@@ -14,6 +14,7 @@ const ALL_NAV_LINKS: { href: string; labelKey: MessageKey; adminOnly?: boolean }
   ...(STORE_VISIBLE ? [{ href: "/produtos", labelKey: "nav.products" as const }] : []),
   { href: "/liga", labelKey: "nav.league", adminOnly: true },
   { href: "/classificacao", labelKey: "nav.standings", adminOnly: true },
+  { href: "/sugestoes", labelKey: "nav.suggestions", adminOnly: true },
   { href: "/calendario", labelKey: "nav.calendar" },
   { href: "/artigos", labelKey: "nav.articles" },
   { href: "/sobre", labelKey: "nav.about" },

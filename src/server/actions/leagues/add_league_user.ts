@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 
 import { and, eq } from "drizzle-orm"
 
-import { db, leagueUsersTable } from "@db"
+import { db, leagueUsersTable, usersTable } from "@db"
 import { getCurrentModerator } from "@server/auth/session"
 
 export type AddLeagueUserState = {
@@ -20,6 +20,13 @@ export async function add_league_user(
   const divisionId = parseInt(String(formData.get("divisionId") || ""), 10)
   const userId = String(formData.get("userId") || "").trim()
   if (!divisionId || !userId) return { errorCode: "invalid_fields" }
+
+  const [candidate] = await db
+    .select({ player: usersTable.player })
+    .from(usersTable)
+    .where(eq(usersTable.id, userId))
+    .limit(1)
+  if (!candidate?.player) return { errorCode: "invalid_fields" }
 
   const [existing] = await db
     .select()

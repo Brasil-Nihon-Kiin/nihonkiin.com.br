@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 
 import { getT } from "@i18n/server"
 import { ContactSection } from "@components/ContactSection"
+import { TeamSection } from "@components/TeamSection"
 import { pageMetadata } from "@server/metadata"
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,6 +16,8 @@ export default function AboutPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <ContactSection />
+
+      <TeamSection />
 
       <hr className="my-6 border-black/10" />
 

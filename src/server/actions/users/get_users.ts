@@ -1,6 +1,8 @@
+import { eq } from "drizzle-orm"
+
 import { db, usersTable } from "@db"
 
-// Name, nick and rating only: never expose e-mail or hashes to the league UI.
+// Players only. Name, nick and rating only: never expose e-mail or hashes to the league UI.
 export async function get_users() {
   return db
     .select({
@@ -10,5 +12,6 @@ export async function get_users() {
       rating: usersTable.rating,
     })
     .from(usersTable)
+    .where(eq(usersTable.player, true))
     .orderBy(usersTable.name)
 }

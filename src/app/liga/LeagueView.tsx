@@ -9,6 +9,7 @@ import { secondaryButtonClasses } from "@styles"
 import type { LeagueGame } from "@utils"
 
 import { Collapsible } from "@components/Collapsible"
+import { Skeleton } from "@components/Skeleton"
 import { LeagueHeader } from "./LeagueHeader"
 import { AddGameForm, AddUserForm, CreateDivisionForm, CreateLeagueForm } from "./forms"
 import { LeagueTable, type RosterUser } from "./LeagueTable"
@@ -113,7 +114,7 @@ export function LeagueView({ isModerator, league, divisions, allUsers }: Props) 
                 {nameOf(picker.userAId)} × {nameOf(picker.userBId)}
               </h2>
               {picker.loading ? (
-                <p className="text-sm text-black/55">Carregando...</p>
+                <Skeleton className="mt-2 h-10 w-full" />
               ) : picker.games.length === 0 ? (
                 <p className="text-sm text-black/55">Nenhuma partida ainda.</p>
               ) : (

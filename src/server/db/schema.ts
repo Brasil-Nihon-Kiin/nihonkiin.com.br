@@ -179,8 +179,19 @@ export const usersTable = pgTable("user", {
   username: text().unique(),
   // Preferred site language ("pt" | "es" | "en"); falls back to the cookie.
   locale: text(),
+  // Only players are ranked and can join leagues; admins switch this on.
+  player: boolean().notNull().default(false),
   // Go rating; 2000+ is dan, see ratingToRank in @utils/league.
   rating: integer().notNull().default(0),
+  createdAt: timestamp().notNull().defaultNow(),
+})
+
+// What visitors send through the suggestions form on the About page.
+export const suggestionsTable = pgTable("suggestions", {
+  id: serial().primaryKey(),
+  email: text().notNull(),
+  // Markdown.
+  description: text().notNull(),
   createdAt: timestamp().notNull().defaultNow(),
 })
 

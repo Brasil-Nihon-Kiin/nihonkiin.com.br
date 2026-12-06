@@ -1,5 +1,6 @@
 import {
   boolean,
+  customType,
   date,
   integer,
   jsonb,
@@ -11,6 +12,12 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core"
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType() {
+    return "bytea"
+  },
+})
 
 export const orderStatusEnum = pgEnum("order_status", [
   "pending",
@@ -166,6 +173,10 @@ export const usersTable = pgTable("user", {
   // ISO 3166-1 alpha-2 code, e.g. "BR".
   country: text(),
   description: text(),
+  // Public handle (lowercase, unique), shown on comments. See @utils/username.
+  username: text().unique(),
+  // Preferred site language ("pt" | "es" | "en"); falls back to the cookie.
+  locale: text(),
   // Go rating; 2000+ is dan, see ratingToRank in @utils/league.
   rating: integer().notNull().default(0),
   createdAt: timestamp().notNull().defaultNow(),
@@ -182,6 +193,48 @@ export const articlesTable = pgTable("articles", {
   views: integer().notNull().default(0),
   publishedAt: timestamp().notNull().defaultNow(),
 })
+
+// Images uploaded by admins for articles. Kept in the database so the site
+// needs no extra storage service; served by /api/images/[id].
+export const imagesTable = pgTable("images", {
+  id: text()
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  contentType: text().notNull(),
+  data: bytea().notNull(),
+  uploadedBy: text().references(() => usersTable.id),
+  createdAt: timestamp().notNull().defaultNow(),
+})
+
+export const articleCommentsTable = pgTable("article_comments", {
+  id: serial().primaryKey(),
+  articleId: integer()
+    .notNull()
+    .references(() => articlesTable.id, { onDelete: "cascade" }),
+  userId: text()
+    .notNull()
+    .references(() => usersTable.id),
+  parentId: integer(),
+  content: text().notNull(),
+  createdAt: timestamp().notNull().defaultNow(),
+  editedAt: timestamp(),
+})
+
+export const commentVotesTable = pgTable(
+  "comment_votes",
+  {
+    id: serial().primaryKey(),
+    commentId: integer()
+      .notNull()
+      .references(() => articleCommentsTable.id, { onDelete: "cascade" }),
+    userId: text()
+      .notNull()
+      .references(() => usersTable.id),
+    // 1 = upvote, -1 = downvote.
+    value: integer().notNull(),
+  },
+  (table) => [uniqueIndex("comment_votes_comment_user_idx").on(table.commentId, table.userId)],
+)
 
 export const eventsTable = pgTable("events", {
   id: serial().primaryKey(),

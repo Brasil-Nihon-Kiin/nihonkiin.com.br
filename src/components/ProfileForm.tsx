@@ -23,7 +23,7 @@ type ProfileFormProps = {
 const USERNAME_FAILURES: Record<UsernameFailure, string> = {
   too_short: "Use pelo menos 3 caracteres.",
   too_long: "Use no máximo 20 caracteres.",
-  invalid_chars: "Use só letras sem acento, números e _.",
+  invalid_chars: "Use só letras sem acento, números, _ e . (sem ponto no início, no fim ou repetido).",
   reserved: "Esse nome é reservado.",
 }
 
@@ -76,7 +76,7 @@ function UsernameField({ initial }: { initial: string | null }) {
         className={inputClasses}
       />
       <span className={`text-xs ${message ? (message.ok ? "text-emerald-700" : "text-red-700") : "text-black/50"}`}>
-        {message?.text ?? "Aparece nos seus comentários. Letras, números e _ (3 a 20)."}
+        {message?.text ?? "Aparece nos seus comentários. Letras, números, _ e . (3 a 20)."}
       </span>
     </label>
   )

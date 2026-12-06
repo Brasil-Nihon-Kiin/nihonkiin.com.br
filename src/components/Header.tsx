@@ -95,15 +95,12 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
               {/* Black artwork; inverted to white in the dark theme. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logo.svg"
+                src="/logo-short.svg"
                 alt=""
-                width={242}
-                height={309}
-                className="h-14 w-auto dark:invert"
+                width={254}
+                height={65}
+                className="h-8 w-auto dark:invert"
               />
-              <span className="hidden text-xl font-extrabold text-black lg:inline">
-                Brasil Nihon Kiin
-              </span>
             </Link>
             <nav className="hidden items-baseline gap-5 md:flex">
               {NAV_LINKS.map((link) => {

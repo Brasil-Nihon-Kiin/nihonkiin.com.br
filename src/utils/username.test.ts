@@ -24,4 +24,15 @@ describe("parseUsername", () => {
     expect(parseUsername("Admin")).toEqual({ ok: false, reason: "reserved" })
     expect(parseUsername("moderador")).toEqual({ ok: false, reason: "reserved" })
   })
+
+  it("allows dots and underscores inside the name", () => {
+    expect(parseUsername("Philippe.Fanaro")).toEqual({ ok: true, value: "philippe.fanaro" })
+    expect(parseUsername("go_player.1").ok).toBe(true)
+  })
+
+  it("refuses leading, trailing and doubled dots", () => {
+    for (const bad of [".abc", "abc.", "a..b"]) {
+      expect(parseUsername(bad)).toEqual({ ok: false, reason: "invalid_chars" })
+    }
+  })
 })

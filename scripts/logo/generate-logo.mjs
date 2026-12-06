@@ -3,9 +3,10 @@
 //
 //   node scripts/logo/generate-logo.mjs [options]     (or: npm run logo)
 //
-// Writes two files:
+// Writes three files:
 //   public/logo.svg     transparent, black ink: navbar (inverted in dark mode),
 //                       Open Graph images
+//   public/logo-short.svg  BNHOK on one line (the navbar)
 //   src/app/icon.svg    the same, but white ink when the browser is dark: favicon
 //
 // Options:
@@ -158,7 +159,8 @@ function addWord(word, baseline) {
 for (const [word, baseline] of Object.entries(BASELINES)) addWord(word, baseline)
 
 // 日本棋院: full-width characters, no tracking.
-let cjkX = LEFT - 2
+// Start so the ink of 日 (not its side bearing) touches LEFT, like the Latin lines.
+let cjkX = LEFT - cjk.charToGlyph(CJK_TEXT[0]).getPath(0, 0, CJK_SIZE).getBoundingBox().x1
 for (const char of CJK_TEXT) {
   addPath(cjk.charToGlyph(char).getPath(cjkX, CJK_BASELINE, CJK_SIZE))
   cjkX += cjk.getAdvanceWidth(char, CJK_SIZE)
@@ -185,8 +187,55 @@ ${parts.join("\n")}
 // dark browser.
 const iconStyle = `<style>@media (prefers-color-scheme: dark) { .ink { fill: #fff } }</style>\n`
 
+// Short logo: BNHOK on one line, the "O" a stone. Same style, own bounding box.
+function shortSvg() {
+  const size = latinSize
+  const tracking = TRACKING * size
+  const radius = CAP_HEIGHT / 2 + 1
+  const baseline = 0
+  const out = []
+  const b = { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity }
+  const include = (x1, y1, x2, y2) => {
+    b.x1 = Math.min(b.x1, x1)
+    b.y1 = Math.min(b.y1, y1)
+    b.x2 = Math.max(b.x2, x2)
+    b.y2 = Math.max(b.y2, y2)
+  }
+  let x = 0
+  let first = true
+  for (const char of "BNHOK") {
+    const advance = latin.getAdvanceWidth(char, size)
+    if (first) {
+      x -= latin.charToGlyph(char).getPath(0, 0, size).getBoundingBox().x1
+      first = false
+    }
+    if (char === "O") {
+      const cx = x + advance / 2
+      const cy = baseline - CAP_HEIGHT / 2
+      include(cx - radius, cy - radius, cx + radius, cy + radius)
+      out.push(`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${radius.toFixed(2)}"/>`)
+    } else {
+      const path = latin.charToGlyph(char).getPath(x, baseline, size)
+      const pb = path.getBoundingBox()
+      include(pb.x1, pb.y1, pb.x2, pb.y2)
+      out.push(`<path d="${path.toPathData(2)}"/>`)
+    }
+    x += advance + tracking
+  }
+  const w = b.x2 - b.x1 + padding * 2
+  const h = b.y2 - b.y1 + padding * 2
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${round(b.x1 - padding)} ${round(b.y1 - padding)} ${round(w)} ${round(h)}" width="${round(w)}" height="${round(h)}" role="img" aria-labelledby="logo-title">
+<title id="logo-title">BNHOK</title>
+<g class="ink" fill="${fill}">
+${out.join("\n")}
+</g>
+</svg>
+`
+}
+
 const logoFile = resolve(root, "public/logo.svg")
 const iconFile = resolve(root, "src/app/icon.svg")
 writeFileSync(logoFile, svg(""))
 writeFileSync(iconFile, svg(iconStyle))
+writeFileSync(resolve(root, "public/logo-short.svg"), shortSvg())
 console.log(`Wrote ${logoFile} and ${iconFile} (${latinName}, ${vw.toFixed(0)} x ${vh.toFixed(0)})`)

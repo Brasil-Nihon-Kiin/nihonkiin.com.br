@@ -28,7 +28,7 @@ export function parseUsername(raw: string): ParsedUsername {
 
   if (value.length < USERNAME_MIN) return { ok: false, reason: "too_short" }
   if (value.length > USERNAME_MAX) return { ok: false, reason: "too_long" }
-  if (!/^[a-z0-9_]+$/.test(value)) return { ok: false, reason: "invalid_chars" }
+  if (!/^[a-z0-9_]+(\.[a-z0-9_]+)*$/.test(value)) return { ok: false, reason: "invalid_chars" }
   if (RESERVED.has(value)) return { ok: false, reason: "reserved" }
   return { ok: true, value }
 }

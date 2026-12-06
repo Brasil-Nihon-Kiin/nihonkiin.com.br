@@ -7,8 +7,12 @@ import { useEffect, useRef, useState } from "react"
 import { UserMenu } from "@components"
 import { useCart } from "@providers"
 
+// A loja está escondida por enquanto: vira true para mostrar o link
+// "Produtos" e o ícone do carrinho de volta.
+const STORE_VISIBLE = false
+
 const NAV_LINKS = [
-  // Loja escondida por enquanto: { href: "/produtos", label: "Produtos" },
+  ...(STORE_VISIBLE ? [{ href: "/produtos", label: "Produtos" }] : []),
   { href: "/liga", label: "Liga" },
   { href: "/calendario", label: "Calendário" },
   { href: "/artigos", label: "Artigos" },
@@ -107,7 +111,7 @@ export function Header() {
           </div>
         </div>
         <div className="flex items-center gap-4">
-          {totalQuantity > 0 && (
+          {STORE_VISIBLE && totalQuantity > 0 && (
             <Link
               href="/carrinho"
               aria-label="Carrinho"

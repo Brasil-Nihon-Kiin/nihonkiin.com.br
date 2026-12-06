@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {editor && (
         <div className="flex flex-wrap items-center gap-3 text-sm">
           {article.draft && (
-            <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
+            <span className="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
               Rascunho: só administradores veem este artigo
             </span>
           )}

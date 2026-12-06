@@ -29,7 +29,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(dark ? "light" : "dark")}
       aria-label={dark ? t("header.themeToLight") : t("header.themeToDark")}
       title={dark ? t("header.themeToLight") : t("header.themeToDark")}
-      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-black transition-colors hover:bg-black/5"
+      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-black transition-colors hover:bg-black/5"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

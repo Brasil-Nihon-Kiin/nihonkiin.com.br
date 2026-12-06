@@ -17,7 +17,7 @@ export function UserMenu() {
         href="/entrar"
         aria-label={t("header.signIn")}
         title={t("header.signIn")}
-        className="flex h-9 w-9 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5"
+        className="flex h-9 w-9 items-center justify-center rounded-lg text-black transition-colors hover:bg-black/5"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -42,7 +42,7 @@ export function UserMenu() {
     <Link
       href="/conta"
       aria-label={t("header.account")}
-      className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-black/5"
+      className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-black/5"
     >
       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black text-sm font-medium text-white">
         {initial}

@@ -32,7 +32,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={link.label}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-black/60 transition-colors hover:bg-black/5 hover:text-black"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-black/60 transition-colors hover:bg-black/5 hover:text-black"
             >
               <FontAwesomeIcon icon={link.icon} className="h-5.5 w-5.5" />
             </a>

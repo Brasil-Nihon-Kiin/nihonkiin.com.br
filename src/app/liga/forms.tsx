@@ -7,7 +7,6 @@ import { create_division, type CreateDivisionState } from "@actions/leagues/crea
 import { create_league, type CreateLeagueState } from "@actions/leagues/create_league"
 import { create_game, type CreateGameState } from "@actions/games/create_game"
 import {
-  cardClasses,
   errorTextClasses,
   inputClasses,
   labelClasses,
@@ -31,8 +30,7 @@ function FormError({ code }: { code?: string }) {
 export function CreateLeagueForm() {
   const [state, action, pending] = useActionState<CreateLeagueState, FormData>(create_league, {})
   return (
-    <form action={action} className={`flex flex-col gap-3 p-4 ${cardClasses}`}>
-      <h2 className="text-lg font-bold">Criar liga</h2>
+    <form action={action} className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-3">
         <input name="title" required placeholder="Título" className={`flex-1 ${inputClasses}`} />
         <input name="startDate" type="date" className={`w-auto ${inputClasses}`} />
@@ -48,8 +46,7 @@ export function CreateLeagueForm() {
 export function CreateDivisionForm({ leagueId }: { leagueId: number }) {
   const [state, action, pending] = useActionState<CreateDivisionState, FormData>(create_division, {})
   return (
-    <form action={action} className={`flex flex-col gap-3 p-4 ${cardClasses}`}>
-      <h2 className="text-lg font-bold">Criar divisão</h2>
+    <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="leagueId" value={leagueId} />
       <div className="flex gap-3">
         <input name="title" required placeholder="Ex.: S, A, B..." className={`flex-1 ${inputClasses}`} />
@@ -71,8 +68,7 @@ export function AddUserForm({
 }) {
   const [state, action, pending] = useActionState<AddLeagueUserState, FormData>(add_league_user, {})
   return (
-    <form action={action} className={`flex flex-col gap-3 p-4 ${cardClasses}`}>
-      <h2 className="text-lg font-bold">Adicionar usuário à divisão</h2>
+    <form action={action} className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-3">
         <Select
           name="divisionId"
@@ -135,8 +131,7 @@ export function AddGameForm({
   )
 
   return (
-    <form action={action} className={`flex flex-col gap-4 p-4 ${cardClasses}`}>
-      <h2 className="text-lg font-bold">Adicionar partida</h2>
+    <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="divisionId" value={divisionId} />
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">

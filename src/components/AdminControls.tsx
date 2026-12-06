@@ -7,7 +7,7 @@ export function AddButton({ href, label }: { href: string; label: string }) {
       href={href}
       aria-label={label}
       title={label}
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-white transition hover:opacity-85"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-black text-white transition hover:opacity-85"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

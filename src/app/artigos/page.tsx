@@ -55,7 +55,7 @@ export default async function ArticlesPage() {
                 <h2 className="line-clamp-2 text-lg font-semibold text-black">
                   {article.title}
                   {article.draft && (
-                    <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 align-middle text-xs font-medium text-amber-800">
+                    <span className="ml-2 rounded-lg bg-amber-100 px-2 py-0.5 align-middle text-xs font-medium text-amber-800">
                       Rascunho
                     </span>
                   )}

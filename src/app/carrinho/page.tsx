@@ -69,11 +69,11 @@ export default function CartPage() {
                 {priceFormatter.format(item.priceCents / 100)}
               </p>
             </div>
-            <div className="flex items-center gap-1 rounded-full border border-black/10 p-1">
+            <div className="flex items-center gap-1 rounded-lg border border-black/10 p-1">
               <button
                 onClick={() => setQuantity(item.productId, item.quantity - 1)}
                 aria-label="Diminuir quantidade"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-black/70 transition hover:bg-black/5 hover:text-black"
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-black/70 transition hover:bg-black/5 hover:text-black"
               >
                 −
               </button>
@@ -83,7 +83,7 @@ export default function CartPage() {
               <button
                 onClick={() => setQuantity(item.productId, item.quantity + 1)}
                 aria-label="Aumentar quantidade"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-black/70 transition hover:bg-black/5 hover:text-black"
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-black/70 transition hover:bg-black/5 hover:text-black"
               >
                 +
               </button>

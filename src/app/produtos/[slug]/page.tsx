@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </p>
         </div>
         <span
-          className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
+          className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium ${
             product.stockQuantity > 0
               ? "bg-emerald-50 text-emerald-700"
               : "bg-red-50 text-red-700"

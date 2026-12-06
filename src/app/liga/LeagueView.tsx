@@ -8,10 +8,12 @@ import { remove_league_user } from "@actions/leagues/remove_league_user"
 import { secondaryButtonClasses } from "@styles"
 import type { LeagueGame } from "@utils"
 
+import { Collapsible } from "@components/Collapsible"
+import { LeagueHeader } from "./LeagueHeader"
 import { AddGameForm, AddUserForm, CreateDivisionForm, CreateLeagueForm } from "./forms"
 import { LeagueTable, type RosterUser } from "./LeagueTable"
 
-type League = { id: number; title: string; startDate: string | null }
+type League = { id: number; title: string; description: string | null; startDate: string | null }
 type Division = { id: number; leagueId: number; title: string }
 type DivisionData = { division: Division; roster: RosterUser[]; games: LeagueGame[] }
 type UserOption = { id: string; name: string; nick: string }
@@ -57,15 +59,16 @@ export function LeagueView({ isModerator, league, divisions, allUsers }: Props) 
 
   return (
     <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-8">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <h1 className="text-3xl font-black tracking-tight">{league?.title ?? "Liga"}</h1>
-        <p className="text-black/60">Uma liga com compensação, onde todos são bem-vindos.</p>
-      </div>
+      <LeagueHeader league={league} canEdit={isModerator} />
 
       {!league && (
         <>
           <p className="text-center text-black/55">Ainda não há uma liga criada.</p>
-          {isModerator && <CreateLeagueForm />}
+          {isModerator && (
+            <Collapsible title="Criar liga" defaultOpen>
+              <CreateLeagueForm />
+            </Collapsible>
+          )}
         </>
       )}
 
@@ -103,8 +106,9 @@ export function LeagueView({ isModerator, league, divisions, allUsers }: Props) 
 
       {isModerator && league && (
         <div className="flex flex-col gap-6">
+          <hr className="border-black/10" />
           {picker && (
-            <div className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
+            <div className="rounded-lg border border-black/10 bg-white p-4 shadow-sm">
               <h2 className="text-lg font-bold">
                 {nameOf(picker.userAId)} × {nameOf(picker.userBId)}
               </h2>
@@ -135,20 +139,28 @@ export function LeagueView({ isModerator, league, divisions, allUsers }: Props) 
 
           {visible && (
             <div ref={formRef}>
-              <AddGameForm
-                divisionId={visible.division.id}
-                roster={visible.roster}
-                prefillBlackId={prefill?.black}
-                prefillWhiteId={prefill?.white}
-              />
+              <Collapsible title="Adicionar partida" key={prefill ? `${prefill.black}-${prefill.white}` : "none"} defaultOpen={Boolean(prefill)}>
+                <AddGameForm
+                  divisionId={visible.division.id}
+                  roster={visible.roster}
+                  prefillBlackId={prefill?.black}
+                  prefillWhiteId={prefill?.white}
+                />
+              </Collapsible>
             </div>
           )}
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <AddUserForm divisions={divisions.map((entry) => entry.division)} allUsers={allUsers} />
-            <CreateDivisionForm leagueId={league.id} />
+          <div className="grid items-start gap-6 md:grid-cols-2">
+            <Collapsible title="Adicionar usuário à divisão">
+              <AddUserForm divisions={divisions.map((entry) => entry.division)} allUsers={allUsers} />
+            </Collapsible>
+            <Collapsible title="Criar divisão">
+              <CreateDivisionForm leagueId={league.id} />
+            </Collapsible>
           </div>
-          <CreateLeagueForm />
+          <Collapsible title="Criar liga">
+            <CreateLeagueForm />
+          </Collapsible>
         </div>
       )}
     </main>

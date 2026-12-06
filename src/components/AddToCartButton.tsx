@@ -37,7 +37,7 @@ export function AddToCartButton({
       <button
         onClick={handleClick}
         aria-label="Adicionar ao carrinho"
-        className={`flex h-8 w-8 items-center justify-center rounded-full bg-white text-black shadow-md ring-1 ring-black/5 transition-all hover:scale-105 hover:cursor-pointer ${
+        className={`flex h-8 w-8 items-center justify-center rounded-lg bg-white text-black shadow-md ring-1 ring-black/5 transition-all hover:scale-105 hover:cursor-pointer ${
           added ? "text-green-600" : ""
         } ${className ?? ""}`}
       >

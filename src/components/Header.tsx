@@ -61,7 +61,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
             onClick={() => setMobileOpen((value) => !value)}
             aria-label={mobileOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:cursor-pointer hover:bg-black/5 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:cursor-pointer hover:bg-black/5 md:hidden"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -125,7 +125,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
             <Link
               href="/carrinho"
               aria-label="Carrinho"
-              className="relative flex h-9 w-9 pt-1 items-center justify-center rounded-full transition-colors hover:bg-black/5"
+              className="relative flex h-9 w-9 pt-1 items-center justify-center rounded-lg transition-colors hover:bg-black/5"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

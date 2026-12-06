@@ -223,7 +223,7 @@ function Comment({
                 onClick={() => vote(value)}
                 aria-label={value === 1 ? "Upvote" : "Downvote"}
                 aria-pressed={active}
-                className={`flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-sm transition ${
+                className={`flex cursor-pointer items-center gap-1 rounded-lg px-2 py-0.5 text-sm transition ${
                   active
                     ? value === 1
                       ? "bg-emerald-100 text-emerald-700"

@@ -127,3 +127,22 @@ select {
 .dark .fc .fc-daygrid-body tr:nth-child(even) td:nth-child(even):not(.fc-day-today) {
   background-color: rgba(255, 255, 255, 0.045);
 }
+
+/* "dezembro de 2026" -> "Dezembro de 2026" (the locale gives lowercase months). */
+.fc .fc-toolbar-title::first-letter {
+  text-transform: uppercase;
+}
+
+/* Narrow screens: the title gets its own row above the buttons. */
+@media (max-width: 639px) {
+  .fc .fc-toolbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .fc .fc-toolbar-chunk:first-child {
+    flex-basis: 100%;
+  }
+  .fc .fc-toolbar-title {
+    font-size: 1.25rem;
+  }
+}

@@ -5,6 +5,7 @@ import esLocale from "@fullcalendar/core/locales/es"
 import ptBrLocale from "@fullcalendar/core/locales/pt-br"
 import dayGridPlugin from "@fullcalendar/daygrid"
 import interactionPlugin from "@fullcalendar/interaction"
+import listPlugin from "@fullcalendar/list"
 import FullCalendar from "@fullcalendar/react"
 import { useRouter } from "next/navigation"
 
@@ -60,7 +61,11 @@ export function EventCalendar({ events, locale = "pt" }: EventCalendarProps) {
   return (
     <FullCalendar
       ref={calendarRef}
-      plugins={[dayGridPlugin, interactionPlugin]}
+      plugins={[dayGridPlugin, listPlugin, interactionPlugin]}
+      headerToolbar={{
+        left: "title",
+        right: "dayGridMonth,dayGridWeek,listMonth today prev,next",
+      }}
       initialView="dayGridMonth"
       locale={CALENDAR_LOCALES[locale]}
       height="auto"

@@ -26,6 +26,12 @@ Directives for Claude Code in this repository (Brasil Nihon Kiin: Next.js, Drizz
 - Migrations only add or loosen things unless the user explicitly approves a destructive change (dropping tables or columns, narrowing types).
 - The database is shared with the store in production: before applying, say what will run. Roles are granted with `npm run db:roles`, never by hand-written SQL.
 
+## Environment variables
+
+- Claude takes care of environment variables too: local ones in `.env` (git-ignored) and the ones on Vercel (`vercel env add/ls`, then `vercel redeploy` so they apply).
+- Production needs its own `AUTH_SECRET` (never reuse the local one) and `NEXT_PUBLIC_BASE_URL=https://bnhk.vercel.app`. Values that already exist in `.env` (e.g. `RESEND_API_KEY`) are copied over without printing them.
+- Never print secret values in output or commit them; mark secrets `--sensitive` on Vercel. Say which variables were added.
+
 ## Audits every 20 commits
 
 - Count commits on the working branch since the last audit: `git rev-list --count <last-audit-commit>..HEAD`. Find the last audit with `git log --grep='^audit:' -1`.

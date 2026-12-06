@@ -86,12 +86,24 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
               )}
             </svg>
           </button>
-          <div className="flex items-baseline gap-6">
+          <div className="flex items-center gap-6">
             <Link
               href="/"
-              className="text-xl font-extrabold text-black whitespace-nowrap"
+              aria-label="Brasil Nihon Kiin"
+              className="flex items-center gap-3 whitespace-nowrap"
             >
-              Brasil Nihon Kiin
+              {/* Black artwork; inverted to white in the dark theme. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.svg"
+                alt=""
+                width={242}
+                height={309}
+                className="h-12 w-auto dark:invert"
+              />
+              <span className="hidden text-xl font-extrabold text-black lg:inline">
+                Brasil Nihon Kiin
+              </span>
             </Link>
             <nav className="hidden items-baseline gap-5 md:flex">
               {NAV_LINKS.map((link) => {

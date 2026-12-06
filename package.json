@@ -49,6 +49,7 @@
     "remark-breaks": "^4.0.0"
   },
   "devDependencies": {
+    "@fontsource/jost": "^5.3.1",
     "@fontsource/noto-sans-jp": "^5.3.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",

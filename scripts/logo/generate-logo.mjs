@@ -1,21 +1,24 @@
-// Generates the Brasil Nihon Kiin logo as an SVG with every letter converted
-// to a path, so it looks the same on any device without the fonts installed.
+// Generates the Brasil Nihon Kiin logo as SVG, with every letter converted to a
+// path so it looks the same anywhere, with no fonts installed.
 //
-//   node scripts/logo/generate-logo.mjs [options]
+//   node scripts/logo/generate-logo.mjs [options]     (or: npm run logo)
 //
-//   --out <file>            output (default: public/logo.svg)
-//   --gothic-font <file>    Century Gothic (GOTHIC.TTF), for "Brasil Nihon Kiin".
-//                           Without it the script looks in the usual places and
-//                           falls back to TeX Gyre Adventor, a free clone of the
-//                           ITC Avant Garde Gothic that Century Gothic imitates.
-//   --cjk-font <file>       font for 日本棋院 (TTF/OTF/WOFF). Default: Noto Sans JP
-//                           Light from @fontsource/noto-sans-jp.
-//   --background <color>    background color (default #bcae8d); "none" for transparent
-//   --fill <color>          ink color (default #000)
+// Writes two files:
+//   public/logo.svg     transparent, black ink: navbar (inverted in dark mode),
+//                       Open Graph images
+//   src/app/icon.svg    the same, but white ink when the browser is dark: favicon
 //
-// Why not Arimo for 日本棋院: Arimo has no CJK glyphs, so any browser or editor
-// shows those four characters in a fallback font anyway. Pass a CJK font with
-// --cjk-font to choose it explicitly.
+// Options:
+//   --latin-font <file>   font for "Brasil Nihon Kiin": Futura (a .ttc is fine,
+//                         the Medium face is picked). Default: Futura from macOS,
+//                         else $FUTURA_FONT, else Jost (a free Futura-style font
+//                         from @fontsource/jost).
+//   --cjk-font <file>     font for 日本棋院. Default: Noto Sans JP (@fontsource).
+//   --cjk-weight <n>      Noto Sans JP weight (default 400).
+//   --padding <n>         space around the artwork, in SVG units (default 6).
+//   --fill <color>        ink color of logo.svg (default #000).
+//
+// Why not Arimo for 日本棋院: Arimo has no CJK glyphs.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
@@ -35,59 +38,73 @@ function parseArgs(argv) {
   return options
 }
 
-function loadFont(file) {
+function toArrayBuffer(buffer) {
+  return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength)
+}
+
+// opentype.js reads one font per file, but a .ttc holds several. Every table
+// offset inside a .ttc is absolute, so face N can be turned into a standalone
+// font by copying its table directory over the start of the file.
+function extractTtcFace(buffer, index) {
+  const faces = buffer.readUInt32BE(8)
+  if (index >= faces) throw new Error(`.ttc has only ${faces} faces`)
+  const directory = buffer.readUInt32BE(12 + index * 4)
+  const tables = buffer.readUInt16BE(directory + 4)
+  const copy = Buffer.from(buffer)
+  buffer.copy(copy, 0, directory, directory + 12 + tables * 16)
+  return { copy, faces }
+}
+
+function loadFont(file, preferName) {
   const buffer = readFileSync(file)
-  return opentype.parse(buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength))
-}
+  if (buffer.toString("latin1", 0, 4) !== "ttcf") return opentype.parse(toArrayBuffer(buffer))
 
-function findGothic(explicit) {
-  const candidates = [
-    explicit,
-    process.env.CENTURY_GOTHIC_FONT,
-    "/Library/Fonts/GOTHIC.TTF",
-    "/Library/Fonts/Microsoft/GOTHIC.TTF",
-    join(process.env.HOME ?? "", "Library/Fonts/GOTHIC.TTF"),
-    "/Applications/Microsoft Word.app/Contents/Resources/DFonts/GOTHIC.TTF",
-    "C:\\Windows\\Fonts\\GOTHIC.TTF",
-  ].filter(Boolean)
-
-  const found = candidates.find((file) => existsSync(file))
-  if (found) return { file: found, isCenturyGothic: true }
-
-  console.warn(
-    "Century Gothic not found; using TeX Gyre Adventor instead.\n" +
-      "Pass --gothic-font /path/to/GOTHIC.TTF to use the real font.",
-  )
-  return { file: join(root, "scripts/logo/fonts/texgyreadventor-regular.otf"), isCenturyGothic: false }
-}
-
-// @fontsource splits Noto Sans JP into many unicode-range files; use the first
-// one that has every glyph we need.
-function findCjkFont(explicit, text) {
-  if (explicit) return loadFont(explicit)
-
-  const dir = join(root, "node_modules/@fontsource/noto-sans-jp/files")
-  const files = readdirSync(dir).filter((name) => name.endsWith("-300-normal.woff"))
-  for (const name of files) {
-    const font = loadFont(join(dir, name))
-    if ([...text].every((char) => font.charToGlyphIndex(char) > 0)) return font
+  const { faces } = extractTtcFace(buffer, 0)
+  for (let index = 0; index < faces; index++) {
+    const font = opentype.parse(toArrayBuffer(extractTtcFace(buffer, index).copy))
+    const name = font.names.windows?.fullName?.en ?? font.names.macintosh?.fullName?.en ?? ""
+    if (name.includes(preferName) && !/Italic|Condensed/.test(name)) return font
   }
-  throw new Error("No CJK font with all of " + text + "; pass --cjk-font.")
+  throw new Error(`No "${preferName}" face in ${file}`)
+}
+
+// @fontsource splits CJK fonts into many unicode-range files; use the first
+// one that has every glyph we need.
+function loadFontsource(pkg, weight, text) {
+  const dir = join(root, "node_modules/@fontsource", pkg, "files")
+  for (const name of readdirSync(dir).filter((file) => file.endsWith(`-${weight}-normal.woff`))) {
+    const font = opentype.parse(toArrayBuffer(readFileSync(join(dir, name))))
+    if ([...text].every((char) => font.charToGlyphIndex(char) > 0)) return { font, name }
+  }
+  throw new Error(`No ${pkg} file has all of: ${text}`)
 }
 
 const options = parseArgs(process.argv.slice(2))
-const background = options.background ?? "#bcae8d"
 const fill = options.fill ?? "#000"
-const out = resolve(root, options.out ?? "public/logo.svg")
+const padding = Number(options.padding ?? 6)
+const cjkWeight = options["cjk-weight"] ?? "400"
 
+const LATIN_TEXT = "BRASILNIHOKN"
 const CJK_TEXT = "日本棋院"
-const gothicInfo = findGothic(options["gothic-font"])
-const gothic = loadFont(gothicInfo.file)
-const cjk = findCjkFont(options["cjk-font"], CJK_TEXT)
 
-// Layout, in SVG units (the canvas is 466 x 454).
-const WIDTH = 466
-const HEIGHT = 454
+let latin
+let latinName
+const explicit = options["latin-font"] ?? options["gothic-font"] ?? process.env.FUTURA_FONT
+const futuraPaths = [explicit, "/System/Library/Fonts/Supplemental/Futura.ttc"].filter(Boolean)
+const futura = futuraPaths.find((file) => existsSync(file))
+if (futura) {
+  latin = loadFont(futura, "Medium")
+  latinName = "Futura"
+} else {
+  console.warn("Futura not found; using Jost, a free Futura-style font. Pass --latin-font to use Futura.")
+  latin = loadFontsource("jost", "400", LATIN_TEXT).font
+  latinName = "Jost (stand-in for Futura)"
+}
+const cjk = options["cjk-font"]
+  ? loadFont(options["cjk-font"], "")
+  : loadFontsource("noto-sans-jp", cjkWeight, CJK_TEXT).font
+
+// Layout, in SVG units; the canvas is cropped to the artwork at the end.
 const LEFT = 104 // where the ink of every line starts
 const CAP_HEIGHT = 47
 const TRACKING = 0.075 // extra space between letters, in em
@@ -95,59 +112,81 @@ const BASELINES = { BRASIL: 135, NIHON: 218, KIIN: 302 }
 const CJK_BASELINE = 378
 const CJK_SIZE = 54
 
-// Size the Latin text so capital letters are CAP_HEIGHT tall.
-const capRatio = gothic.tables.os2?.sCapHeight
-  ? gothic.tables.os2.sCapHeight / gothic.unitsPerEm
-  : Math.abs(gothic.charToGlyph("H").getBoundingBox().y2) / gothic.unitsPerEm
-const gothicSize = CAP_HEIGHT / capRatio
+const capRatio = latin.tables.os2?.sCapHeight
+  ? latin.tables.os2.sCapHeight / latin.unitsPerEm
+  : Math.abs(latin.charToGlyph("H").getBoundingBox().y2) / latin.unitsPerEm
+const latinSize = CAP_HEIGHT / capRatio
 
 const parts = []
+const box = { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity }
+function grow(x1, y1, x2, y2) {
+  box.x1 = Math.min(box.x1, x1)
+  box.y1 = Math.min(box.y1, y1)
+  box.x2 = Math.max(box.x2, x2)
+  box.y2 = Math.max(box.y2, y2)
+}
+function addPath(path) {
+  const b = path.getBoundingBox()
+  grow(b.x1, b.y1, b.x2, b.y2)
+  parts.push(`<path d="${path.toPathData(2)}"/>`)
+}
 
 function addWord(word, baseline) {
   let x = 0
   const glyphs = []
   for (const char of word) {
     glyphs.push({ char, x })
-    x += gothic.getAdvanceWidth(char, gothicSize) + TRACKING * gothicSize
+    x += latin.getAdvanceWidth(char, latinSize) + TRACKING * latinSize
   }
   // Shift so the ink of the first letter touches LEFT, not its side bearing.
-  const firstBox = gothic.charToGlyph(word[0]).getPath(0, 0, gothicSize).getBoundingBox()
-  const shift = LEFT - firstBox.x1
+  const shift = LEFT - latin.charToGlyph(word[0]).getPath(0, 0, latinSize).getBoundingBox().x1
 
   for (const { char, x: gx } of glyphs) {
     const penX = shift + gx
     if (word === "NIHON" && char === "O") {
       // The "O" is a stone: a solid circle, a touch taller than the letters.
-      const advance = gothic.getAdvanceWidth(char, gothicSize)
       const radius = CAP_HEIGHT / 2 + 1
-      const cx = penX + advance / 2
+      const cx = penX + latin.getAdvanceWidth(char, latinSize) / 2
       const cy = baseline - CAP_HEIGHT / 2
+      grow(cx - radius, cy - radius, cx + radius, cy + radius)
       parts.push(`<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${radius.toFixed(2)}"/>`)
     } else {
-      const path = gothic.charToGlyph(char).getPath(penX, baseline, gothicSize)
-      parts.push(`<path d="${path.toPathData(2)}"/>`)
+      addPath(latin.charToGlyph(char).getPath(penX, baseline, latinSize))
     }
   }
 }
-
 for (const [word, baseline] of Object.entries(BASELINES)) addWord(word, baseline)
 
 // 日本棋院: full-width characters, no tracking.
-const scale = CJK_SIZE
 let cjkX = LEFT - 2
 for (const char of CJK_TEXT) {
-  const path = cjk.charToGlyph(char).getPath(cjkX, CJK_BASELINE, scale)
-  parts.push(`<path d="${path.toPathData(2)}"/>`)
-  cjkX += cjk.getAdvanceWidth(char, scale)
+  addPath(cjk.charToGlyph(char).getPath(cjkX, CJK_BASELINE, CJK_SIZE))
+  cjkX += cjk.getAdvanceWidth(char, CJK_SIZE)
 }
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img" aria-labelledby="logo-title">
+// Crop to the artwork plus a small padding; the background is transparent.
+const vx = box.x1 - padding
+const vy = box.y1 - padding
+const vw = box.x2 - box.x1 + padding * 2
+const vh = box.y2 - box.y1 + padding * 2
+const round = (n) => Number(n.toFixed(2))
+
+function svg(style) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${round(vx)} ${round(vy)} ${round(vw)} ${round(vh)}" width="${round(vw)}" height="${round(vh)}" role="img" aria-labelledby="logo-title">
 <title id="logo-title">Brasil Nihon Kiin 日本棋院</title>
-${background === "none" ? "" : `<rect width="${WIDTH}" height="${HEIGHT}" fill="${background}"/>\n`}<g fill="${fill}">
+${style}<g class="ink" fill="${fill}">
 ${parts.join("\n")}
 </g>
 </svg>
 `
+}
 
-writeFileSync(out, svg)
-console.log(`Wrote ${out} (${(svg.length / 1024).toFixed(1)} KB, ${gothicInfo.isCenturyGothic ? "Century Gothic" : "TeX Gyre Adventor stand-in"})`)
+// The favicon sits on the browser's own background, so it turns white in a
+// dark browser.
+const iconStyle = `<style>@media (prefers-color-scheme: dark) { .ink { fill: #fff } }</style>\n`
+
+const logoFile = resolve(root, "public/logo.svg")
+const iconFile = resolve(root, "src/app/icon.svg")
+writeFileSync(logoFile, svg(""))
+writeFileSync(iconFile, svg(iconStyle))
+console.log(`Wrote ${logoFile} and ${iconFile} (${latinName}, ${vw.toFixed(0)} x ${vh.toFixed(0)})`)

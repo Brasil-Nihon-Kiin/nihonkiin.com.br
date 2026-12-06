@@ -35,18 +35,17 @@ export async function ContactSection() {
             (11) 5571-2847
           </a>
         </div>
+        {/* Google's embed has no dark style, so in the dark theme the map is
+            inverted (and hue-rotated back so water stays blue). */}
+        <iframe
+          title={t("contact.mapTitle")}
+          src={`https://www.google.com/maps?q=Rua+Fabr%C3%ADcio+Vampr%C3%A9,+116,+Vila+Mariana,+S%C3%A3o+Paulo&hl=${locale}&z=16&output=embed`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+          className="h-72 w-full rounded-xl border border-black/10 dark:[filter:invert(90%)_hue-rotate(180deg)]"
+        />
       </div>
-
-      {/* Google's embed has no dark style, so in the dark theme the map is
-          inverted (and hue-rotated back so water stays blue). */}
-      <iframe
-        title={t("contact.mapTitle")}
-        src={`https://www.google.com/maps?q=Rua+Fabr%C3%ADcio+Vampr%C3%A9,+116,+Vila+Mariana,+S%C3%A3o+Paulo&hl=${locale}&z=16&output=embed`}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        allowFullScreen
-        className={`h-80 w-full dark:[filter:invert(90%)_hue-rotate(180deg)] ${cardClasses}`}
-      />
 
       <div className="flex flex-col gap-2">
         <h2 className="text-xl font-bold tracking-tight text-black">{t("contact.suggestions")}</h2>

@@ -1,0 +1,59 @@
+import { desc } from "drizzle-orm"
+import Link from "next/link"
+
+import { articlesTable, db } from "@db"
+
+import { cardClasses } from "@styles"
+
+const dateFormatter = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" })
+const viewsFormatter = new Intl.NumberFormat("pt-BR")
+
+export default async function ArticlesPage() {
+  const articles = await db
+    .select()
+    .from(articlesTable)
+    .orderBy(desc(articlesTable.publishedAt))
+
+  return (
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-black">
+          Artigos
+        </h1>
+        <p className="text-sm text-black/55">
+          Notícias e novidades da Brasil Nihon Kiin
+        </p>
+      </div>
+
+      {articles.length === 0 ? (
+        <p className="text-black/60">Nenhum artigo publicado ainda.</p>
+      ) : (
+        <ul className="flex flex-col gap-4">
+          {articles.map((article) => (
+            <li key={article.slug}>
+              <Link
+                href={`/artigos/${article.slug}`}
+                className={`flex w-full flex-col gap-2 p-5 transition hover:cursor-pointer ${cardClasses}`}
+              >
+                <h2 className="line-clamp-2 text-lg font-semibold text-black">
+                  {article.title}
+                </h2>
+                <div className="flex flex-col gap-0.5 text-sm text-gray-700">
+                  <p className="font-semibold">
+                    {viewsFormatter.format(article.views)} visualizaç
+                    {article.views === 1 ? "ão" : "ões"}
+                  </p>
+                  <p>{dateFormatter.format(article.publishedAt)}</p>
+                  <p className="font-bold">{article.author}</p>
+                </div>
+                <p className="line-clamp-3 text-sm text-black/60">
+                  {article.excerpt}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  )
+}

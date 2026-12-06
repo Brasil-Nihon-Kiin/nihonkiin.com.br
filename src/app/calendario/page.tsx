@@ -1,0 +1,93 @@
+import { asc, eq } from "drizzle-orm"
+import Link from "next/link"
+
+import { articlesTable, db, eventsTable } from "@db"
+
+import { EventCalendar } from "@components"
+import { cardClasses } from "@styles"
+
+const eventDateFormatter = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "long",
+  timeStyle: "short",
+})
+
+export default async function CalendarPage() {
+  const rows = await db
+    .select({
+      id: eventsTable.id,
+      title: eventsTable.title,
+      location: eventsTable.location,
+      startsAt: eventsTable.startsAt,
+      endsAt: eventsTable.endsAt,
+      articleSlug: articlesTable.slug,
+    })
+    .from(eventsTable)
+    .leftJoin(articlesTable, eq(eventsTable.articleId, articlesTable.id))
+    .orderBy(asc(eventsTable.startsAt))
+
+  const events = rows.map((row) => ({
+    id: String(row.id),
+    title: row.title,
+    location: row.location,
+    start: row.startsAt.toISOString(),
+    end: row.endsAt ? row.endsAt.toISOString() : undefined,
+    articleSlug: row.articleSlug,
+  }))
+
+  const eventsDescending = [...rows].sort(
+    (a, b) => b.startsAt.getTime() - a.startsAt.getTime(),
+  )
+
+  return (
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-8">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-black">
+          Calendário
+        </h1>
+        <p className="text-sm text-black/55">
+          Próximos eventos e encontros da Brasil Nihon Kiin
+        </p>
+      </div>
+
+      <div className={`p-4 ${cardClasses}`}>
+        <EventCalendar events={events} />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <h2 className="text-xl font-bold tracking-tight text-black">
+          Todos os eventos
+        </h2>
+        <ul className="flex flex-col gap-3">
+          {eventsDescending.map((event) => {
+            const content = (
+              <>
+                <p className="text-xs text-black/50">
+                  {eventDateFormatter.format(event.startsAt)}
+                </p>
+                <p className="font-medium text-black">{event.title}</p>
+                {event.location && (
+                  <p className="text-sm text-black/60">{event.location}</p>
+                )}
+              </>
+            )
+            const cardClassName = `flex flex-col gap-1 p-4 ${cardClasses}`
+            return (
+              <li key={event.id}>
+                {event.articleSlug ? (
+                  <Link
+                    href={`/artigos/${event.articleSlug}`}
+                    className={`${cardClassName} transition hover:cursor-pointer`}
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <div className={cardClassName}>{content}</div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </main>
+  )
+}

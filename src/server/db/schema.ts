@@ -1,0 +1,182 @@
+import {
+  boolean,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core"
+
+export const orderStatusEnum = pgEnum("order_status", [
+  "pending",
+  "awaiting_payment",
+  "paid",
+  "shipped",
+  "delivered",
+  "cancelled",
+])
+
+export const paymentMethodEnum = pgEnum("payment_method", [
+  "pix",
+  "boleto",
+  "credit_card",
+])
+
+export const paymentStatusEnum = pgEnum("payment_status", [
+  "pending",
+  "approved",
+  "rejected",
+  "refunded",
+  "cancelled",
+])
+
+export const shipmentStatusEnum = pgEnum("shipment_status", [
+  "pending",
+  "purchased",
+  "posted",
+  "delivered",
+  "cancelled",
+])
+
+// All money columns store integer cents (BRL centavos) to avoid float rounding.
+
+export const productsTable = pgTable("products", {
+  id: serial().primaryKey(),
+  slug: text().notNull().unique(),
+  name: text().notNull(),
+  description: text().notNull().default(""),
+  priceCents: integer().notNull(),
+  // Needed for Melhor Envio quotes.
+  weightGrams: integer().notNull(),
+  heightCm: integer().notNull(),
+  widthCm: integer().notNull(),
+  lengthCm: integer().notNull(),
+  imageUrl: text(),
+  stockQuantity: integer().notNull().default(0),
+  active: boolean().notNull().default(true),
+  createdAt: timestamp().notNull().defaultNow(),
+})
+
+export const customersTable = pgTable("customers", {
+  id: serial().primaryKey(),
+  name: text().notNull(),
+  email: text().notNull().unique(),
+  phone: text(),
+  // Cadastro de Pessoas Físicas, required by Mercado Pago for card payments.
+  cpf: text(),
+  createdAt: timestamp().notNull().defaultNow(),
+})
+
+export const addressesTable = pgTable("addresses", {
+  id: serial().primaryKey(),
+  customerId: integer()
+    .notNull()
+    .references(() => customersTable.id),
+  cep: text().notNull(),
+  street: text().notNull(),
+  number: text().notNull(),
+  complement: text(),
+  district: text().notNull(),
+  city: text().notNull(),
+  state: text().notNull(),
+  createdAt: timestamp().notNull().defaultNow(),
+})
+
+export const ordersTable = pgTable("orders", {
+  id: serial().primaryKey(),
+  // Set when the buyer was signed in at checkout; null for guest checkouts.
+  userId: text().references(() => usersTable.id),
+  customerId: integer()
+    .notNull()
+    .references(() => customersTable.id),
+  addressId: integer()
+    .notNull()
+    .references(() => addressesTable.id),
+  status: orderStatusEnum().notNull().default("pending"),
+  subtotalCents: integer().notNull(),
+  shippingCents: integer().notNull(),
+  totalCents: integer().notNull(),
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp().notNull().defaultNow(),
+})
+
+export const orderItemsTable = pgTable("order_items", {
+  id: serial().primaryKey(),
+  orderId: integer()
+    .notNull()
+    .references(() => ordersTable.id),
+  productId: integer()
+    .notNull()
+    .references(() => productsTable.id),
+  quantity: integer().notNull(),
+  unitPriceCents: integer().notNull(),
+})
+
+export const paymentsTable = pgTable("payments", {
+  id: serial().primaryKey(),
+  orderId: integer()
+    .notNull()
+    .references(() => ordersTable.id),
+  provider: text().notNull().default("mercado_pago"),
+  // Mercado Pago preference id, then payment id once one exists.
+  externalId: text(),
+  method: paymentMethodEnum(),
+  status: paymentStatusEnum().notNull().default("pending"),
+  rawPayload: jsonb(),
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp().notNull().defaultNow(),
+})
+
+export const shipmentsTable = pgTable("shipments", {
+  id: serial().primaryKey(),
+  orderId: integer()
+    .notNull()
+    .references(() => ordersTable.id),
+  provider: text().notNull().default("melhor_envio"),
+  serviceId: text().notNull(),
+  serviceName: text().notNull(),
+  priceCents: integer().notNull(),
+  trackingCode: text(),
+  labelUrl: text(),
+  status: shipmentStatusEnum().notNull().default("pending"),
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp().notNull().defaultNow(),
+})
+
+export const usersTable = pgTable("user", {
+  id: text()
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  name: text().notNull(),
+  email: text().notNull().unique(),
+  // scrypt hash, formatted as "salt:hash" (see @server/auth/password).
+  passwordHash: text().notNull(),
+  createdAt: timestamp().notNull().defaultNow(),
+})
+
+export const articlesTable = pgTable("articles", {
+  id: serial().primaryKey(),
+  slug: text().notNull().unique(),
+  title: text().notNull(),
+  excerpt: text().notNull().default(""),
+  content: text().notNull(),
+  coverImageUrl: text(),
+  author: text().notNull().default("Brasil Nihon Kiin"),
+  views: integer().notNull().default(0),
+  publishedAt: timestamp().notNull().defaultNow(),
+})
+
+export const eventsTable = pgTable("events", {
+  id: serial().primaryKey(),
+  slug: text().notNull().unique(),
+  title: text().notNull(),
+  description: text().notNull().default(""),
+  location: text(),
+  startsAt: timestamp().notNull(),
+  endsAt: timestamp(),
+  // Optional: an event can point readers to a related article for more detail.
+  articleId: integer().references(() => articlesTable.id),
+  createdAt: timestamp().notNull().defaultNow(),
+})

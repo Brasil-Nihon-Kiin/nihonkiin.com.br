@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: black;
+  color: white;
+}
+
+.fc {
+  --fc-border-color: rgba(0, 0, 0, 0.1);
+  --fc-button-bg-color: #000;
+  --fc-button-border-color: #000;
+  --fc-button-hover-bg-color: #262626;
+  --fc-button-hover-border-color: #262626;
+  --fc-button-active-bg-color: #171717;
+  --fc-button-active-border-color: #171717;
+  --fc-today-bg-color: rgba(0, 0, 0, 0.04);
+  --fc-event-bg-color: #000;
+  --fc-event-border-color: #000;
+  font-family: inherit;
+}
+
+.fc-event {
+  cursor: pointer;
+}

@@ -1,2 +1,10 @@
-dev/
-node_modules/
+node_modules
+.next
+out
+build
+.env
+.env*.local
+.DS_Store
+*.tsbuildinfo
+.vercel
+.env*

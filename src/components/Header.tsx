@@ -1,0 +1,163 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
+
+import { UserMenu } from "@components"
+import { useCart } from "@providers"
+
+const NAV_LINKS = [
+  { href: "/produtos", label: "Produtos" },
+  { href: "/calendario", label: "Calendário" },
+  { href: "/artigos", label: "Artigos" },
+  { href: "/sobre", label: "Sobre" },
+  { href: "/contato", label: "Contato" },
+]
+
+export function Header() {
+  const { totalQuantity } = useCart()
+  const pathname = usePathname()
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setMobileOpen(false)
+      }
+    }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setMobileOpen(false)
+    }
+
+    document.addEventListener("mousedown", handleClickOutside)
+    document.addEventListener("keydown", handleEscape)
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+      document.removeEventListener("keydown", handleEscape)
+    }
+  }, [mobileOpen])
+
+  return (
+    <header
+      ref={headerRef}
+      className="relative border-b border-black/10 bg-neutral-50 px-4 py-4 sm:px-6 lg:px-8"
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setMobileOpen((value) => !value)}
+            aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={mobileOpen}
+            className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:cursor-pointer hover:bg-black/5 md:hidden"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              className="h-5 w-5"
+            >
+              {mobileOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18 18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"
+                />
+              )}
+            </svg>
+          </button>
+          <div className="flex items-baseline gap-6">
+            <Link
+              href="/"
+              className="text-xl font-extrabold text-black whitespace-nowrap"
+            >
+              Brasil Nihon Kiin
+            </Link>
+            <nav className="hidden items-baseline gap-5 md:flex">
+              {NAV_LINKS.map((link) => {
+                const active = pathname === link.href
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`text-base font-medium transition-colors ${
+                      active ? "text-black" : "text-black/55 hover:text-black"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              })}
+            </nav>
+          </div>
+        </div>
+        <div className="flex items-center gap-4">
+          {totalQuantity > 0 && (
+            <Link
+              href="/carrinho"
+              aria-label="Carrinho"
+              className="relative flex h-9 w-9 pt-1 items-center justify-center rounded-full transition-colors hover:bg-black/5"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                className="h-7 w-7"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M2.25 3h1.386c.51 0 .955.343 1.087.836l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.937-4.55 2.36-6.836a1.125 1.125 0 0 0-1.106-1.332H5.106M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                />
+              </svg>
+              <span className="absolute top-0.5 right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[10px] font-medium text-white ring-2 ring-neutral-50">
+                {totalQuantity}
+              </span>
+            </Link>
+          )}
+          <UserMenu />
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <nav className="absolute inset-x-0 top-full z-30 border-b border-black/10 bg-neutral-50 px-4 py-3 md:hidden">
+          <div className="mx-auto flex max-w-6xl flex-col gap-1">
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-black/5 text-black"
+                      : "text-black/70 hover:bg-black/5 hover:text-black"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
+          </div>
+        </nav>
+      )}
+    </header>
+  )
+}

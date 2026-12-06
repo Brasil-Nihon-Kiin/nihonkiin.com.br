@@ -1,0 +1,70 @@
+import { faFacebook, faInstagram } from "@fortawesome/free-brands-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+
+import { cardClasses } from "@styles"
+
+const SOCIAL_LINKS = [
+  {
+    href: "https://www.facebook.com/BrasilNihonKiin",
+    label: "Facebook",
+    icon: faFacebook,
+  },
+  {
+    href: "https://www.instagram.com/nihon_kiin/",
+    label: "Instagram",
+    icon: faInstagram,
+  },
+]
+
+export default function ContactPage() {
+  return (
+    <main className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-black">
+          Contato
+        </h1>
+        <p className="text-sm text-black/55">Fale com a Brasil Nihon Kiin</p>
+      </div>
+
+      <div className={`flex flex-col gap-4 p-5 ${cardClasses}`}>
+        <div>
+          <p className="text-sm font-medium text-black/50">Endereço</p>
+          <p className="text-black/80">
+            Rua Fabrício Vampré, 116 — Vila Mariana
+            <br />
+            São Paulo - SP, 04014-020
+          </p>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-black/50">Telefone</p>
+          <a href="tel:+551155712847" className="text-black/80 hover:underline">
+            (11) 5571-2847
+          </a>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <h2 className="text-xl font-bold tracking-tight text-black">
+          Feedback
+        </h2>
+        <p className="text-black/70">
+          Sugestões, dúvidas ou críticas? Fale com a gente pelas redes sociais:
+        </p>
+        <div className="flex gap-5">
+          {SOCIAL_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-medium text-black hover:underline"
+            >
+              <FontAwesomeIcon icon={link.icon} className="h-4 w-4" />
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </main>
+  )
+}

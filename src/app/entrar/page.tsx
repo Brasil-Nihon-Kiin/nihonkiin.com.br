@@ -11,6 +11,7 @@ import {
   inputClasses,
   labelClasses,
   primaryButtonClasses,
+  secondaryButtonClasses,
 } from "@styles"
 
 export default function LoginPage() {
@@ -68,21 +69,19 @@ export default function LoginPage() {
             required
           />
         </label>
-        <Link
-          href="/esqueci-minha-senha"
-          className="self-end text-sm text-black/70 underline hover:text-black"
-        >
-          Esqueci minha senha
-        </Link>
-        <button type="submit" disabled={loading} className={primaryButtonClasses}>
-          {loading ? "Entrando..." : "Entrar"}
-        </button>
+        <div className="flex items-center justify-between">
+          <Link href="/cadastro" className={secondaryButtonClasses}>
+            Cadastre-se
+          </Link>
+          <button type="submit" disabled={loading} className={primaryButtonClasses}>
+            {loading ? "Entrando..." : "Entrar"}
+          </button>
+        </div>
         {error && <p className={errorTextClasses}>{error}</p>}
       </form>
       <p className="text-center text-sm text-black/70">
-        Não tem conta?{" "}
-        <Link href="/cadastro" className="font-medium text-black underline">
-          Cadastre-se
+        <Link href="/esqueci-minha-senha" className="font-medium text-black underline">
+          Esqueci minha senha
         </Link>
       </p>
     </main>

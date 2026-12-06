@@ -56,7 +56,7 @@ export function ProductForm() {
       </div>
       <p className="-mt-2 text-xs text-black/50">O peso e as medidas são usados para calcular o frete.</p>
       <label className="flex flex-col gap-1.5">
-        <span className={labelClasses}>Link da imagem (opcional)</span>
+        <span className={labelClasses}>Imagem (opcional, envie um arquivo)</span>
         <input ref={imageRef} name="imageUrl" className={inputClasses} />
         <ImagePicker
           label="Enviar imagem"

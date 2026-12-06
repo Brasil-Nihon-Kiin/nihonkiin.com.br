@@ -67,8 +67,10 @@ describe("parseProductForm", () => {
     expect(parseProductForm(form({ ...valid, stockQuantity: "0" })).ok).toBe(true)
   })
 
-  it("only takes http(s) or site-relative image links", () => {
+  it("only takes site-relative image links (the store can't render other hosts)", () => {
     expect(parseProductForm(form({ ...valid, imageUrl: "javascript:alert(1)" })).ok).toBe(false)
+    expect(parseProductForm(form({ ...valid, imageUrl: "https://example.com/a.png" })).ok).toBe(false)
+    expect(parseProductForm(form({ ...valid, imageUrl: "//example.com/a.png" })).ok).toBe(false)
     const local = parseProductForm(form({ ...valid, imageUrl: "/api/images/abc" }))
     expect(local.ok && local.value.imageUrl).toBe("/api/images/abc")
   })

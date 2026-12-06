@@ -34,14 +34,10 @@ function wholeNumber(raw: string, min: number): number | null {
   return value >= min && value <= 1_000_000 ? value : null
 }
 
+// Only images from this site: next/image refuses hosts that aren't configured,
+// which would break the product page.
 function isSafeImage(value: string): boolean {
-  if (value.startsWith("/") && !value.startsWith("//")) return true
-  try {
-    const { protocol } = new URL(value)
-    return protocol === "http:" || protocol === "https:"
-  } catch {
-    return false
-  }
+  return value.startsWith("/") && !value.startsWith("//")
 }
 
 export function parseProductForm(data: FormData): ParsedProduct {

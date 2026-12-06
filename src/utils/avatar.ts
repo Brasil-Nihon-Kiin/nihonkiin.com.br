@@ -4,6 +4,10 @@ import sharp from "sharp"
 
 export const AVATAR_MAX_BYTES = 200 * 1024
 
+// A small file can still decode to billions of pixels; refuse those before
+// they eat the server's memory (sharp's own default is 268 MP).
+const MAX_INPUT_PIXELS = 40_000_000
+
 // Largest edge first; smaller sizes are the fallback for stubborn photos.
 const SIZES = [512, 384, 256, 160]
 const QUALITIES = [85, 70, 55, 40]
@@ -16,7 +20,7 @@ export async function compressAvatar(
   try {
     for (const size of SIZES) {
       for (const quality of QUALITIES) {
-        const data = await sharp(input)
+        const data = await sharp(input, { limitInputPixels: MAX_INPUT_PIXELS })
           .rotate() // honour the camera's orientation
           .resize(size, size, { fit: "cover", withoutEnlargement: false })
           .webp({ quality })
@@ -39,7 +43,7 @@ export async function avatarThumb(
   input: Buffer,
 ): Promise<{ data: Buffer; contentType: "image/webp" } | null> {
   try {
-    const data = await sharp(input)
+    const data = await sharp(input, { limitInputPixels: MAX_INPUT_PIXELS })
       .rotate()
       .resize(AVATAR_THUMB_SIZE, AVATAR_THUMB_SIZE, { fit: "cover" })
       .webp({ quality: 75 })

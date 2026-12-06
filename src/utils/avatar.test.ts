@@ -33,6 +33,16 @@ describe("compressAvatar", () => {
     expect(meta.width).toBeLessThanOrEqual(512)
   })
 
+  it("refuses images with an absurd pixel count (decompression bombs)", async () => {
+    // Small enough to pass the 4 MB upload limit, but 100 megapixels decoded.
+    const bomb = await sharp({ create: { width: 10000, height: 10000, channels: 3, background: "#fff" } })
+      .png({ compressionLevel: 9 })
+      .toBuffer()
+    expect(bomb.length).toBeLessThan(4 * 1024 * 1024)
+    expect(await compressAvatar(bomb)).toBeNull()
+    expect(await avatarThumb(bomb)).toBeNull()
+  })
+
   it("rejects what is not an image", async () => {
     expect(await compressAvatar(Buffer.from("hello world"))).toBeNull()
   })

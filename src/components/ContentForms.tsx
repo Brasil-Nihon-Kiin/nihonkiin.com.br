@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState, useRef, useState } from "react"
+import { Select } from "./Select"
 
 import {
   save_article,
@@ -218,13 +219,18 @@ export function EventForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
           <span className={labelClasses}>Repetir</span>
-          <select name="recurrence" defaultValue={initial.recurrence ?? "none"} className={inputClasses}>
-            <option value="none">Não repete</option>
-            <option value="daily">Todos os dias</option>
-            <option value="weekly">Toda semana</option>
-            <option value="biweekly">A cada duas semanas</option>
-            <option value="monthly">Todo mês (mesmo dia)</option>
-          </select>
+          <Select
+            name="recurrence"
+            placeholder="Não repete"
+            defaultValue={initial.recurrence ?? "none"}
+            options={[
+              { value: "none", label: "Não repete" },
+              { value: "daily", label: "Todos os dias" },
+              { value: "weekly", label: "Toda semana" },
+              { value: "biweekly", label: "A cada duas semanas" },
+              { value: "monthly", label: "Todo mês (mesmo dia)" },
+            ]}
+          />
         </label>
         <label className="flex flex-col gap-1.5">
           <span className={labelClasses}>Repetir até (opcional)</span>
@@ -241,14 +247,13 @@ export function EventForm({
       </label>
       <label className="flex flex-col gap-1.5">
         <span className={labelClasses}>Artigo relacionado</span>
-        <select name="articleId" defaultValue={initial.articleId ?? ""} className={inputClasses}>
-          <option value="">Nenhum</option>
-          {articles.map((article) => (
-            <option key={article.id} value={article.id}>
-              {article.title}
-            </option>
-          ))}
-        </select>
+        <Select
+          name="articleId"
+          clearable
+          placeholder="Nenhum"
+          defaultValue={String(initial.articleId ?? "")}
+          options={articles.map((article) => ({ value: String(article.id), label: article.title }))}
+        />
       </label>
       {state.errorCode && <p className={errorTextClasses}>{EVENT_ERRORS[state.errorCode]}</p>}
       <button type="submit" disabled={pending} className={`self-start ${primaryButtonClasses}`}>

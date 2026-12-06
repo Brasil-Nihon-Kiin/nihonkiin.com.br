@@ -14,6 +14,7 @@ import {
   primaryButtonClasses,
 } from "@styles"
 
+import { Select } from "@components"
 import type { RosterUser } from "./LeagueTable"
 
 const ERRORS: Record<string, string> = {
@@ -73,27 +74,23 @@ export function AddUserForm({
     <form action={action} className={`flex flex-col gap-3 p-4 ${cardClasses}`}>
       <h2 className="text-lg font-bold">Adicionar usuário à divisão</h2>
       <div className="flex flex-wrap gap-3">
-        <select name="divisionId" required defaultValue="" className={`w-auto ${inputClasses}`}>
-          <option value="" disabled>
-            Divisão
-          </option>
-          {divisions.map((division) => (
-            <option key={division.id} value={division.id}>
-              {division.title}
-            </option>
-          ))}
-        </select>
-        <select name="userId" required defaultValue="" className={`flex-1 ${inputClasses}`}>
-          <option value="" disabled>
-            Usuário
-          </option>
-          {allUsers.map((user) => (
-            <option key={user.id} value={user.id}>
-              {user.name}
-              {user.nick ? ` (${user.nick})` : ""}
-            </option>
-          ))}
-        </select>
+        <Select
+          name="divisionId"
+          required
+          placeholder="Divisão"
+          className="w-auto min-w-40"
+          options={divisions.map((division) => ({ value: String(division.id), label: division.title }))}
+        />
+        <Select
+          name="userId"
+          required
+          placeholder="Usuário"
+          className="min-w-48 flex-1"
+          options={allUsers.map((user) => ({
+            value: user.id,
+            label: `${user.name}${user.nick ? ` (${user.nick})` : ""}`,
+          }))}
+        />
         <button type="submit" disabled={pending} className={primaryButtonClasses}>
           {pending ? "Adicionando..." : "Adicionar"}
         </button>
@@ -127,22 +124,14 @@ export function AddGameForm({
 
   const ratingOf = (id: string) => roster.find((user) => user.id === id)?.rating ?? 0
   const userSelect = (name: string, value: string, onChange: (value: string) => void) => (
-    <select
+    <Select
       name={name}
       required
+      placeholder="Selecione"
       value={value}
-      onChange={(event) => onChange(event.target.value)}
-      className={inputClasses}
-    >
-      <option value="" disabled>
-        Selecione
-      </option>
-      {roster.map((user) => (
-        <option key={user.id} value={user.id}>
-          {user.name}
-        </option>
-      ))}
-    </select>
+      onChange={onChange}
+      options={roster.map((user) => ({ value: user.id, label: user.name }))}
+    />
   )
 
   return (

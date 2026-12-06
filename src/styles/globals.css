@@ -1,12 +1,52 @@
 @import "tailwindcss";
 
+/* Dark theme.
+ *
+ * The components are written with the light palette (text-black, bg-white,
+ * border-black/10...). Instead of duplicating every class with a dark: variant,
+ * the dark theme remaps those palette variables, so "black" becomes the
+ * foreground colour and "white" the card colour. Anything that still needs an
+ * explicit variant can use dark:. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+
+  --color-black: #ededed; /* foreground */
+  --color-white: #171717; /* cards, inputs */
+  --color-neutral-50: #0a0a0a; /* page and header background */
+  --color-neutral-100: #262626;
+  --color-neutral-600: #a3a3a3;
+  --color-neutral-800: #d4d4d4; /* hover of the (now light) primary button */
+  --color-gray-500: #a3a3a3;
+  --color-gray-600: #b4b4b4;
+  --color-gray-700: #d4d4d4;
+
+  /* Status colours: light tints become dark tints, dark text becomes light. */
+  --color-emerald-50: #052e22;
+  --color-emerald-700: #6ee7b7;
+  --color-green-600: #4ade80;
+  --color-green-700: #4ade80;
+  --color-red-50: #3b1212;
+  --color-red-100: #4a1616;
+  --color-red-300: #7f1d1d;
+  --color-red-500: #f87171;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-amber-50: #3a2a08;
+  --color-amber-700: #fcd34d;
+  --color-blue-50: #0c2340;
+  --color-blue-700: #93c5fd;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 ::selection {
-  background-color: black;
-  color: white;
+  background-color: var(--color-black);
+  color: var(--color-white);
 }
 
 .fc {
@@ -21,6 +61,23 @@ html {
   --fc-event-bg-color: #000;
   --fc-event-border-color: #000;
   font-family: inherit;
+}
+
+.dark .fc {
+  --fc-border-color: rgba(255, 255, 255, 0.15);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: rgba(255, 255, 255, 0.06);
+  --fc-button-bg-color: #ededed;
+  --fc-button-border-color: #ededed;
+  --fc-button-text-color: #0a0a0a;
+  --fc-button-hover-bg-color: #d4d4d4;
+  --fc-button-hover-border-color: #d4d4d4;
+  --fc-button-active-bg-color: #bdbdbd;
+  --fc-button-active-border-color: #bdbdbd;
+  --fc-today-bg-color: rgba(255, 255, 255, 0.08);
+  --fc-event-bg-color: #ededed;
+  --fc-event-border-color: #ededed;
+  --fc-event-text-color: #0a0a0a;
 }
 
 .fc-event {

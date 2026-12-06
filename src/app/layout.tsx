@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { SessionProvider } from "next-auth/react"
+import { ThemeProvider } from "next-themes"
 
 import { WithReactChildren } from "@types"
 
@@ -15,19 +16,22 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: WithReactChildren) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-neutral-50 text-black">
-        <SessionProvider>
-          <CartProvider>
-            <Header />
-            <div className="mx-auto w-full max-w-3xl px-8 pt-8 pb-16 sm:px-6 lg:px-8">
-              {children}
-            </div>
-            <Footer />
-          </CartProvider>
-        </SessionProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <SessionProvider>
+            <CartProvider>
+              <Header />
+              <div className="mx-auto w-full max-w-3xl px-8 pt-8 pb-16 sm:px-6 lg:px-8">
+                {children}
+              </div>
+              <Footer />
+            </CartProvider>
+          </SessionProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

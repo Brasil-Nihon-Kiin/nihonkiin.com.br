@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
-import { UserMenu } from "@components"
+import { ThemeToggle, UserMenu } from "@components"
 import { useCart } from "@providers"
 
 // A loja está escondida por enquanto: vira true para mostrar o link
@@ -136,6 +136,7 @@ export function Header() {
               </span>
             </Link>
           )}
+          <ThemeToggle />
           <UserMenu />
         </div>
       </div>

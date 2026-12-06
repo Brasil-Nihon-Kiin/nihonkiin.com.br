@@ -58,6 +58,11 @@ const pt = {
   "login.error": "E-mail ou senha inválidos",
   "login.forgot": "Esqueci minha senha",
 
+  "meta.site": "Associação de Go (baduk, weiqi) em São Paulo: aulas, encontros mensais, torneios e a comunidade brasileira de Go.",
+  "meta.about": "A história da Brasil Nihon Kiin, fundada em 1989 pelo 9º dan Iwamoto Kaoru, e como falar com a gente em São Paulo.",
+  "meta.calendar": "Próximos torneios, encontros e eventos da Brasil Nihon Kiin.",
+  "meta.articles": "Notícias e novidades da Brasil Nihon Kiin e da comunidade de Go.",
+
   "comments.title": "Comentários",
   "comments.signIn": "Entre na sua conta para comentar.",
   "comments.needUsername": "Defina um nome de usuário na sua conta para comentar.",
@@ -137,6 +142,11 @@ const es: Messages = {
   "login.error": "Correo o contraseña inválidos",
   "login.forgot": "Olvidé mi contraseña",
 
+  "meta.site": "Asociación de Go (baduk, weiqi) en São Paulo: clases, encuentros mensuales, torneos y la comunidad brasileña de Go.",
+  "meta.about": "La historia de Brasil Nihon Kiin, fundada en 1989 por el 9º dan Iwamoto Kaoru, y cómo contactarnos en São Paulo.",
+  "meta.calendar": "Próximos torneos, encuentros y eventos de Brasil Nihon Kiin.",
+  "meta.articles": "Noticias y novedades de Brasil Nihon Kiin y de la comunidad de Go.",
+
   "comments.title": "Comentarios",
   "comments.signIn": "Inicia sesión para comentar.",
   "comments.needUsername": "Define un nombre de usuario en tu cuenta para comentar.",
@@ -212,6 +222,11 @@ const en: Messages = {
   "login.submitting": "Signing in...",
   "login.error": "Invalid e-mail or password",
   "login.forgot": "Forgot my password",
+
+  "meta.site": "Go (baduk, weiqi) association in São Paulo: classes, monthly meetups, tournaments and Brazil's Go community.",
+  "meta.about": "The story of Brasil Nihon Kiin, founded in 1989 by 9-dan Iwamoto Kaoru, and how to reach us in São Paulo.",
+  "meta.calendar": "Upcoming Brasil Nihon Kiin tournaments, meetups and events.",
+  "meta.articles": "News and updates from Brasil Nihon Kiin and the Go community.",
 
   "comments.title": "Comments",
   "comments.signIn": "Sign in to comment.",

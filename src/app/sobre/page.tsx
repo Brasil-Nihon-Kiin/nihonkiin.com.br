@@ -1,6 +1,15 @@
 import Image from "next/image"
 
+import type { Metadata } from "next"
+
+import { getT } from "@i18n/server"
 import { ContactSection } from "@components/ContactSection"
+import { pageMetadata } from "@server/metadata"
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return pageMetadata(t("nav.about"), t("meta.about"))
+}
 
 export default function AboutPage() {
   return (

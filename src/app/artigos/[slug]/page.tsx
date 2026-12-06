@@ -5,7 +5,11 @@ import { articlesTable, db } from "@db"
 
 import { getT } from "@i18n/server"
 import { getContentEditor } from "@actions/content/auth"
+import type { Metadata } from "next"
+
 import { toggle_article_draft } from "@actions"
+import { pageMetadata } from "@server/metadata"
+import { describeArticle } from "@utils"
 import { getArticleComments } from "@actions/comments/get_article_comments"
 import { getCurrentUser } from "@server/auth/session"
 import { ArticleComments, ArticleMarkdown, ArticleViewTracker } from "@components"
@@ -13,6 +17,24 @@ import Link from "next/link"
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const { slug } = await params
+  const [article] = await db.select().from(articlesTable).where(eq(articlesTable.slug, slug))
+  // Drafts and unknown articles get no title or description of their own.
+  if (!article || article.draft) return {}
+
+  return {
+    ...pageMetadata(article.title, describeArticle(article.excerpt, article.content)),
+    openGraph: {
+      title: article.title,
+      description: describeArticle(article.excerpt, article.content),
+      type: "article",
+      publishedTime: article.publishedAt.toISOString(),
+      authors: [article.author],
+    },
+  }
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {

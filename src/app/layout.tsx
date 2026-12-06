@@ -4,7 +4,8 @@ import { ThemeProvider } from "next-themes"
 
 import { LocaleProvider } from "@i18n/client"
 import { INTL_LOCALE } from "@i18n/messages"
-import { getLocale } from "@i18n/server"
+import { getLocale, getT } from "@i18n/server"
+import { siteUrl } from "@utils"
 import { getCurrentAdmin } from "@server/auth/session"
 import { WithReactChildren } from "@types"
 
@@ -12,9 +13,22 @@ import { Footer, Header } from "@components"
 import { CartProvider } from "@providers"
 import { geistSans, geistMono } from "@styles"
 
-export const metadata: Metadata = {
-  title: "Brasil Nihon Kiin",
-  description: "Associação e loja de Go (Baduk) no Brasil",
+export async function generateMetadata(): Promise<Metadata> {
+  const { t, intlLocale } = await getT()
+  return {
+    // Absolute URLs for the preview images come from this base.
+    metadataBase: new URL(siteUrl()),
+    title: { default: "Brasil Nihon Kiin", template: "%s | Brasil Nihon Kiin" },
+    description: t("meta.site"),
+    openGraph: {
+      siteName: "Brasil Nihon Kiin",
+      title: "Brasil Nihon Kiin",
+      description: t("meta.site"),
+      type: "website",
+      locale: intlLocale.replace("-", "_"),
+    },
+    twitter: { card: "summary_large_image" },
+  }
 }
 
 export default async function RootLayout({ children }: WithReactChildren) {

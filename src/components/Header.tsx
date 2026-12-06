@@ -99,7 +99,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
                 alt=""
                 width={242}
                 height={309}
-                className="h-12 w-auto dark:invert"
+                className="h-14 w-auto dark:invert"
               />
               <span className="hidden text-xl font-extrabold text-black lg:inline">
                 Brasil Nihon Kiin

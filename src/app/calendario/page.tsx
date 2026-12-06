@@ -3,10 +3,18 @@ import Link from "next/link"
 
 import { articlesTable, db, eventsTable } from "@db"
 
+import type { Metadata } from "next"
+
 import { getT } from "@i18n/server"
+import { pageMetadata } from "@server/metadata"
 import { getContentEditor } from "@actions/content/auth"
 import { AddButton, EventCalendar } from "@components"
 import { cardClasses } from "@styles"
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return pageMetadata(t("calendar.title"), t("meta.calendar"))
+}
 
 export default async function CalendarPage() {
   const editor = await getContentEditor()

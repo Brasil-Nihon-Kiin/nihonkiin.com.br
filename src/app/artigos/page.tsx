@@ -3,10 +3,18 @@ import Link from "next/link"
 
 import { articlesTable, db } from "@db"
 
+import type { Metadata } from "next"
+
 import { getT } from "@i18n/server"
+import { pageMetadata } from "@server/metadata"
 import { getContentEditor } from "@actions/content/auth"
 import { AddButton } from "@components"
 import { cardClasses } from "@styles"
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT()
+  return pageMetadata(t("articles.title"), t("meta.articles"))
+}
 
 export default async function ArticlesPage() {
   const editor = await getContentEditor()

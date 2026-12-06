@@ -190,6 +190,8 @@ export const articlesTable = pgTable("articles", {
   content: text().notNull(),
   coverImageUrl: text(),
   author: text().notNull().default("Brasil Nihon Kiin"),
+  // Drafts are visible to admins only.
+  draft: boolean().notNull().default(false),
   views: integer().notNull().default(0),
   publishedAt: timestamp().notNull().defaultNow(),
 })

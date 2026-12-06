@@ -5,6 +5,7 @@ import { articlesTable, db } from "@db"
 
 import { getT } from "@i18n/server"
 import { getContentEditor } from "@actions/content/auth"
+import { toggle_article_draft } from "@actions"
 import { getArticleComments } from "@actions/comments/get_article_comments"
 import { getCurrentUser } from "@server/auth/session"
 import { ArticleComments, ArticleMarkdown, ArticleViewTracker } from "@components"
@@ -25,6 +26,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound()
 
   const editor = await getContentEditor()
+  // A draft doesn't exist for anyone but admins.
+  if (article.draft && !editor) notFound()
   const viewer = await getCurrentUser()
   const comments = await getArticleComments(article.id, viewer?.id)
   const { t, intlLocale } = await getT()
@@ -36,12 +39,28 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <ArticleViewTracker slug={article.slug} />
 
       {editor && (
-        <Link
-          href={`/artigos/${article.slug}/editar`}
-          className="self-start text-sm font-medium text-black/70 underline hover:text-black"
-        >
-          Editar artigo
-        </Link>
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          {article.draft && (
+            <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
+              Rascunho: só administradores veem este artigo
+            </span>
+          )}
+          <Link
+            href={`/artigos/${article.slug}/editar`}
+            className="font-medium text-black/70 underline hover:text-black"
+          >
+            Editar artigo
+          </Link>
+          <form action={toggle_article_draft}>
+            <input type="hidden" name="id" value={article.id} />
+            <button
+              type="submit"
+              className="cursor-pointer rounded-lg border border-black/15 bg-white px-3 py-1 font-medium text-black transition hover:bg-black/5"
+            >
+              {article.draft ? "Publicar" : "Passar para rascunho"}
+            </button>
+          </form>
+        </div>
       )}
 
       <div className="flex flex-col gap-4">

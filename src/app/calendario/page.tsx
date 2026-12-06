@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm"
+import { and, asc, eq } from "drizzle-orm"
 import Link from "next/link"
 
 import { articlesTable, db, eventsTable } from "@db"
@@ -25,7 +25,10 @@ export default async function CalendarPage() {
       articleSlug: articlesTable.slug,
     })
     .from(eventsTable)
-    .leftJoin(articlesTable, eq(eventsTable.articleId, articlesTable.id))
+    .leftJoin(
+      articlesTable,
+      and(eq(eventsTable.articleId, articlesTable.id), eq(articlesTable.draft, false)),
+    )
     .orderBy(asc(eventsTable.startsAt))
 
   const events = rows.map((row) => ({

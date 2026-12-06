@@ -1,4 +1,4 @@
-import { asc, desc, eq, gte } from "drizzle-orm"
+import { and, asc, desc, eq, gte } from "drizzle-orm"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -36,7 +36,10 @@ export default async function LandingPage() {
       articleSlug: articlesTable.slug,
     })
     .from(eventsTable)
-    .leftJoin(articlesTable, eq(eventsTable.articleId, articlesTable.id))
+    .leftJoin(
+      articlesTable,
+      and(eq(eventsTable.articleId, articlesTable.id), eq(articlesTable.draft, false)),
+    )
     .where(gte(eventsTable.startsAt, new Date()))
     .orderBy(asc(eventsTable.startsAt))
     .limit(3)
@@ -44,6 +47,7 @@ export default async function LandingPage() {
   const latestArticles = await db
     .select()
     .from(articlesTable)
+    .where(eq(articlesTable.draft, false))
     .orderBy(desc(articlesTable.publishedAt))
     .limit(3)
 

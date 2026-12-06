@@ -1,4 +1,4 @@
-import { desc } from "drizzle-orm"
+import { desc, eq } from "drizzle-orm"
 import Link from "next/link"
 
 import { articlesTable, db } from "@db"
@@ -13,9 +13,11 @@ export default async function ArticlesPage() {
   const { t, intlLocale } = await getT()
   const dateFormatter = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long" })
   const viewsFormatter = new Intl.NumberFormat(intlLocale)
+  // Drafts are only listed for admins.
   const articles = await db
     .select()
     .from(articlesTable)
+    .where(editor ? undefined : eq(articlesTable.draft, false))
     .orderBy(desc(articlesTable.publishedAt))
 
   return (
@@ -44,6 +46,11 @@ export default async function ArticlesPage() {
               >
                 <h2 className="line-clamp-2 text-lg font-semibold text-black">
                   {article.title}
+                  {article.draft && (
+                    <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 align-middle text-xs font-medium text-amber-800">
+                      Rascunho
+                    </span>
+                  )}
                 </h2>
                 <div className="flex flex-col gap-0.5 text-sm text-gray-700">
                   <p className="font-semibold">

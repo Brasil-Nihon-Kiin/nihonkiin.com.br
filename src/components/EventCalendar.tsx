@@ -35,6 +35,22 @@ const timeFormatter = new Intl.DateTimeFormat("pt-BR", {
 
 const MOBILE_MEDIA_QUERY = "(max-width: 639px)"
 
+// FullCalendar writes month names in lowercase; capitalize the first letter.
+function titleFor(
+  arg: { date: { marker: Date }; start: { marker: Date }; end?: { marker: Date } },
+  code: string,
+) {
+  const spanDays = arg.end ? (arg.end.marker.getTime() - arg.start.marker.getTime()) / 86_400_000 : 0
+  const text =
+    spanDays > 10 || !arg.end
+      ? new Intl.DateTimeFormat(code, { month: "long", year: "numeric", timeZone: "UTC" }).format(arg.date.marker)
+      : new Intl.DateTimeFormat(code, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).formatRange(
+          arg.start.marker,
+          new Date(arg.end.marker.getTime() - 1),
+        )
+  return text.charAt(0).toLocaleUpperCase(code) + text.slice(1)
+}
+
 export function EventCalendar({ events, locale = "pt" }: EventCalendarProps) {
   const router = useRouter()
   const calendarRef = useRef<FullCalendar>(null)
@@ -67,6 +83,7 @@ export function EventCalendar({ events, locale = "pt" }: EventCalendarProps) {
         right: "dayGridMonth,dayGridWeek,listMonth today prev,next",
       }}
       initialView="dayGridMonth"
+      titleFormat={(arg) => titleFor(arg, CALENDAR_LOCALES[locale].code)}
       locale={CALENDAR_LOCALES[locale]}
       height="auto"
       events={events}

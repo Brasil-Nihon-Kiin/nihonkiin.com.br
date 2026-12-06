@@ -112,7 +112,7 @@ select {
    border is pushed out of sight) and a checkerboard of two day colors. */
 .fc .fc-view-harness {
   border: 1px solid var(--fc-border-color);
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 .fc .fc-scrollgrid {
@@ -133,12 +133,23 @@ select {
   text-transform: uppercase;
 }
 
-/* Narrow screens: the title gets its own row above the buttons. */
+/* The title keeps its own row; the buttons wrap tidily below it. */
+.fc .fc-toolbar {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.fc .fc-toolbar-title {
+  white-space: nowrap;
+}
+.fc .fc-toolbar-chunk:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.fc .fc-toolbar-chunk > * {
+  margin: 0 !important;
+}
 @media (max-width: 639px) {
-  .fc .fc-toolbar {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
   .fc .fc-toolbar-chunk:first-child {
     flex-basis: 100%;
   }

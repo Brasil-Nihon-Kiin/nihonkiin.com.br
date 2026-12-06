@@ -1,16 +1,17 @@
-import { and, asc, desc, eq, gte } from "drizzle-orm"
+import { desc, eq } from "drizzle-orm"
 import Image from "next/image"
 import Link from "next/link"
 
-import { articlesTable, db, eventsTable, productsTable } from "@db"
+import { articlesTable, db, productsTable } from "@db"
 
 import { getT } from "@i18n/server"
-import { ProductCard } from "@components"
+import { EventCalendar, ProductCard } from "@components"
+import { loadCalendarOccurrences } from "@server/calendar"
 import { STORE_VISIBLE } from "../config"
 import { cardClasses, secondaryButtonClasses } from "@styles"
 
 export default async function LandingPage() {
-  const { t, intlLocale } = await getT()
+  const { t, intlLocale, locale } = await getT()
   const eventDateFormatter = new Intl.DateTimeFormat(intlLocale, {
     dateStyle: "long",
     timeStyle: "short",
@@ -27,22 +28,14 @@ export default async function LandingPage() {
         .limit(4)
     : []
 
-  const upcomingEventRows = await db
-    .select({
-      id: eventsTable.id,
-      title: eventsTable.title,
-      location: eventsTable.location,
-      startsAt: eventsTable.startsAt,
-      articleSlug: articlesTable.slug,
-    })
-    .from(eventsTable)
-    .leftJoin(
-      articlesTable,
-      and(eq(eventsTable.articleId, articlesTable.id), eq(articlesTable.draft, false)),
-    )
-    .where(gte(eventsTable.startsAt, new Date()))
-    .orderBy(asc(eventsTable.startsAt))
-    .limit(3)
+  const { upcoming, calendarEvents } = await loadCalendarOccurrences()
+  const upcomingEventRows = upcoming.slice(0, 3).map((o) => ({
+    id: `${o.id}-${o.start.getTime()}`,
+    title: o.title,
+    location: o.location,
+    startsAt: o.start,
+    articleSlug: o.articleSlug,
+  }))
 
   const latestArticles = await db
     .select()
@@ -94,8 +87,11 @@ export default async function LandingPage() {
             </p>
           </div>
         </div>
+        <div className={`p-4 ${cardClasses}`}>
+          <EventCalendar events={calendarEvents} locale={locale} />
+        </div>
         {upcomingEventRows.length === 0 ? (
-          <p className="text-black/60">{t("home.noEvents")}</p>
+          <p className="ml-2 text-black/60">{t("home.noEvents")}</p>
         ) : (
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {upcomingEventRows.map((event) => {

@@ -39,6 +39,8 @@ export default async function EditEventPage({
           startsAt: toSaoPauloInput(event.startsAt),
           endsAt: toSaoPauloInput(event.endsAt),
           articleId: event.articleId,
+          recurrence: event.recurrence,
+          recurrenceUntil: toSaoPauloInput(event.recurrenceUntil).slice(0, 10),
         }}
       />
       <form action={delete_event} className="border-t border-black/10 pt-4">

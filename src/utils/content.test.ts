@@ -84,6 +84,33 @@ describe("parseEventForm", () => {
     expect(parsed.value.slug).toBe("encontro-mensal-2026-12-20")
   })
 
+  it("doesn't repeat by default", () => {
+    expect(parseEventForm(form(base))).toMatchObject({
+      ok: true,
+      value: { recurrence: "none", recurrenceUntil: null },
+    })
+  })
+
+  it("reads the repetition and its last day (end of that day, São Paulo time)", () => {
+    const parsed = parseEventForm(form({ ...base, recurrence: "weekly", recurrenceUntil: "2027-03-01" }))
+    expect(parsed).toMatchObject({ ok: true, value: { recurrence: "weekly" } })
+    if (!parsed.ok) return
+    expect(parsed.value.recurrenceUntil?.toISOString()).toBe("2027-03-02T02:59:00.000Z")
+  })
+
+  it("ignores the end date when the event doesn't repeat", () => {
+    expect(parseEventForm(form({ ...base, recurrenceUntil: "2027-03-01" }))).toMatchObject({
+      ok: true,
+      value: { recurrence: "none", recurrenceUntil: null },
+    })
+  })
+
+  it("rejects an unknown repetition or a last day before the start", () => {
+    expect(parseEventForm(form({ ...base, recurrence: "hourly" })).ok).toBe(false)
+    expect(parseEventForm(form({ ...base, recurrence: "weekly", recurrenceUntil: "2026-12-01" })).ok).toBe(false)
+    expect(parseEventForm(form({ ...base, recurrence: "weekly", recurrenceUntil: "amanhã" })).ok).toBe(false)
+  })
+
   it("makes end and article optional", () => {
     expect(parseEventForm(form(base))).toMatchObject({
       ok: true,

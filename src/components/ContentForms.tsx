@@ -182,6 +182,8 @@ export type EventFormValues = {
   startsAt?: string
   endsAt?: string
   articleId?: number | null
+  recurrence?: string
+  recurrenceUntil?: string
 }
 
 export function EventForm({
@@ -211,6 +213,22 @@ export function EventForm({
         <label className="flex flex-col gap-1.5">
           <span className={labelClasses}>Fim (opcional)</span>
           <input name="endsAt" type="datetime-local" defaultValue={initial.endsAt} className={inputClasses} />
+        </label>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-1.5">
+          <span className={labelClasses}>Repetir</span>
+          <select name="recurrence" defaultValue={initial.recurrence ?? "none"} className={inputClasses}>
+            <option value="none">Não repete</option>
+            <option value="daily">Todos os dias</option>
+            <option value="weekly">Toda semana</option>
+            <option value="biweekly">A cada duas semanas</option>
+            <option value="monthly">Todo mês (mesmo dia)</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className={labelClasses}>Repetir até (opcional)</span>
+          <input name="recurrenceUntil" type="date" defaultValue={initial.recurrenceUntil} className={inputClasses} />
         </label>
       </div>
       <label className="flex flex-col gap-1.5">

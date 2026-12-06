@@ -5,8 +5,10 @@ import { articlesTable, db, eventsTable } from "@db"
 
 import type { Metadata } from "next"
 
+import type { MessageKey } from "@i18n/messages"
 import { getT } from "@i18n/server"
 import { pageMetadata } from "@server/metadata"
+import { loadCalendarOccurrences } from "@server/calendar"
 import { getContentEditor } from "@actions/content/auth"
 import { AddButton, EventCalendar } from "@components"
 import { cardClasses } from "@styles"
@@ -30,6 +32,7 @@ export default async function CalendarPage() {
       location: eventsTable.location,
       startsAt: eventsTable.startsAt,
       endsAt: eventsTable.endsAt,
+      recurrence: eventsTable.recurrence,
       articleSlug: articlesTable.slug,
     })
     .from(eventsTable)
@@ -39,14 +42,7 @@ export default async function CalendarPage() {
     )
     .orderBy(asc(eventsTable.startsAt))
 
-  const events = rows.map((row) => ({
-    id: String(row.id),
-    title: row.title,
-    location: row.location,
-    start: row.startsAt.toISOString(),
-    end: row.endsAt ? row.endsAt.toISOString() : undefined,
-    articleSlug: row.articleSlug,
-  }))
+  const { calendarEvents: events } = await loadCalendarOccurrences()
 
   const eventsDescending = [...rows].sort(
     (a, b) => b.startsAt.getTime() - a.startsAt.getTime(),
@@ -84,6 +80,11 @@ export default async function CalendarPage() {
                 <p className="font-medium text-black">{event.title}</p>
                 {event.location && (
                   <p className="text-sm text-black/60">{event.location}</p>
+                )}
+                {event.recurrence !== "none" && (
+                  <p className="text-xs text-black/50">
+                    {t(`calendar.repeats.${event.recurrence}` as MessageKey)}
+                  </p>
                 )}
               </>
             )

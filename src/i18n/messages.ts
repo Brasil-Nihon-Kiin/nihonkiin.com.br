@@ -33,6 +33,10 @@ const pt = {
   "calendar.title": "Calendário",
   "calendar.subtitle": "Próximos eventos e encontros da Brasil Nihon Kiin",
   "calendar.all": "Todos os eventos",
+  "calendar.repeats.daily": "Todos os dias",
+  "calendar.repeats.weekly": "Toda semana",
+  "calendar.repeats.biweekly": "A cada duas semanas",
+  "calendar.repeats.monthly": "Todo mês",
 
   "articles.title": "Artigos",
   "articles.subtitle": "Notícias e novidades da Brasil Nihon Kiin",
@@ -117,6 +121,10 @@ const es: Messages = {
   "calendar.title": "Calendario",
   "calendar.subtitle": "Próximos eventos y encuentros de Brasil Nihon Kiin",
   "calendar.all": "Todos los eventos",
+  "calendar.repeats.daily": "Todos los días",
+  "calendar.repeats.weekly": "Cada semana",
+  "calendar.repeats.biweekly": "Cada dos semanas",
+  "calendar.repeats.monthly": "Cada mes",
 
   "articles.title": "Artículos",
   "articles.subtitle": "Noticias y novedades de Brasil Nihon Kiin",
@@ -198,6 +206,10 @@ const en: Messages = {
   "calendar.title": "Calendar",
   "calendar.subtitle": "Upcoming Brasil Nihon Kiin events and meetups",
   "calendar.all": "All events",
+  "calendar.repeats.daily": "Every day",
+  "calendar.repeats.weekly": "Every week",
+  "calendar.repeats.biweekly": "Every two weeks",
+  "calendar.repeats.monthly": "Every month",
 
   "articles.title": "Articles",
   "articles.subtitle": "News and updates from Brasil Nihon Kiin",

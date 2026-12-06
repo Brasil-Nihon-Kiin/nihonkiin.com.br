@@ -15,9 +15,22 @@ export function UserMenu() {
     return (
       <Link
         href="/entrar"
-        className="inline-flex items-center justify-center rounded-lg border border-black/15 bg-white px-2.5 py-1 text-sm font-medium text-gray-600 transition hover:bg-black/5"
+        aria-label={t("header.signIn")}
+        title={t("header.signIn")}
+        className="flex h-9 w-9 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5"
       >
-        {t("header.signIn")}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinejoin="round"
+          className="h-5 w-5"
+        >
+          <circle cx="12" cy="8" r="3.75" />
+          <path d="M4.5 20.25a7.5 7.5 0 0 1 15 0Z" />
+        </svg>
       </Link>
     )
   }
@@ -29,9 +42,11 @@ export function UserMenu() {
     <Link
       href="/conta"
       aria-label={t("header.account")}
-      className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-base font-medium text-white transition hover:opacity-90"
+      className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-black/5"
     >
-      {initial}
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black text-sm font-medium text-white">
+        {initial}
+      </span>
     </Link>
   )
 }

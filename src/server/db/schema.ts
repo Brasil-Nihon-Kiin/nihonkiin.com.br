@@ -248,6 +248,10 @@ export const eventsTable = pgTable("events", {
   endsAt: timestamp(),
   // Optional: an event can point readers to a related article for more detail.
   articleId: integer().references(() => articlesTable.id),
+  // "none" | "daily" | "weekly" | "biweekly" | "monthly" (see @utils/recurrence);
+  // the series runs until recurrenceUntil, or indefinitely when that is null.
+  recurrence: text().notNull().default("none"),
+  recurrenceUntil: timestamp(),
   createdAt: timestamp().notNull().defaultNow(),
 })
 

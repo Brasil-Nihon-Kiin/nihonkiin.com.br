@@ -22,12 +22,11 @@ export async function ContactSection() {
 
   return (
     <section className="flex flex-col gap-4">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-black">{t("contact.title")}</h1>
-        <p className="text-sm text-black/55">{t("contact.subtitle")}</p>
-      </div>
-
       <div className={`flex flex-col gap-4 p-5 ${cardClasses}`}>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-black">{t("contact.title")}</h1>
+          <p className="text-sm text-black/55">{t("contact.subtitle")}</p>
+        </div>
         <div>
           <p className="text-sm font-medium text-black/50">{t("contact.address")}</p>
           <p className="text-black/80">
@@ -50,26 +49,28 @@ export async function ContactSection() {
         />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <h2 className="text-xl font-bold tracking-tight text-black">{t("contact.suggestions")}</h2>
-        <p className="text-black/70">{t("contact.suggestionsText")}</p>
-        <div className={`p-5 ${cardClasses}`}>
-          <SuggestionForm />
+      <div className={`flex flex-col gap-3 p-5 ${cardClasses}`}>
+        <div>
+          <h2 className="text-xl font-bold tracking-tight text-black">{t("contact.suggestions")}</h2>
+          <p className="text-sm text-black/55">{t("contact.suggestionsText")}</p>
         </div>
-        <p className="mt-2 text-black/70">{t("contact.social")}</p>
-        <div className="flex gap-5">
-          {SOCIAL_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-medium text-black hover:underline"
-            >
-              <FontAwesomeIcon icon={link.icon} className="h-4 w-4" />
-              {link.label}
-            </a>
-          ))}
+        <SuggestionForm />
+        <div className="flex flex-col gap-2 border-t border-black/10 pt-4">
+          <p className="text-sm text-black/55">{t("contact.social")}</p>
+          <div className="flex gap-5">
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-medium text-black hover:underline"
+              >
+                <FontAwesomeIcon icon={link.icon} className="h-4 w-4" />
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

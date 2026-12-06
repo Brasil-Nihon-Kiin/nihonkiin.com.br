@@ -14,9 +14,9 @@ export async function TeamSection() {
   const { t } = await getT()
 
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-bold tracking-tight text-black">{t("team.title")}</h2>
-      <ul className={`divide-y divide-black/10 ${cardClasses}`}>
+    <section className={cardClasses}>
+      <h2 className="px-5 pt-5 text-xl font-bold tracking-tight text-black">{t("team.title")}</h2>
+      <ul className="mt-3 divide-y divide-black/10 border-t border-black/10">
         {TEAM.map((person) => (
           <li key={person.name} className="flex flex-col px-5 py-3">
             <span className="font-semibold text-black">{person.name}</span>

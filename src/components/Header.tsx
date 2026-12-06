@@ -5,11 +5,8 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
 import { ThemeToggle, UserMenu } from "@components"
+import { STORE_VISIBLE } from "../config"
 import { useCart } from "@providers"
-
-// A loja está escondida por enquanto: vira true para mostrar o link
-// "Produtos" e o ícone do carrinho de volta.
-const STORE_VISIBLE = false
 
 const NAV_LINKS = [
   ...(STORE_VISIBLE ? [{ href: "/produtos", label: "Produtos" }] : []),

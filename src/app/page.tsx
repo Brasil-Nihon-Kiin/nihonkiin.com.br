@@ -5,6 +5,7 @@ import Link from "next/link"
 import { articlesTable, db, eventsTable, productsTable } from "@db"
 
 import { ProductCard } from "@components"
+import { STORE_VISIBLE } from "../config"
 import { cardClasses, secondaryButtonClasses } from "@styles"
 
 const eventDateFormatter = new Intl.DateTimeFormat("pt-BR", {
@@ -16,11 +17,13 @@ const articleDateFormatter = new Intl.DateTimeFormat("pt-BR", {
 })
 
 export default async function LandingPage() {
-  const featuredProducts = await db
-    .select()
-    .from(productsTable)
-    .where(eq(productsTable.active, true))
-    .limit(4)
+  const featuredProducts = STORE_VISIBLE
+    ? await db
+        .select()
+        .from(productsTable)
+        .where(eq(productsTable.active, true))
+        .limit(4)
+    : []
 
   const upcomingEventRows = await db
     .select({
@@ -173,33 +176,35 @@ export default async function LandingPage() {
         )}
       </section>
 
-      <section className="flex flex-col gap-4">
-        <div className="flex items-end justify-between gap-4">
-          <div className="ml-2">
-            <Link href="/produtos">
-              <h2 className="text-2xl font-bold tracking-tight text-black">
-                Produtos
-              </h2>
-            </Link>
-            <p className="text-sm text-black/55">
-              Kits de Go para todos os níveis
-            </p>
+      {STORE_VISIBLE && (
+        <section className="flex flex-col gap-4">
+          <div className="flex items-end justify-between gap-4">
+            <div className="ml-2">
+              <Link href="/produtos">
+                <h2 className="text-2xl font-bold tracking-tight text-black">
+                  Produtos
+                </h2>
+              </Link>
+              <p className="text-sm text-black/55">
+                Kits de Go para todos os níveis
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,12.5rem)] justify-center gap-5">
-          {featuredProducts.map((product) => (
-            <ProductCard
-              key={product.slug}
-              id={product.id}
-              slug={product.slug}
-              name={product.name}
-              description={product.description}
-              priceCents={product.priceCents}
-              imageUrl={product.imageUrl ?? "/placeholder.png"}
-            />
-          ))}
-        </div>
-      </section>
+          <div className="grid grid-cols-[repeat(auto-fit,12.5rem)] justify-center gap-5">
+            {featuredProducts.map((product) => (
+              <ProductCard
+                key={product.slug}
+                id={product.id}
+                slug={product.slug}
+                name={product.name}
+                description={product.description}
+                priceCents={product.priceCents}
+                imageUrl={product.imageUrl ?? "/placeholder.png"}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   )
 }

@@ -2,6 +2,8 @@ import { and, desc, eq, isNull } from "drizzle-orm"
 
 import { db, passwordResetTokensTable, usersTable } from "@db"
 
+import { siteUrl } from "@utils/siteUrl"
+
 import { hashPassword } from "./password"
 import {
   generateResetToken,
@@ -13,8 +15,7 @@ import {
 const THROTTLE_MS = 60 * 1000
 
 export function resetLink(token: string): string {
-  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000"
-  return `${base.replace(/\/$/, "")}/redefinir-senha/${token}`
+  return `${siteUrl()}/redefinir-senha/${token}`
 }
 
 // Creates a fresh token for the user and invalidates the older ones.

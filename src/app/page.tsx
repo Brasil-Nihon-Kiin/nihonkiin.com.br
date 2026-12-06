@@ -4,19 +4,21 @@ import Link from "next/link"
 
 import { articlesTable, db, eventsTable, productsTable } from "@db"
 
+import { getT } from "@i18n/server"
 import { ProductCard } from "@components"
 import { STORE_VISIBLE } from "../config"
 import { cardClasses, secondaryButtonClasses } from "@styles"
 
-const eventDateFormatter = new Intl.DateTimeFormat("pt-BR", {
-  dateStyle: "long",
-  timeStyle: "short",
-})
-const articleDateFormatter = new Intl.DateTimeFormat("pt-BR", {
-  dateStyle: "long",
-})
-
 export default async function LandingPage() {
+  const { t, intlLocale } = await getT()
+  const eventDateFormatter = new Intl.DateTimeFormat(intlLocale, {
+    dateStyle: "long",
+    timeStyle: "short",
+  })
+  const articleDateFormatter = new Intl.DateTimeFormat(intlLocale, {
+    dateStyle: "long",
+  })
+
   const featuredProducts = STORE_VISIBLE
     ? await db
         .select()
@@ -50,32 +52,23 @@ export default async function LandingPage() {
       <section className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
         <div className="flex flex-1 flex-col gap-4">
           <p className="text-sm font-medium tracking-wide text-black/50 [font-variant:small-caps]">
-            A Casa do Go no Brasil
+            {t("home.tagline")}
           </p>
           <h1 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
             Brasil Nihon Kiin
           </h1>
-          <p className="text-black/70">
-            A Brasil Nihon Kiin é a filial sul-americana do Nihon Kiin, a
-            tradicional associação japonesa de Go 囲碁 (baduk 바둑 ou weiqi
-            圍棋), com sede em São Paulo. Reunimos jogadores de todos os níveis,
-            do primeiro contato com o tabuleiro aos torneios de mais alto nível.
-          </p>
-          <p className="text-black/70">
-            Oferecemos aulas para iniciantes, encontros mensais para praticar e
-            aprender, e um calendário de torneios abertos à comunidade. Todos
-            são bem-vindo, basta trazer vontade de aprender!
-          </p>
+          <p className="text-black/70">{t("home.about1")}</p>
+          <p className="text-black/70">{t("home.about2")}</p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/sobre" className={secondaryButtonClasses}>
-              Saiba mais
+              {t("home.learnMore")}
             </Link>
           </div>
         </div>
         <div className="relative aspect-496/650 w-65 shrink-0 overflow-hidden rounded-xl bg-neutral-100 md:w-65">
           <Image
             src="/bnhk_1.webp"
-            alt="Sede da Brasil Nihon Kiin, em São Paulo"
+            alt={t("home.imageAlt")}
             fill
             sizes="12rem"
             className="object-cover object-top"
@@ -89,16 +82,16 @@ export default async function LandingPage() {
           <div className="ml-2">
             <Link href="/calendario">
               <h2 className="text-2xl font-bold tracking-tight text-black">
-                Calendário
+                {t("calendar.title")}
               </h2>
             </Link>
             <p className="text-sm text-black/55">
-              Próximos eventos e encontros
+              {t("home.calendarSubtitle")}
             </p>
           </div>
         </div>
         {upcomingEventRows.length === 0 ? (
-          <p className="text-black/60">Nenhum evento agendado no momento.</p>
+          <p className="text-black/60">{t("home.noEvents")}</p>
         ) : (
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {upcomingEventRows.map((event) => {
@@ -142,16 +135,16 @@ export default async function LandingPage() {
           <div className="ml-2">
             <Link href="/artigos">
               <h2 className="text-2xl font-bold tracking-tight text-black">
-                Artigos
+                {t("articles.title")}
               </h2>
             </Link>
             <p className="text-sm text-black/55">
-              Notícias e novidades da comunidade
+              {t("home.articlesSubtitle")}
             </p>
           </div>
         </div>
         {latestArticles.length === 0 ? (
-          <p className="text-black/60">Nenhum artigo publicado ainda.</p>
+          <p className="text-black/60">{t("articles.none")}</p>
         ) : (
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {latestArticles.map((article) => (

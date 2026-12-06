@@ -3,17 +3,18 @@ import Link from "next/link"
 
 import { articlesTable, db, eventsTable } from "@db"
 
+import { getT } from "@i18n/server"
 import { getContentEditor } from "@actions/content/auth"
 import { AddButton, EventCalendar } from "@components"
 import { cardClasses } from "@styles"
 
-const eventDateFormatter = new Intl.DateTimeFormat("pt-BR", {
-  dateStyle: "long",
-  timeStyle: "short",
-})
-
 export default async function CalendarPage() {
   const editor = await getContentEditor()
+  const { t, intlLocale, locale } = await getT()
+  const eventDateFormatter = new Intl.DateTimeFormat(intlLocale, {
+    dateStyle: "long",
+    timeStyle: "short",
+  })
   const rows = await db
     .select({
       id: eventsTable.id,
@@ -45,22 +46,22 @@ export default async function CalendarPage() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-black">
-            Calendário
+            {t("calendar.title")}
           </h1>
           <p className="text-sm text-black/55">
-            Próximos eventos e encontros da Brasil Nihon Kiin
+            {t("calendar.subtitle")}
           </p>
         </div>
         {editor && <AddButton href="/calendario/novo" label="Novo evento" />}
       </div>
 
       <div className={`p-4 ${cardClasses}`}>
-        <EventCalendar events={events} />
+        <EventCalendar events={events} locale={locale} />
       </div>
 
       <div className="flex flex-col gap-4">
         <h2 className="text-xl font-bold tracking-tight text-black">
-          Todos os eventos
+          {t("calendar.all")}
         </h2>
         <ul className="flex flex-col gap-3">
           {eventsDescending.map((event) => {

@@ -3,12 +3,10 @@ import { notFound } from "next/navigation"
 
 import { articlesTable, db } from "@db"
 
+import { getT } from "@i18n/server"
 import { getContentEditor } from "@actions/content/auth"
 import { ArticleViewTracker } from "@components"
 import Link from "next/link"
-
-const dateFormatter = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" })
-const viewsFormatter = new Intl.NumberFormat("pt-BR")
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>
@@ -25,6 +23,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound()
 
   const editor = await getContentEditor()
+  const { t, intlLocale } = await getT()
+  const dateFormatter = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long" })
+  const viewsFormatter = new Intl.NumberFormat(intlLocale)
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6">
@@ -45,8 +46,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </h1>
         <div className="flex flex-col gap-1 text-base text-gray-700">
           <p className="font-semibold">
-            {viewsFormatter.format(article.views)} visualizaç
-            {article.views === 1 ? "ão" : "ões"}
+            {viewsFormatter.format(article.views)}{" "}
+            {article.views === 1 ? t("articles.viewsOne") : t("articles.viewsOther")}
           </p>
           <p className="">{dateFormatter.format(article.publishedAt)}</p>
           <p className="font-bold">{article.author}</p>

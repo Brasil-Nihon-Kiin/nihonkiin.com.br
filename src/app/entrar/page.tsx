@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState, type FormEvent } from "react"
 
+import { useT } from "@i18n/client"
 import {
   cardClasses,
   errorTextClasses,
@@ -15,6 +16,7 @@ import {
 } from "@styles"
 
 export default function LoginPage() {
+  const t = useT()
   const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -33,7 +35,7 @@ export default function LoginPage() {
     })
 
     if (result?.error) {
-      setError("E-mail ou senha inválidos")
+      setError(t("login.error"))
       setLoading(false)
       return
     }
@@ -44,13 +46,13 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-sm flex-col gap-6">
-      <h1 className="text-2xl font-bold tracking-tight text-black">Entrar</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-black">{t("login.title")}</h1>
       <form
         onSubmit={handleSubmit}
         className={`flex flex-col gap-4 p-6 ${cardClasses}`}
       >
         <label className="flex flex-col gap-1.5">
-          <span className={labelClasses}>E-mail</span>
+          <span className={labelClasses}>{t("login.email")}</span>
           <input
             type="email"
             value={email}
@@ -60,7 +62,7 @@ export default function LoginPage() {
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className={labelClasses}>Senha</span>
+          <span className={labelClasses}>{t("login.password")}</span>
           <input
             type="password"
             value={password}
@@ -71,17 +73,17 @@ export default function LoginPage() {
         </label>
         <div className="flex items-center justify-between">
           <Link href="/cadastro" className={secondaryButtonClasses}>
-            Cadastre-se
+            {t("login.signUp")}
           </Link>
           <button type="submit" disabled={loading} className={primaryButtonClasses}>
-            {loading ? "Entrando..." : "Entrar"}
+            {loading ? t("login.submitting") : t("login.submit")}
           </button>
         </div>
         {error && <p className={errorTextClasses}>{error}</p>}
       </form>
       <p className="text-center text-sm text-black/70">
         <Link href="/esqueci-minha-senha" className="font-medium text-black underline">
-          Esqueci minha senha
+          {t("login.forgot")}
         </Link>
       </p>
     </main>

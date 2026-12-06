@@ -47,6 +47,9 @@
       "@db": [
         "./src/server/db/exports"
       ],
+      "@i18n/*": [
+        "./src/i18n/*"
+      ],
       "@hooks/*": [
         "./src/hooks/*"
       ],

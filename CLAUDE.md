@@ -43,5 +43,7 @@ Directives for Claude Code in this repository (Brasil Nihon Kiin: Next.js, Drizz
 - The UI is in Portuguese (pt-BR). Routes are in Portuguese too (`/liga`, `/entrar`, `/conta`).
 - Roles: `admin` can do everything a `moderator` can, plus manage roles (see `canModerate` / `canManageRoles` in `src/utils/roles.ts`).
 - People who sign in are **users** (`usersTable`). A *player* will later be a specific kind of user, not a separate table.
-- Path aliases (`@db`, `@server`, `@utils`, `@components`, `@styles`) are in `tsconfig.json`.
+- Path aliases (`@db`, `@server`, `@utils`, `@components`, `@styles`, `@i18n/*`) are in `tsconfig.json`.
+- Languages: Portuguese (default), Spanish and English. Texts live in `src/i18n/messages.ts` (Portuguese is the source; the other two must have every key). Server components use `getT()` from `@i18n/server`, client components `useT()` from `@i18n/client`. New user-facing text on public pages goes through it. The admin forms (articles, events) stay Portuguese-only.
+- Articles and calendar events are edited by admins only (`canEditContent`), via the plus buttons on `/artigos` and `/calendario`.
 - A dark theme is planned: avoid adding hard-coded colors beyond the existing neutral palette so it can be themed later.

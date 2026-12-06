@@ -3,10 +3,13 @@
 import { useTheme } from "next-themes"
 import { useSyncExternalStore } from "react"
 
+import { useT } from "@i18n/client"
+
 const subscribe = () => () => {}
 
 // Cycles light → dark; "system" is the default until the first click.
 export function ThemeToggle() {
+  const t = useT()
   const { resolvedTheme, setTheme } = useTheme()
   // The theme is only known on the client; render a placeholder on the server
   // so the markup matches and nothing flickers.
@@ -24,8 +27,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(dark ? "light" : "dark")}
-      aria-label={dark ? "Usar tema claro" : "Usar tema escuro"}
-      title={dark ? "Tema claro" : "Tema escuro"}
+      aria-label={dark ? t("header.themeToLight") : t("header.themeToDark")}
+      title={dark ? t("header.themeToLight") : t("header.themeToDark")}
       className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-black/60 transition-colors hover:bg-black/5 hover:text-black"
     >
       <svg

@@ -3,15 +3,16 @@ import Link from "next/link"
 
 import { articlesTable, db } from "@db"
 
+import { getT } from "@i18n/server"
 import { getContentEditor } from "@actions/content/auth"
 import { AddButton } from "@components"
 import { cardClasses } from "@styles"
 
-const dateFormatter = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long" })
-const viewsFormatter = new Intl.NumberFormat("pt-BR")
-
 export default async function ArticlesPage() {
   const editor = await getContentEditor()
+  const { t, intlLocale } = await getT()
+  const dateFormatter = new Intl.DateTimeFormat(intlLocale, { dateStyle: "long" })
+  const viewsFormatter = new Intl.NumberFormat(intlLocale)
   const articles = await db
     .select()
     .from(articlesTable)
@@ -22,17 +23,17 @@ export default async function ArticlesPage() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-black">
-            Artigos
+            {t("articles.title")}
           </h1>
           <p className="text-sm text-black/55">
-            Notícias e novidades da Brasil Nihon Kiin
+            {t("articles.subtitle")}
           </p>
         </div>
         {editor && <AddButton href="/artigos/novo" label="Novo artigo" />}
       </div>
 
       {articles.length === 0 ? (
-        <p className="text-black/60">Nenhum artigo publicado ainda.</p>
+        <p className="text-black/60">{t("articles.none")}</p>
       ) : (
         <ul className="flex flex-col gap-4">
           {articles.map((article) => (
@@ -46,8 +47,8 @@ export default async function ArticlesPage() {
                 </h2>
                 <div className="flex flex-col gap-0.5 text-sm text-gray-700">
                   <p className="font-semibold">
-                    {viewsFormatter.format(article.views)} visualizaç
-                    {article.views === 1 ? "ão" : "ões"}
+                    {viewsFormatter.format(article.views)}{" "}
+                    {article.views === 1 ? t("articles.viewsOne") : t("articles.viewsOther")}
                   </p>
                   <p>{dateFormatter.format(article.publishedAt)}</p>
                   <p className="font-bold">{article.author}</p>

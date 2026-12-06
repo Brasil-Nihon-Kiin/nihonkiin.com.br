@@ -1,10 +1,14 @@
 "use client"
 
+import enLocale from "@fullcalendar/core/locales/en-gb"
+import esLocale from "@fullcalendar/core/locales/es"
 import ptBrLocale from "@fullcalendar/core/locales/pt-br"
 import dayGridPlugin from "@fullcalendar/daygrid"
 import interactionPlugin from "@fullcalendar/interaction"
 import FullCalendar from "@fullcalendar/react"
 import { useRouter } from "next/navigation"
+
+import type { Locale } from "@utils"
 import { useEffect, useRef } from "react"
 
 export type CalendarEvent = {
@@ -18,7 +22,10 @@ export type CalendarEvent = {
 
 export type EventCalendarProps = {
   events: CalendarEvent[]
+  locale?: Locale
 }
+
+const CALENDAR_LOCALES = { pt: ptBrLocale, es: esLocale, en: enLocale }
 
 const timeFormatter = new Intl.DateTimeFormat("pt-BR", {
   hour: "2-digit",
@@ -27,7 +34,7 @@ const timeFormatter = new Intl.DateTimeFormat("pt-BR", {
 
 const MOBILE_MEDIA_QUERY = "(max-width: 639px)"
 
-export function EventCalendar({ events }: EventCalendarProps) {
+export function EventCalendar({ events, locale = "pt" }: EventCalendarProps) {
   const router = useRouter()
   const calendarRef = useRef<FullCalendar>(null)
 
@@ -55,7 +62,7 @@ export function EventCalendar({ events }: EventCalendarProps) {
       ref={calendarRef}
       plugins={[dayGridPlugin, interactionPlugin]}
       initialView="dayGridMonth"
-      locale={ptBrLocale}
+      locale={CALENDAR_LOCALES[locale]}
       height="auto"
       events={events}
       eventContent={(arg) => {

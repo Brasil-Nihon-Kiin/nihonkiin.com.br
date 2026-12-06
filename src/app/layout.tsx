@@ -2,6 +2,9 @@ import type { Metadata } from "next"
 import { SessionProvider } from "next-auth/react"
 import { ThemeProvider } from "next-themes"
 
+import { LocaleProvider } from "@i18n/client"
+import { INTL_LOCALE } from "@i18n/messages"
+import { getLocale } from "@i18n/server"
 import { WithReactChildren } from "@types"
 
 import { Footer, Header } from "@components"
@@ -13,16 +16,18 @@ export const metadata: Metadata = {
   description: "Associação e loja de Go (Baduk) no Brasil",
 }
 
-export default function RootLayout({ children }: WithReactChildren) {
+export default async function RootLayout({ children }: WithReactChildren) {
+  const locale = await getLocale()
   return (
     <html
-      lang="pt-BR"
+      lang={INTL_LOCALE[locale]}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-neutral-50 text-black">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <SessionProvider>
+            <LocaleProvider locale={locale}>
             <CartProvider>
               <Header />
               <div className="mx-auto w-full max-w-3xl px-8 pt-8 pb-16 sm:px-6 lg:px-8">
@@ -30,6 +35,7 @@ export default function RootLayout({ children }: WithReactChildren) {
               </div>
               <Footer />
             </CartProvider>
+            </LocaleProvider>
           </SessionProvider>
         </ThemeProvider>
       </body>

@@ -4,20 +4,23 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
-import { ThemeToggle, UserMenu } from "@components"
+import { LanguageSwitcher, ThemeToggle, UserMenu } from "@components"
+import { useT } from "@i18n/client"
+import type { MessageKey } from "@i18n/messages"
 import { STORE_VISIBLE } from "../config"
 import { useCart } from "@providers"
 
-const NAV_LINKS = [
-  ...(STORE_VISIBLE ? [{ href: "/produtos", label: "Produtos" }] : []),
-  { href: "/liga", label: "Liga" },
-  { href: "/calendario", label: "Calendário" },
-  { href: "/artigos", label: "Artigos" },
-  { href: "/sobre", label: "Sobre" },
-  { href: "/contato", label: "Contato" },
+const NAV_LINKS: { href: string; labelKey: MessageKey }[] = [
+  ...(STORE_VISIBLE ? [{ href: "/produtos", labelKey: "nav.products" as const }] : []),
+  { href: "/liga", labelKey: "nav.league" },
+  { href: "/calendario", labelKey: "nav.calendar" },
+  { href: "/artigos", labelKey: "nav.articles" },
+  { href: "/sobre", labelKey: "nav.about" },
+  { href: "/contato", labelKey: "nav.contact" },
 ]
 
 export function Header() {
+  const t = useT()
   const { totalQuantity } = useCart()
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -55,7 +58,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileOpen((value) => !value)}
-            aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label={mobileOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={mobileOpen}
             className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:cursor-pointer hover:bg-black/5 md:hidden"
           >
@@ -100,7 +103,7 @@ export function Header() {
                       active ? "text-black" : "text-black/55 hover:text-black"
                     }`}
                   >
-                    {link.label}
+                    {t(link.labelKey)}
                   </Link>
                 )
               })}
@@ -134,6 +137,7 @@ export function Header() {
             </Link>
           )}
           <ThemeToggle />
+          <LanguageSwitcher />
           <UserMenu />
         </div>
       </div>
@@ -154,7 +158,7 @@ export function Header() {
                       : "text-black/70 hover:bg-black/5 hover:text-black"
                   }`}
                 >
-                  {link.label}
+                  {t(link.labelKey)}
                 </Link>
               )
             })}

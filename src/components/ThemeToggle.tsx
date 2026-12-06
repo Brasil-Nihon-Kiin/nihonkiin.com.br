@@ -36,7 +36,7 @@ export function ThemeToggle() {
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth={1.5}
+        strokeWidth={2}
         className="h-5 w-5"
       >
         {dark ? (

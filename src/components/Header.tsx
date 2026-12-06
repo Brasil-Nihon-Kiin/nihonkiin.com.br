@@ -63,7 +63,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
             onClick={() => setMobileOpen((value) => !value)}
             aria-label={mobileOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:cursor-pointer hover:bg-black/5 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:cursor-pointer hover:bg-black/5 lg:hidden"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -104,7 +104,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
                 className="h-5 w-auto dark:invert"
               />
             </Link>
-            <nav className="hidden items-baseline gap-5 md:flex">
+            <nav className="hidden items-baseline gap-5 lg:flex">
               {NAV_LINKS.map((link) => {
                 const active = pathname === link.href
                 return (
@@ -127,7 +127,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
             <Link
               href="/carrinho"
               aria-label="Carrinho"
-              className="relative flex h-9 w-9 pt-1 items-center justify-center rounded-lg transition-colors hover:bg-black/5"
+              className="relative flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-black/5"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -135,7 +135,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
-                className="h-7 w-7"
+                className="h-6 w-6"
               >
                 <path
                   strokeLinecap="round"
@@ -155,7 +155,7 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
       </div>
 
       {mobileOpen && (
-        <nav className="absolute inset-x-0 top-full z-30 border-b border-black/10 bg-neutral-50 px-4 py-3 md:hidden">
+        <nav className="absolute inset-x-0 top-full z-30 border-b border-black/10 bg-neutral-50 px-4 py-3 lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href
